@@ -1,0 +1,48 @@
+{
+  "report": "domain_rank",
+  "database": "us",
+  "run_date": "2026-04-24",
+  "note": "Paid columns all zero — no competitor running active Google Ads in Austin remodeling. Organic is a winnable channel.",
+  "competitors": [
+    {
+      "domain": "togetherdesignbuild.com",
+      "rank": 324324,
+      "organic_keywords": 1791,
+      "organic_traffic_est": 4950,
+      "organic_value_usd": 56887,
+      "adwords": 0
+    },
+    {
+      "domain": "skellybuild.com",
+      "rank": 334870,
+      "organic_keywords": 3840,
+      "organic_traffic_est": 4760,
+      "organic_value_usd": 9092,
+      "adwords": 0
+    },
+    {
+      "domain": "reventbuilds.com",
+      "rank": 647095,
+      "organic_keywords": 2349,
+      "organic_traffic_est": 2040,
+      "organic_value_usd": 8573,
+      "adwords": 0
+    },
+    {
+      "domain": "jangelodesignbuild.com",
+      "rank": 995335,
+      "organic_keywords": 1538,
+      "organic_traffic_est": 1114,
+      "organic_value_usd": 7828,
+      "adwords": 0
+    },
+    {
+      "domain": "fitbuildco.com",
+      "rank": 2965544,
+      "organic_keywords": 182,
+      "organic_traffic_est": 167,
+      "organic_value_usd": 1314,
+      "adwords": 0
+    }
+  ]
+}

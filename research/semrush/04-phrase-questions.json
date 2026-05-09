@@ -1,0 +1,20 @@
+{
+  "report": "phrase_questions",
+  "database": "us",
+  "run_date": "2026-04-24",
+  "note": "Kitchen-remodel-cost questions (national-scope). The local 'kitchen remodel austin' question query returned nothing — we'll use these to seed FAQ content.",
+  "seed": "kitchen remodel cost",
+  "top_questions_by_volume": [
+    {"keyword": "how much does a kitchen remodel cost", "volume": 4400, "cpc": 3.09, "competition": 0.46},
+    {"keyword": "how much does it cost to remodel a kitchen", "volume": 2400, "cpc": 3.18, "competition": 0.52},
+    {"keyword": "how much should a 10x10 kitchen remodel cost", "volume": 1300, "cpc": 3.00, "competition": 0.61},
+    {"keyword": "how much should a kitchen remodel cost", "volume": 590, "cpc": 2.93, "competition": 0.43},
+    {"keyword": "how much would a kitchen remodel cost", "volume": 590, "cpc": 3.09, "competition": 0.46},
+    {"keyword": "what is the average cost of a kitchen remodel", "volume": 480, "cpc": 2.22, "competition": 0.50},
+    {"keyword": "how much does a small kitchen remodel cost", "volume": 320, "cpc": 2.83, "competition": 0.53},
+    {"keyword": "how much does an ikea kitchen remodel cost", "volume": 320, "cpc": 2.48, "competition": 0.57},
+    {"keyword": "how much does it cost to remodel a small kitchen", "volume": 320, "cpc": 2.77, "competition": 0.43},
+    {"keyword": "how much does a full kitchen remodel cost", "volume": 170, "cpc": 2.90, "competition": 0.44}
+  ],
+  "content_implications": "Cost transparency is the #1 informational concern. Blue Dog's FAQ and kitchen page should address cost upfront — not with prices but with the process ('quote within 5 days of site visit', 'no surprises on price'). Long-form content opportunity: 'How much does a kitchen remodel cost in Austin in 2026' — could capture 1000+ combined monthly searches from the Austin audience."
+}

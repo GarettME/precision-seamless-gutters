@@ -1,0 +1,560 @@
+---
+// Utils
+import { getImage, Picture } from "astro:assets";
+import { Icon } from "astro-icon/components";
+
+// Components
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Banner from "@components/Banner/Banner.astro";
+import CTA from "@components/CTA/CTASimple.astro";
+
+// Data
+import { BUSINESS } from "@data/client";
+
+// Images
+import landingImage from "@assets/images/hero/hero.jpg";
+// TODO: swap these for real About-page photos when available
+import aboutImage1 from "@assets/images/about/about-1.png";
+import aboutImage2 from "@assets/images/about/about-2.png";
+import ownerImage from "@assets/images/about/about-3.png";
+
+const optimizedImage = await getImage({ src: landingImage, format: "webp" });
+---
+
+<BaseLayout
+  title="About"
+  description="Learn about Blue Dog Contracting — Austin's trusted general contractor. A person-to-person remodeling company blending luxury, functionality, and personal style at competitive rates."
+  heroImage={optimizedImage}
+>
+  <Banner
+    title="About Us"
+    description="A person-to-person remodeling company serving Austin, TX."
+    image={optimizedImage}
+  />
+
+  <!-- ============================================ -->
+  <!--                 Side By Side                 -->
+  <!-- ============================================ -->
+  <section id="ABoutRPsbs-328">
+    <div class="cs-container">
+      <!-- Left Image Section -->
+      <div class="cs-image-group">
+        <Picture
+          src={aboutImage1}
+          alt="Blue Dog Contracting team at work"
+          widths={[482, 802, 1044]}
+          sizes="(min-width: 64rem) 522px, (min-width: 48rem) 400px, 90vw"
+          formats={["avif", "webp"]}
+          pictureAttributes={{ class: "cs-picture cs-picture1" }}
+          loading="lazy"
+        />
+        <Picture
+          src={aboutImage2}
+          alt="Construction project"
+          widths={[366, 600, 780]}
+          sizes="(min-width: 64rem) 414px, (min-width: 48rem) 300px, 60vw"
+          formats={["avif", "webp"]}
+          pictureAttributes={{ class: "cs-picture cs-picture2" }}
+          loading="lazy"
+        />
+      </div>
+      <!-- Right Content Section-->
+      <div class="cs-content">
+        <span class="cs-topper">About Us</span>
+        <h2 class="cs-title">The "Top Dog" in Austin</h2>
+        <p class="cs-text">
+          Blue Dog Contracting is a person-to-person remodeling company that
+          pairs creative vision with expert craftsmanship. As a forefront
+          provider of remodeling and construction services in Austin, Texas, we
+          are committed to turning your ideas into reality.
+        </p>
+        <p class="cs-text">
+          With a focus on tailored service and competitive rates, we offer a
+          range of services designed to fulfill your unique needs. Our mission
+          is to blend luxury, functionality, and your personal style into every
+          project we undertake.
+        </p>
+        <a href="/contact/" class="cs-button-solid">Request a Quote</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!--                   Stats                      -->
+  <!-- ============================================ -->
+  <div id="AboutStrip-328">
+    <ul class="cs-stat-group">
+      <li class="cs-item">
+        <span class="cs-picture">
+          <Icon
+            class="cs-icon"
+            name="about-call"
+            width="33"
+            height="33"
+            aria-hidden="true"
+          />
+        </span>
+        <div class="cs-flex-group">
+          <span class="cs-header">Phone</span>
+          <a href={`tel:${BUSINESS.phoneForTel}`} class="cs-link"
+            >{BUSINESS.phoneFormatted}</a
+          >
+        </div>
+      </li>
+      <li class="cs-item">
+        <span class="cs-picture">
+          <Icon
+            class="cs-icon"
+            name="about-pin"
+            width="33"
+            height="33"
+            aria-hidden="true"
+          />
+        </span>
+        <div class="cs-flex-group">
+          <span class="cs-header">Address</span>
+          <a
+            href={BUSINESS.address.mapLink}
+            target="_blank"
+            rel="noopener"
+            class="cs-link"
+          >
+            {BUSINESS.address.city}, {BUSINESS.address.state}
+          </a>
+        </div>
+      </li>
+      <li class="cs-item">
+        <span class="cs-picture">
+          <Icon
+            class="cs-icon"
+            name="about-clock"
+            width="33"
+            height="33"
+            aria-hidden="true"
+          />
+        </span>
+        <div class="cs-flex-group">
+          <span class="cs-header">Open Hours</span>
+          <span class="cs-hours">Monday – Friday</span>
+          <span class="cs-hours">8:00 AM – 5:00 PM</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- ============================================ -->
+  <!--                Meet The Owner                -->
+  <!-- ============================================ -->
+  <section id="Aboutsbs-328">
+    <div class="cs-container">
+      <!-- Left Image Section -->
+      <Picture
+        src={ownerImage}
+        alt="Blue Dog Contracting founder"
+        widths={[520, 1040]}
+        sizes="(min-width: 64rem) 520px, 90vw"
+        formats={["avif", "webp"]}
+        pictureAttributes={{ class: "cs-picture" }}
+        loading="lazy"
+      />
+      <!-- Right Content Section-->
+      <div class="cs-content">
+        <span class="cs-topper">Our Team</span>
+        <h2 class="cs-title">Meet the Team</h2>
+        <p class="cs-text">
+          At Blue Dog Contracting, we take pride in delivering results that
+          transcend expectations. With over 6 years in business, our Austin team
+          has built a reputation for honest communication, quality materials,
+          and attention to the details most companies overlook.
+        </p>
+        <p class="cs-text">
+          We're a full-service general contractor serving homeowners and
+          business owners in the Greater Austin, TX area. From small kitchen
+          remodels and deck builds to commercial construction and custom home
+          builds, we treat every project like it's our own.
+        </p>
+        <p class="cs-text">
+          If you're not happy, we aren't. We take great pride in our work —
+          especially when it comes to the tiniest details. Where other companies
+          cut corners and choose the cheap, lazy option, Blue Dog Contracting
+          does it differently.
+        </p>
+        <p class="cs-text">
+          Choose Blue Dog Contracting and you'll be certain it's done right the
+          first time, every time.
+        </p>
+        <a class="cs-button-solid" aria-label="request a quote" href="/contact/"
+          >Request a Quote</a
+        >
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style lang="less">
+  /*-- -------------------------- -->
+<---       Side By Side         -->
+<--- -------------------------- -*/
+
+  /* Mobile - 360px */
+  @media only screen and (min-width: 0rem) {
+    #ABoutRPsbs-328 {
+      padding: var(--sectionPadding);
+
+      .cs-container {
+        width: 100%;
+        max-width: (1280/16rem);
+        margin: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        /* 48px - 64px */
+        gap: clamp(3rem, 6vw, 4rem);
+      }
+
+      .cs-content {
+        /* set text align to left if content needs to be left aligned */
+        text-align: left;
+        width: 100%;
+        max-width: (542/16rem);
+        display: flex;
+        flex-direction: column;
+        /* centers content horizontally, set to flex-start to left align */
+        align-items: flex-start;
+      }
+
+      .cs-text {
+        margin-bottom: (16/16rem);
+        &:last-of-type {
+          margin-bottom: (32/16rem);
+        }
+      }
+
+      .cs-button-solid {
+        margin-top: (8/16rem);
+      }
+
+      .cs-image-group {
+        /* scaling the font size with the view width */
+        font-size: ~"min(2.31vw, .7em)";
+        /* using ems so we can use font size to scale the whole section */
+        width: (631/16em);
+        height: (636/16em);
+        position: relative;
+      }
+
+      .cs-picture {
+        /* clips img tag corners */
+        overflow: hidden;
+        position: absolute;
+        display: block;
+
+        img {
+          position: absolute;
+          top: 0;
+          left: 0;
+          height: 100%;
+          width: 100%;
+          /* makes image act like a background image */
+          object-fit: cover;
+        }
+      }
+
+      .cs-picture1 {
+        width: (522/16em);
+        height: (581/16em);
+        left: 0;
+        top: 0;
+      }
+
+      .cs-picture2 {
+        width: (414/16em);
+        height: (400/16em);
+        background-color: #fff;
+        box-shadow: rgba(0, 0, 0, 0.1) 0px 0px 40px;
+        /* 6px - 12px */
+        border: clamp(0.375em, 1.5vw, 0.75em) solid #fff;
+        right: 0;
+        bottom: 0;
+      }
+    }
+  }
+
+  /* Desktop - 1024px */
+  @media only screen and (min-width: 64rem) {
+    #ABoutRPsbs-328 {
+      .cs-container {
+        flex-flow: row;
+        justify-content: space-between;
+        gap: (52/16rem);
+      }
+
+      .cs-image-group {
+        font-size: ~"min(1.2vw, 1em)";
+        flex: none;
+      }
+
+      .cs-content {
+        margin: 0;
+      }
+    }
+  }
+
+  /*-- -------------------------- -->
+<---           Stats            -->
+<--- -------------------------- -*/
+
+  /* Mobile - 360px */
+  @media only screen and (min-width: 0rem) {
+    #AboutStrip-328 {
+      padding: var(--sectionPadding);
+      background-color: var(--primary);
+
+      .cs-stat-group {
+        width: 100%;
+        /* changes to 1280px at desktop */
+        max-width: (600/16rem);
+        margin: auto;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        gap: (40/16rem);
+      }
+
+      .cs-item {
+        list-style: none;
+        width: (290/16rem);
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+
+        &:hover {
+          .cs-picture {
+            background-color: #fff;
+            box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+            transform: scale(1.05);
+          }
+
+          .cs-icon {
+            color: var(--primary);
+          }
+        }
+      }
+
+      .cs-picture {
+        width: (80/16rem);
+        height: (80/16rem);
+        /* 12px - 20px */
+        margin-right: clamp(0.75rem, 3vw, 1.25rem);
+        border-radius: 50%;
+        border: 1px solid var(--secondary);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        /* prevents flexbox from squishing it */
+        flex: none;
+        transition:
+          background-color 0.3s,
+          box-shadow 0.3s,
+          transform 0.6s;
+      }
+
+      .cs-flex-group {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .cs-icon {
+        width: (33/16rem);
+        height: (33/16rem);
+        color: var(--bodyTextColorWhite);
+        transition: color 0.3s;
+      }
+
+      .cs-header {
+        font-size: (20/16rem);
+        color: var(--bodyTextColorWhite);
+        font-family: var(--headerFont);
+        text-transform: uppercase;
+        font-weight: 600;
+        line-height: 1.2em;
+        margin: 0;
+        margin-bottom: (12/16rem);
+        display: block;
+      }
+
+      .cs-link,
+      .cs-hours {
+        font-size: var(--bodyFontSize);
+        line-height: 1.5em;
+        font-family: var(--bodyFont);
+        text-decoration: none;
+        color: #fff;
+        text-transform: uppercase;
+        display: block;
+        transition: color 0.3s;
+      }
+
+      .cs-link {
+        &:hover {
+          color: var(--primary);
+        }
+      }
+    }
+  }
+
+  /* Tablet - 650px */
+  @media only screen and (min-width: 40.625rem) {
+    #AboutStrip-328 {
+      .cs-stat-group {
+        flex-direction: row;
+        flex-wrap: wrap;
+        column-gap: (20/16rem);
+        row-gap: (32/16rem);
+      }
+    }
+  }
+
+  /* Small Desktop - 1024px */
+  @media only screen and (min-width: 64rem) {
+    #AboutStrip-328 {
+      .cs-stat-group {
+        max-width: (1280/16rem);
+        flex-wrap: nowrap;
+        justify-content: space-evenly;
+      }
+    }
+  }
+
+  /*-- -------------------------- -->
+<---     Meet The Owner SbS     -->
+<--- -------------------------- -*/
+
+  /* Mobile - 360px */
+  @media only screen and (min-width: 0rem) {
+    #Aboutsbs-328 {
+      padding: var(--sectionPadding);
+      background-color: #f7f7f7;
+
+      .cs-container {
+        width: 100%;
+        /* changes to 1280px at desktop */
+        max-width: (550/16rem);
+        margin: auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        /* 48px - 64px */
+        gap: clamp(3rem, 6vw, 4rem);
+      }
+
+      .cs-content {
+        /* set text align to left if content needs to be left aligned */
+        text-align: center;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        /* centers content horizontally, set to flex-start to left align */
+        align-items: center;
+      }
+
+      .cs-text {
+        margin-bottom: (16/16rem);
+        &:last-of-type {
+          margin-bottom: (32/16rem);
+        }
+      }
+
+      .cs-picture {
+        /* set font size to scale with view width, stopping at 68% the value of em */
+        font-size: ~"min(2.16vw, .68em)";
+        width: (520/16em);
+        height: (680/16em);
+        /* margin top and bottom to match the exact amount the grey square overflows the parent for consistent spacing */
+        margin: (48/16em) 0;
+        position: relative;
+        display: block;
+        &:before {
+          /* grey box behind the image */
+          content: "";
+          width: 100%;
+          height: 100%;
+          background: #bababa;
+          opacity: 1;
+          position: absolute;
+          display: block;
+          top: 0;
+          left: 0;
+          transform: rotate(15deg);
+        }
+        img {
+          position: absolute;
+          top: 0;
+          left: 0;
+          height: 100%;
+          width: 100%;
+          object-fit: cover;
+        }
+      }
+    }
+  }
+
+  /* Desktop - 1024px */
+  @media only screen and (min-width: 64rem) {
+    #Aboutsbs-328 {
+      .cs-container {
+        max-width: (1280/16rem);
+        /* set to horizontal arrangement */
+        flex-direction: row;
+        justify-content: center;
+        /* 77px - 160px */
+        gap: clamp(4.8125rem, 10vw + 1rem, 10rem);
+      }
+
+      .cs-content {
+        text-align: left;
+        align-items: flex-start;
+      }
+
+      .cs-picture {
+        font-size: ~"min(1.1vw, 1em)";
+        margin: (56/16em) 0 (56/16em) (80/16em);
+        /* prevent flexbox from squishing it */
+        flex: none;
+      }
+    }
+  }
+
+  /* Dark Mode */
+  @media only screen and (min-width: 0rem) {
+    body.dark-mode {
+      #Aboutsbs-328 {
+        background-color: var(--medium);
+
+        .cs-title,
+        .cs-text {
+          color: var(--bodyTextColorWhite);
+        }
+
+        .cs-text {
+          opacity: 0.8;
+        }
+
+        .cs-picture:before {
+          background-color: rgba(255, 255, 255, 0.08);
+        }
+      }
+
+      #AboutStrip-328 {
+        background-color: var(--dark);
+      }
+    }
+  }
+</style>

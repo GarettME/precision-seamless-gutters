@@ -1,0 +1,52 @@
+[
+  {
+    "key": "Home",
+    "url": "/",
+    "children": []
+  },
+  {
+    "key": "About Us",
+    "url": "/about/",
+    "children": []
+  },
+  {
+    "key": "Services",
+    "url": "/services/",
+    "children": [
+      {
+        "key": "Kitchen Remodeling",
+        "url": "/services/kitchen-remodeling/"
+      },
+      {
+        "key": "Bathroom Remodeling",
+        "url": "/services/bathroom-remodeling/"
+      },
+      {
+        "key": "Custom Homes",
+        "url": "/services/custom-homes/"
+      },
+      {
+        "key": "Home Additions",
+        "url": "/services/home-additions/"
+      },
+      {
+        "key": "Commercial",
+        "url": "/services/commercial/"
+      },
+      {
+        "key": "Exterior & Outdoor Living",
+        "url": "/services/exterior/"
+      }
+    ]
+  },
+  {
+    "key": "Projects",
+    "url": "/projects/",
+    "children": []
+  },
+  {
+    "key": "Contact",
+    "url": "/contact/",
+    "children": []
+  }
+]

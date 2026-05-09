@@ -1,0 +1,372 @@
+---
+/**
+ * * The hero component used on the homepage
+ * * Takes an image as a prop
+ */
+
+// Utils
+import { Icon } from "astro-icon/components";
+import { Picture } from "astro:assets";
+import type { GetImageResult } from "astro";
+
+interface Props {
+  image: GetImageResult; // pre-optimized image from getImage()
+}
+
+const { image } = Astro.props as Props;
+---
+
+<section id="hero-1618">
+  <div class="cs-container">
+    <div class="cs-content">
+      <span class="cs-topper">Austin's Trusted Remodeling Contractor</span>
+      <h1 class="cs-title">
+        Remodeler & General Contractor Serving Austin, TX
+      </h1>
+      <p class="cs-text">
+        At Blue Dog Contracting, I pair creative vision with expert
+        craftsmanship to bring your ideas to life. From kitchen remodels to full
+        custom home builds, I deliver luxury results at competitive prices —
+        done right the first time, every time.
+      </p>
+      <a href="/contact/" class="cs-button-solid">Schedule Your Free Estimate</a
+      >
+    </div>
+    <ul class="cs-card-group">
+      <li class="cs-item">
+        <h3 class="cs-h3">Fully Licensed & Insured</h3>
+        <p class="cs-item-text">
+          Texas general contractor, fully insured with liability and workers'
+          comp. You get proof of both before we break ground.
+        </p>
+      </li>
+      <li class="cs-item">
+        <h3 class="cs-h3">6+ Years in Austin</h3>
+        <p class="cs-item-text">
+          Since 2018, I've remodeled kitchens, baths, and whole homes across
+          Austin, Dripping Springs, and the Hill Country. Hundreds of finishes,
+          zero rushed corners.
+        </p>
+      </li>
+      <li class="cs-item">
+        <h3 class="cs-h3">Satisfaction Guarantee</h3>
+        <p class="cs-item-text">
+          If you're not happy, I'm not done. Every project ends with a detailed
+          walkthrough — and we keep going until you're fully satisfied.
+        </p>
+      </li>
+    </ul>
+  </div>
+
+  <Picture
+    src={image.src}
+    alt=""
+    width={image.attributes.width}
+    height={image.attributes.height}
+    formats={["avif", "webp"]}
+    priority
+    pictureAttributes={{ class: "cs-background" }}
+  />
+</section>
+
+<style lang="less" define:vars={{ heroBgUrl: `url(${image.src})` }}>
+  /*-- -------------------------- -->
+<---           Hero             -->
+<--- -------------------------- -*/
+
+  /* Mobile - 360px */
+  @media only screen and (min-width: 0rem) {
+    #hero-1618 {
+      padding: var(--sectionPadding);
+      /* 200px - 300px - leaving extra space for the navigation */
+      padding-top: clamp(12.5rem, 31.95vw, 18.75rem);
+      position: relative;
+      z-index: 1;
+
+      .cs-container {
+        width: 100%;
+        max-width: (1280/16rem);
+        margin: auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        /* 60px - 180px */
+        gap: clamp(3.75rem, 13vw, 11.25rem);
+      }
+
+      .cs-content {
+        /* set text align to left if content needs to be left aligned */
+        text-align: left;
+        width: 100%;
+        max-width: (780/16rem);
+        display: flex;
+        flex-direction: column;
+        /* centers content horizontally, set to flex-start to left align */
+        align-items: flex-start;
+      }
+
+      .cs-topper {
+        /* 13px - 16px */
+        font-size: clamp(0.8125rem, 1.5vw, 1rem);
+        line-height: 1.2em;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-align: center;
+        text-transform: uppercase;
+        margin-bottom: (4/16rem);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: (8/16rem);
+        position: relative;
+      }
+
+      .cs-chevron {
+        --chevronColor: var(--primary);
+
+        width: (48/16rem);
+        height: auto;
+      }
+
+      .cs-title {
+        /* 39px - 61px */
+        font-size: clamp(2.4375rem, 6.4vw, 3.8125rem);
+        font-weight: 700;
+        line-height: 1.2em;
+        text-align: center;
+        /* width 100% so text-align:center has the full flex column to center within */
+        width: 100%;
+        max-width: 100%;
+        margin: 0 0 (40/16rem) 0;
+        color: #fff;
+        position: relative;
+        font-family: var(--headerFont);
+      }
+
+      .cs-text {
+        /* 16px - 20px */
+        font-size: clamp(1rem, 1.95vw, 1.25rem);
+        line-height: 1.5em;
+        text-align: inherit;
+        width: 100%;
+        /* 464px - 622px */
+        max-width: clamp(29rem, 60vw, 38.785rem);
+        margin: 0 0 (40/16rem) 0;
+        color: #fff;
+      }
+
+      .cs-button-solid {
+        font-size: (16/16rem);
+        /* 46px - 56px */
+        line-height: clamp(2.875rem, 5.5vw, 3.5rem);
+        text-decoration: none;
+        font-weight: 700;
+        margin: 0;
+        color: #fff;
+        padding: 0 (24/16rem);
+        background-color: var(--primary);
+        display: inline-block;
+        position: relative;
+        z-index: 1;
+
+        &:before {
+          content: "";
+          position: absolute;
+          display: block;
+          height: 100%;
+          width: 0%;
+          background: #000;
+          opacity: 1;
+          top: 0;
+          left: 0;
+          z-index: -1;
+          transition: width 0.3s;
+        }
+
+        &:hover {
+          &:before {
+            width: 100%;
+          }
+        }
+      }
+
+      .cs-card-group {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        /* 16px - 20px */
+        gap: clamp(1rem, 2.3vw, 1.25rem);
+      }
+
+      .cs-item {
+        width: 100%;
+        text-align: left;
+        list-style: none;
+        margin: 0;
+        /* 24px - 32px */
+        padding: clamp(1.5rem, 3vw, 2rem);
+        background-color: #fff;
+        box-shadow: 0 4px 14px 0 rgba(0, 0, 0, 0.05);
+        /* prevents padding from affecting height and width */
+        box-sizing: border-box;
+        grid-column: span 12;
+        grid-row: span 1;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        position: relative;
+        z-index: 1;
+        transition: box-shadow 0.3s;
+
+        &:hover {
+          box-shadow: 0 4px 24px 5px rgba(69, 68, 68, 0.25);
+        }
+      }
+      .cs-icon {
+        width: (48/16rem);
+        height: auto;
+        margin: 0 0 (24/16rem) 0;
+      }
+
+      .cs-h3 {
+        /* 20px - 25px */
+        font-size: clamp(1.25rem, 2.5vw, 1.5625rem);
+        line-height: 1.2em;
+        font-weight: bold;
+        text-align: inherit;
+        margin: 0 0 (16/16rem) 0;
+        color: var(--headerColor);
+      }
+
+      .cs-item-text {
+        /* 14px - 16px */
+        font-size: clamp(0.875rem, 1.5vw, 1rem);
+        line-height: 1.5em;
+        max-width: (450/16rem);
+        margin: 0;
+        padding: 0;
+        color: var(--bodyTextColor);
+      }
+
+      .cs-background {
+        width: 100%;
+        height: 55%;
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: -2;
+
+        &:before {
+          /* Overlay */
+          content: "";
+          width: 100%;
+          height: 100%;
+          background: #111926;
+          opacity: 0.8;
+          position: absolute;
+          display: block;
+          top: 0;
+          left: 0;
+          z-index: 1;
+          /* prevents the cursor from interacting with it */
+          pointer-events: none;
+        }
+
+        img {
+          position: absolute;
+          top: 0;
+          left: 0;
+          height: 100%;
+          width: 100%;
+          object-fit: cover;
+          /* makes the top of the image start at the top of the parent */
+          object-position: top;
+        }
+      }
+    }
+  }
+
+  /* Tablet - 768px */
+  @media only screen and (min-width: 48rem) {
+    #hero-1618 {
+      padding-bottom: 0;
+      .cs-container {
+        align-items: flex-start;
+      }
+
+      .cs-content {
+        text-align: left;
+        margin-left: 0;
+        align-items: flex-start;
+      }
+
+      .cs-title {
+        text-align: left;
+      }
+
+      .cs-item {
+        grid-column: span 4;
+      }
+
+      .cs-background {
+        height: 87%;
+        &:before {
+          background: linear-gradient(
+            90deg,
+            #111926 21.41%,
+            rgba(17, 25, 38, 0.72) 34.98%,
+            rgba(17, 25, 38, 0) 62.53%
+          );
+          opacity: 1;
+        }
+      }
+    }
+  }
+
+  /* Large Desktop Parallax Effect - 100px */
+  @media only screen and (min-width: 100rem) {
+    #hero-1618 {
+      .cs-background {
+        background: var(--heroBgUrl);
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        /* creates the parallax effect */
+        background-attachment: fixed;
+        img {
+          display: none;
+        }
+      }
+    }
+  }
+
+  /* Dark Mode */
+  @media only screen and (min-width: 0rem) {
+    body.dark-mode {
+      #hero-1618 {
+        .cs-item {
+          background-color: var(--medium);
+          box-shadow: 0 4px 14px 0 rgba(0, 0, 0, 0.3);
+
+          &:hover {
+            box-shadow: 0 4px 24px 5px rgba(0, 0, 0, 0.5);
+          }
+
+          .cs-h3 {
+            color: var(--bodyTextColorWhite);
+          }
+
+          .cs-item-text {
+            color: var(--bodyTextColorWhite);
+            opacity: 0.85;
+          }
+        }
+      }
+    }
+  }
+</style>

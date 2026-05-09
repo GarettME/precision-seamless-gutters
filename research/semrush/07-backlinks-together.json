@@ -1,0 +1,24 @@
+{
+  "report": "backlinks_refdomains",
+  "database": "us",
+  "run_date": "2026-04-24",
+  "target": "togetherdesignbuild.com",
+  "target_type": "root_domain",
+  "note": "Top 30 referring domains by Authority Score. Pattern: mostly generic directory/citation sites (Yahoo, MapQuest, BBB, HomeAdvisor). Thin on local-Austin publications — this is an opportunity Blue Dog can exploit.",
+  "high_value_targets_for_blue_dog_outreach": [
+    {"domain": "bbb.org", "authority": 79, "type": "directory", "action": "Standard citation — submit Blue Dog listing"},
+    {"domain": "candysdirt.com", "authority": 37, "type": "Texas real estate blog", "action": "Pitch design-build stories or Austin project features; D/FW focused but covers TX broadly"},
+    {"domain": "upscalelivingmag.com", "authority": 35, "type": "Upscale living magazine", "action": "Pitch design-forward project features for their home section"},
+    {"domain": "homeadvisor.com", "authority": 57, "type": "directory/lead gen", "action": "Pro profile; also qualifies as a citation"},
+    {"domain": "procore.com", "authority": 55, "type": "Construction SaaS", "action": "Less relevant — likely editorial backlink from a customer story"}
+  ],
+  "additional_austin_targets_not_found_here_to_pitch": [
+    "austinmonthly.com",
+    "austin.culturemap.com",
+    "do512family.com",
+    "tribeza.com",
+    "austinarchitects.org (AIA Austin)",
+    "austinhomemag.com",
+    "do512.com"
+  ]
+}

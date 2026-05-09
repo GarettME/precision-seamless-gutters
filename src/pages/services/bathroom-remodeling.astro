@@ -1,0 +1,179 @@
+---
+// ============================================
+// BATHROOM REMODELING — /services/bathroom-remodeling/
+// Copy sourced from copy/services/bathroom-remodeling-austin.md
+// ============================================
+
+// Utils
+import { getImage } from "astro:assets";
+
+// Layout
+import ServiceLayout from "@layouts/ServiceLayout.astro";
+
+// Images (raw imports — Sharp pipeline via <Picture>)
+// TODO: swap for bathroom-specific banner + intro photos when available
+import bannerImage from "@assets/images/services/bathroom-remodeling.png";
+import introImage from "@assets/images/services/bathroom-remodeling.png";
+import whyImageOne from "@assets/images/services/bathroom-remodeling.png";
+import whyImageTwo from "@assets/images/services/home-additions.png";
+import processImageOne from "@assets/images/services/construction.jpg";
+import processImageTwo from "@assets/images/services/bathroom-remodeling.png";
+
+const optimizedBanner = await getImage({ src: bannerImage, format: "webp" });
+
+const service = {
+	meta: {
+		title: "Bathroom Remodel Austin, TX | Blue Dog Contracting",
+		seoDescription:
+			"Bathroom remodeling in Austin by owner-operator Brooks Haney. Design-led, fully licensed, no surprises on price. Free quote within 5 days.",
+	},
+
+	banner: {
+		title: "Bathroom Remodeling",
+		description:
+			"Austin bathrooms remodeled like pieces of art — proportion, material, line, finish. Written quote within 5 business days.",
+		image: optimizedBanner,
+	},
+
+	intro: {
+		titleHighlight: "Bathroom Remodeling",
+		titleSuffix: " in Austin, TX",
+		intro: [
+			"A bathroom should feel considered — not assembled. I remodel Austin bathrooms the way I approach a piece of art: proportion first, materials chosen like objects, and every seam tight enough that you'll never notice it.",
+			"I'm Brooks Haney, the owner. I'll be the one scoping your project, choosing the fixtures with you, and walking the job every day. No project managers, no rotating crews, no guessing what's happening behind the dust barrier.",
+		],
+		emphasis:
+			"Licensed & insured. Written quote in 5 business days. Owner on every site.",
+		listIntro:
+			"Here's how every Blue Dog bathroom project goes — from first call to final walkthrough:",
+		listItems: [
+			{
+				label: "Site visit",
+				description:
+					"Free, 45–60 minutes. I come to your home, look at the bathroom in person, and ask the questions a real quote needs answers to.",
+			},
+			{
+				label: "Written quote in 5 days",
+				description:
+					"Line-by-line proposal — materials, labor, permits, contingency. We'll review it together and I'll answer anything that isn't clear.",
+			},
+			{
+				label: "Design & material selections",
+				description:
+					"Two to three weeks choosing tile, fixtures, vanity, counter, and paint. I'll come with options that fit your taste and budget.",
+			},
+			{
+				label: "Build + final walkthrough",
+				description:
+					"A typical bathroom runs 4–8 weeks on site with weekly written updates. We don't close out until every detail meets your standards.",
+			},
+		],
+		image: introImage,
+		imageAlt:
+			"Master bathroom remodel in Austin, TX by Blue Dog Contracting",
+	},
+
+	whyChoose: {
+		title: "Why Choose Blue Dog",
+		introPara:
+			"Most Austin bathroom remodelers will send a salesperson to measure, a PM to manage, and a subcontractor to build. By the time your bath is done, you'll have met four people — and only one will have actually touched the tile. Blue Dog is different.",
+		reasons: [
+			{
+				heading: "Owner-Operated",
+				description:
+					"I take on a small, focused roster of bathroom projects each year because I work directly with every client. When you hire Blue Dog, you're hiring me — not a brand.",
+			},
+			{
+				heading: "Waterproofing Done Right",
+				description:
+					"Schluter-Kerdi or RedGard across the entire wet zone, cement board substrate — never drywall in a shower. We fix water problems, not tile over them.",
+			},
+			{
+				heading: "Art-Forward Detail",
+				description:
+					"My background in fine art and printmaking trained me to see the 1/8-inch gaps, grout wobbles, and fixture alignments before you do. That's the difference a bathroom remodel lives or dies on.",
+			},
+			{
+				heading: "Fully Licensed & Insured",
+				description:
+					"Texas general contractor with full liability and workers' comp. Proof of both goes to every client before we sign a contract.",
+			},
+		],
+		imageOne: whyImageOne,
+		imageOneAlt: "Completed bathroom remodel by Blue Dog Contracting in Austin, TX",
+		imageTwo: whyImageTwo,
+		imageTwoAlt: "Blue Dog Contracting bathroom remodel details",
+	},
+
+	process: {
+		title: "Master Bathroom Transformation",
+		paragraph:
+			"A full master suite bathroom remodel in South Austin — dated tile and a cramped layout replaced with a curbless shower, custom vanity, and stone counters designed to wear for decades.",
+		headingThree: "How I approached this project",
+		bullets: [
+			{
+				label: "Initial Consultation",
+				description:
+					"Walked the bathroom with the client and mapped the needs that mattered: more storage, accessible shower, natural light.",
+			},
+			{
+				label: "Design & Selections",
+				description:
+					"Three weeks of sample reviews — tile, stone, fixtures, vanity — with everything chosen on-site in their actual bathroom light.",
+			},
+			{
+				label: "Construction",
+				description:
+					"Six weeks on site — demo to install — with Schluter-Kerdi waterproofing, custom vanity build, and daily owner site visits.",
+			},
+			{
+				label: "Final Walkthrough",
+				description:
+					"Punch list complete. First-year callback scheduled. Delivered on time, on budget, zero change-order surprises.",
+			},
+		],
+		imageOne: processImageOne,
+		imageOneAlt: "Before: Austin bathroom awaiting renovation",
+		imageTwo: processImageTwo,
+		imageTwoAlt: "After: completed bathroom remodel by Blue Dog Contracting",
+	},
+
+	faq: {
+		title: "Bathroom Remodeling FAQs",
+		questions: [
+			{
+				question: "How much does a bathroom remodel cost in Austin?",
+				answer:
+					"Most Austin bathroom remodels fall between $15,000 and $75,000, depending on the size of the bathroom, the materials you choose, and whether we're moving plumbing or keeping the existing footprint. Powder rooms can run $8,000–$20,000. You'll get a detailed written quote within five business days of my site visit.",
+			},
+			{
+				question: "How long does a bathroom remodel take?",
+				answer:
+					"Most bathroom remodels take 4–8 weeks from the first day of demo to the final walkthrough. Master suite remodels with custom shower glass or structural changes can run 10–12 weeks. Larger jobs get a written schedule up front and weekly progress updates.",
+			},
+			{
+				question: "Do I need to move out of my home during the remodel?",
+				answer:
+					"Usually no — as long as you have at least one other bathroom. I set up dust barriers, protect your floors, and keep the work zone contained. For larger gut remodels where we're affecting plumbing for the whole house, we'll plan scheduled outages in advance.",
+			},
+			{
+				question: "Are you licensed and insured?",
+				answer:
+					"Yes. Blue Dog Contracting is a licensed general contractor in the state of Texas and carries full general liability and workers' compensation insurance. I'm happy to share proof of insurance and license verification before we sign anything.",
+			},
+			{
+				question: "Will I meet the people doing the work?",
+				answer:
+					"Yes — and you'll work with me, the owner, throughout. I run every bathroom project personally: site measurements, material selection, daily site visits, final walkthrough. The tradespeople on the job are vetted subcontractors I've used for years, not strangers.",
+			},
+			{
+				question: "Can you help with the design if I don't have a designer?",
+				answer:
+					"Yes. With my background in graphic design, fine art, and printmaking, I'll help you select tile, fixtures, vanities, lighting, and finishes. I can sketch concepts, walk you through showrooms, and make opinionated recommendations that fit your taste and budget.",
+			},
+		],
+	},
+};
+---
+
+<ServiceLayout {...service} />

@@ -1,0 +1,179 @@
+---
+// ============================================
+// COMMERCIAL REMODELING — /services/commercial/
+// Copy sourced from copy/services/commercial-remodeling-austin.md
+// ============================================
+
+// Utils
+import { getImage } from "astro:assets";
+
+// Layout
+import ServiceLayout from "@layouts/ServiceLayout.astro";
+
+// Images (raw imports — Sharp pipeline via <Picture>)
+// TODO: swap for commercial-specific banner + intro photos when available
+import bannerImage from "@assets/images/services/commercial.png";
+import introImage from "@assets/images/services/commercial.png";
+import whyImageOne from "@assets/images/services/commercial.png";
+import whyImageTwo from "@assets/images/services/custom-homes.png";
+import processImageOne from "@assets/images/services/construction.jpg";
+import processImageTwo from "@assets/images/services/commercial.png";
+
+const optimizedBanner = await getImage({ src: bannerImage, format: "webp" });
+
+const service = {
+	meta: {
+		title: "Commercial Remodeling Austin, TX | Blue Dog Contracting",
+		seoDescription:
+			"Commercial general contractor serving Austin. Offices, retail, restaurant buildouts. Minimal disruption, owner-operated, written quotes in 5 days.",
+	},
+
+	banner: {
+		title: "Commercial Remodeling",
+		description:
+			"Offices, retail, restaurants. Buildouts and remodels on a timeline that respects your operation.",
+		image: optimizedBanner,
+	},
+
+	intro: {
+		titleHighlight: "Commercial Remodeling",
+		titleSuffix: " in Austin, TX",
+		intro: [
+			"Does your office, shop, or restaurant need a makeover? With commercial remodeling experience and specialized crews, Blue Dog Contracting is here to serve your business — on a timeline that respects your operation.",
+			"I'm Brooks Haney, the owner. I take a small roster of commercial projects each year so I can stay hands-on. No salespeople between you and the person managing your buildout.",
+		],
+		emphasis:
+			"Licensed & insured in Texas. Work around your operating hours. Permit-pulling included.",
+		listIntro:
+			"Here's how every Blue Dog commercial project goes:",
+		listItems: [
+			{
+				label: "Site walk & scope",
+				description:
+					"Free. I visit with you — and your landlord or property manager if needed — to understand scope, operating constraints, and timeline.",
+			},
+			{
+				label: "Written quote in 5 days",
+				description:
+					"Line-by-line proposal with clear phasing and contingency, formatted cleanly enough that your finance team can model it.",
+			},
+			{
+				label: "Drawings + permitting",
+				description:
+					"I pull permits and submit drawings. For larger scopes I partner with a commercial architect you already have or can refer one.",
+			},
+			{
+				label: "Construction + turnover",
+				description:
+					"Phased around your operating hours. City inspections managed. Final walkthrough with you and the property manager.",
+			},
+		],
+		image: introImage,
+		imageAlt:
+			"Commercial interior buildout in Austin, TX by Blue Dog Contracting",
+	},
+
+	whyChoose: {
+		title: "Why Choose Blue Dog",
+		introPara:
+			"Commercial clients want a contractor who shows up on time, stays on budget, and doesn't disrupt the business. That's the bar — and it's how I run every commercial project I take.",
+		reasons: [
+			{
+				heading: "Work Around Your Hours",
+				description:
+					"Nights, weekends, closed days, or contained zones during business hours with dust barriers and noise mitigation. Scoped in the first meeting.",
+			},
+			{
+				heading: "Landlord + TI Coordination",
+				description:
+					"I handle the full property-manager relationship: drawings for approval, insurance on file, noise compliance, final signoff paperwork.",
+			},
+			{
+				heading: "Commercial Permits + Code",
+				description:
+					"Tighter accessibility, life-safety code, stricter inspection cadence. I pull permits and manage inspections as part of the scope.",
+			},
+			{
+				heading: "Fully Licensed & Insured",
+				description:
+					"Texas general contractor with full liability and workers' comp. Certificates provided to your landlord and finance team before work begins.",
+			},
+		],
+		imageOne: whyImageOne,
+		imageOneAlt: "Completed commercial buildout by Blue Dog Contracting in Austin",
+		imageTwo: whyImageTwo,
+		imageTwoAlt: "Blue Dog Contracting commercial project in progress",
+	},
+
+	process: {
+		title: "Office Buildout",
+		paragraph:
+			"A professional services firm's 2,800-square-foot office buildout in downtown Austin — reception, conference rooms, private offices, and a break room, all completed around the tenant's operating schedule.",
+		headingThree: "How I approached this project",
+		bullets: [
+			{
+				label: "Site Walk + Scope",
+				description:
+					"Walked the space with the client and property manager. Mapped operating constraints before scoping phasing.",
+			},
+			{
+				label: "Drawings + Permitting",
+				description:
+					"Partnered with a commercial designer, submitted drawings, and pulled all TI-required permits within three weeks.",
+			},
+			{
+				label: "Phased Construction",
+				description:
+					"Eight weeks of work — weeknights, weekends, and contained daytime zones — so the firm never had to close.",
+			},
+			{
+				label: "Turnover",
+				description:
+					"Final walkthrough with client and landlord. CO obtained. Punch list closed before the first full business day in the new space.",
+			},
+		],
+		imageOne: processImageOne,
+		imageOneAlt: "Before: Austin office space prior to buildout",
+		imageTwo: processImageTwo,
+		imageTwoAlt: "After: completed commercial buildout by Blue Dog Contracting",
+	},
+
+	faq: {
+		title: "Commercial Remodeling FAQs",
+		questions: [
+			{
+				question: "Are you a licensed commercial contractor in Texas?",
+				answer:
+					"Yes. Blue Dog Contracting is a licensed Texas general contractor with full general liability and workers' compensation insurance. Proof of both is provided before contract signing and filed with your landlord or property manager as needed.",
+			},
+			{
+				question: "Can you work after hours so my business stays open?",
+				answer:
+					"Yes. Most commercial remodels I run are phased around operating hours — nights, weekends, or closed days. We'll scope that in the first meeting and build it into the timeline and the quote.",
+			},
+			{
+				question: "Do you handle tenant-improvement (TI) projects?",
+				answer:
+					"Yes. I handle the full landlord/property-manager coordination, insurance certification, and TI work authorization process.",
+			},
+			{
+				question: "Do you pull commercial permits?",
+				answer:
+					"Yes. Commercial permitting fees are itemized in the quote and I manage the full inspection cycle through to certificate of occupancy.",
+			},
+			{
+				question: "What commercial project sizes do you take?",
+				answer:
+					"My sweet spot is $40,000 to $500,000. I'll take smaller scopes (a conference room reconfiguration, a bathroom remodel inside a larger office) when they fit the schedule. Very large ground-up commercial builds are outside my current scope — I focus on interior remodels and buildouts.",
+			},
+			{
+				question: "Can you match corporate brand standards?",
+				answer:
+					"Yes. I've built to provided brand standards before — wall color specs, flooring, fixtures, signage coordination. Bring the spec sheet and I'll execute it.",
+			},
+		],
+	},
+};
+---
+
+<ServiceLayout {...service} />

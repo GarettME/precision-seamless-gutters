@@ -1,0 +1,102 @@
+{
+  "report": "phrase_organic",
+  "database": "us",
+  "run_date": "2026-04-24",
+  "note": "SERP features codes: 3=sitelinks, 6=video, 9=image pack, 13=local pack, 21=people also ask, 36=featured snippet",
+  "queries": {
+    "kitchen remodel austin": {
+      "volume": 590,
+      "kd": 51,
+      "top_ranking_domains": [
+        "kitchencentral.com",
+        "yelp.com",
+        "jangelodesignbuild.com",
+        "reddit.com",
+        "fitbuildco.com",
+        "ubkitchens.com",
+        "togetherdesignbuild.com",
+        "atxkitchenremodeling.com",
+        "newcreationsaustin.com",
+        "catalystaustin.com",
+        "teamworkhomedesigns.com",
+        "anythingaroundthehouse.com",
+        "kitchcabinetry.com",
+        "reventbuilds.com",
+        "luxekitchenbath.com",
+        "kitchensbybell.com",
+        "austinremodeling-onpointconstruction.com",
+        "royaltyremodelingtx.com"
+      ]
+    },
+    "bathroom remodel austin": {
+      "volume": 880,
+      "kd": 17,
+      "top_ranking_domains": [
+        "rebath.com",
+        "jangelodesignbuild.com",
+        "yelp.com",
+        "togetherdesignbuild.com",
+        "reddit.com",
+        "fitbuildco.com",
+        "westshorehome.com",
+        "levesqueco.com",
+        "austindreamremodeling.com",
+        "skellybuild.com",
+        "thaconstruction.com",
+        "fivestarbathsolutions.com",
+        "statewideremodeling.com",
+        "teamworkhomedesigns.com",
+        "nuhorizonremodeling.com",
+        "zintex.com",
+        "blockrenovation.com",
+        "wildcreekcustom.com",
+        "callsalt.com"
+      ]
+    },
+    "home renovation austin": {
+      "volume": 170,
+      "kd": 13,
+      "top_ranking_domains": [
+        "simplyhome.co",
+        "skellybuild.com",
+        "yelp.com",
+        "qualityrenovations.org",
+        "austinshomerenovation.com",
+        "reddit.com",
+        "reventbuilds.com",
+        "jangelodesignbuild.com",
+        "roblesremodelingatx.com",
+        "austinrenovationworks.com",
+        "aceremodelingtx.com",
+        "austinarchitects.org",
+        "agchomeremodeling.com"
+      ]
+    }
+  },
+  "identified_competitors_for_deep_dive": [
+    {
+      "domain": "jangelodesignbuild.com",
+      "rationale": "Ranks for kitchen, bathroom, AND whole-home money terms. Design-build positioning most closely mirrors Blue Dog's art-forward angle."
+    },
+    {
+      "domain": "togetherdesignbuild.com",
+      "rationale": "Ranks for kitchen + bathroom. Another design-build competitor."
+    },
+    {
+      "domain": "reventbuilds.com",
+      "rationale": "Ranks for kitchen + whole-home. Strong full-home-remodel specialist."
+    },
+    {
+      "domain": "skellybuild.com",
+      "rationale": "Ranks for bathroom + whole-home. Broader remodeling positioning."
+    },
+    {
+      "domain": "fitbuildco.com",
+      "rationale": "Ranks for kitchen + bathroom. Similar scope to Blue Dog."
+    }
+  ],
+  "notable_dominance_threats": {
+    "rebath.com": "National franchise dominating bathroom — expect to lose to them on pure volume but not on design-forward positioning.",
+    "kitchencentral.com": "Ranks #1 on kitchen-remodel-austin. Appears to be a sales-focused brand — needs a gap-analysis pass."
+  }
+}

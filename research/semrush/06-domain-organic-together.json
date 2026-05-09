@@ -1,0 +1,36 @@
+{
+  "report": "domain_organic",
+  "database": "us",
+  "run_date": "2026-04-24",
+  "target": "togetherdesignbuild.com",
+  "note": "Top 30 organic keywords by traffic %. Key content patterns observed: (1) neighborhood landing pages, (2) listicle content ranking for comparison queries, (3) service-location hybrid pages.",
+  "pattern_analysis": {
+    "neighborhood_pages": [
+      {"url": "/full-home-remodel-austin-tx/dripping-springs/", "ranks_for": "remodel company in dripping springs texas", "position": 1, "volume": 90},
+      {"url": "/full-home-remodel-austin-tx/cedar-park/", "ranks_for": "home repair cedar park tx", "position": 4, "volume": 170}
+    ],
+    "listicle_pages": [
+      {
+        "url": "/top-10-best-remodeling-contractors-austin-tx/",
+        "ranks_for": ["top rated upscale renovation contractors austin area", "top luxury home renovation contractors austin texas", "custom remodeler", "home remodel consultant"],
+        "strategic_value": "Single piece of content capturing comparison-intent searchers late in funnel"
+      }
+    ],
+    "design_build_positioning": [
+      {"keyword": "design build remodeling", "volume": 320, "position": 5},
+      {"keyword": "design build remodel contractors", "volume": 170, "position": 8}
+    ]
+  },
+  "top_keywords_by_traffic_share": [
+    {"keyword": "together design & build", "volume": 110, "position": 1, "traffic_share": 1.77},
+    {"keyword": "together design and build", "volume": 170, "position": 1, "traffic_share": 0.84},
+    {"keyword": "together design & build dallas", "volume": 30, "position": 1, "traffic_share": 0.48},
+    {"keyword": "austin bathroom remodel", "volume": 590, "position": 3, "traffic_share": 0.40},
+    {"keyword": "home remodeling austin tx", "volume": 320, "position": 2, "traffic_share": 0.28},
+    {"keyword": "bath remodel austin", "volume": 390, "position": 3, "traffic_share": 0.26},
+    {"keyword": "bathroom remodel austin", "volume": 880, "position": 4, "traffic_share": 0.22},
+    {"keyword": "kitchen remodel austin", "volume": 590, "position": 7, "traffic_share": 0.22},
+    {"keyword": "remodel company in dripping springs texas", "volume": 90, "position": 1, "traffic_share": 0.22},
+    {"keyword": "home remodeling austin", "volume": 320, "position": 4, "traffic_share": 0.18}
+  ]
+}

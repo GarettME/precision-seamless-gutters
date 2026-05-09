@@ -1,0 +1,179 @@
+---
+// ============================================
+// EXTERIOR & OUTDOOR LIVING — /services/exterior/
+// Copy sourced from copy/services/outdoor-living-austin.md
+// ============================================
+
+// Utils
+import { getImage } from "astro:assets";
+
+// Layout
+import ServiceLayout from "@layouts/ServiceLayout.astro";
+
+// Images (raw imports — Sharp pipeline via <Picture>)
+// TODO: swap for outdoor-specific banner + intro photos when available
+import bannerImage from "@assets/images/services/exterior.png";
+import introImage from "@assets/images/services/exterior.png";
+import whyImageOne from "@assets/images/services/exterior.png";
+import whyImageTwo from "@assets/images/services/home-additions.png";
+import processImageOne from "@assets/images/services/construction.jpg";
+import processImageTwo from "@assets/images/services/exterior.png";
+
+const optimizedBanner = await getImage({ src: bannerImage, format: "webp" });
+
+const service = {
+	meta: {
+		title: "Outdoor Living Austin: Patios, Decks, Kitchens",
+		seoDescription:
+			"Outdoor living spaces in Austin: custom patios, outdoor kitchens, composite and wood decks. Owner-operator, design-led, quotes in 5 days.",
+	},
+
+	banner: {
+		title: "Exterior & Outdoor Living",
+		description:
+			"Austin patios, decks, and outdoor kitchens built to survive Texas summers, winter ice, and a decade of hosting.",
+		image: optimizedBanner,
+	},
+
+	intro: {
+		titleHighlight: "Outdoor Living",
+		titleSuffix: " in Austin, TX",
+		intro: [
+			"Texas weather rewards outdoor living — if you build it right. Get a patio, deck, or outdoor kitchen that actually survives Austin summers, winter ice storms, and a decade of hosting. Done correctly the first time.",
+			"I'm Brooks Haney, owner of Blue Dog Contracting. I design and build outdoor spaces that belong to the house — not add-ons that look like they were bolted on.",
+		],
+		emphasis:
+			"Licensed & insured. Real Texas-weather-tested materials. Owner on every site.",
+		listIntro:
+			"Here's how every Blue Dog outdoor project gets built:",
+		listItems: [
+			{
+				label: "Site visit",
+				description:
+					"I walk your yard, note drainage patterns, sun exposure, and existing structures, and understand how you want to use the space.",
+			},
+			{
+				label: "Written quote in 5 days",
+				description:
+					"Line-by-line proposal with material options and pricing, so you can decide what fits the budget and the aesthetic.",
+			},
+			{
+				label: "Design + material selections",
+				description:
+					"Two to four weeks. I bring stone, paver, and decking samples on site — it's critical to see them in your actual light.",
+			},
+			{
+				label: "Construction + seasonal check",
+				description:
+					"3–10 weeks on site. Permits pulled. Final walkthrough, plus a return visit after the first rainy month to confirm drainage performs.",
+			},
+		],
+		image: introImage,
+		imageAlt:
+			"Outdoor kitchen and patio in Austin, TX by Blue Dog Contracting",
+	},
+
+	whyChoose: {
+		title: "Why Choose Blue Dog",
+		introPara:
+			"The outdoor space should extend the house, not compete with it. My graphic-design training taught me about visual grammar — how a composition holds together. I apply the same thinking to outdoor projects: patio paving relates to interior flooring, pergola proportions match the house's roof pitch, outdoor kitchen cabinetry references the indoor cabinetry.",
+		reasons: [
+			{
+				heading: "Drainage Is Not Optional",
+				description:
+					"Austin clay soil moves with the seasons. Every project includes a drainage plan — where water goes, how the slab handles expansion, where the patio terminates. The difference between a 10-year and 20-year patio.",
+			},
+			{
+				heading: "Materials That Handle Texas",
+				description:
+					"Heat, UV, dramatic temperature swings, and hail. Every material I spec has been chosen for the climate. If something won't hold up, I'll tell you.",
+			},
+			{
+				heading: "Outdoor Kitchens, Built to Last",
+				description:
+					"Stainless components, weather-rated cabinetry, finishes that handle UV and the occasional storm. A well-built outdoor kitchen lasts 15+ years — a cheap one fails in five.",
+			},
+			{
+				heading: "Fully Licensed & Insured",
+				description:
+					"Texas general contractor with full liability and workers' comp. Permits pulled on every project that requires them.",
+			},
+		],
+		imageOne: whyImageOne,
+		imageOneAlt: "Completed outdoor living space by Blue Dog Contracting in Austin",
+		imageTwo: whyImageTwo,
+		imageTwoAlt: "Custom pergola and outdoor kitchen by Blue Dog Contracting",
+	},
+
+	process: {
+		title: "Full Outdoor Living Suite",
+		paragraph:
+			"A South Austin backyard transformed into a true outdoor living room — covered patio, outdoor kitchen, cedar pergola, and a drainage plan that survives every Austin rainstorm.",
+		headingThree: "How I approached this project",
+		bullets: [
+			{
+				label: "Site Visit",
+				description:
+					"Walked the yard with the clients, noted drainage and sun patterns, and mapped how they actually wanted to use the space.",
+			},
+			{
+				label: "Design + Material Selections",
+				description:
+					"Three weeks of sample reviews — stone, pavers, cedar, stainless cabinetry — all checked on-site in real light.",
+			},
+			{
+				label: "Construction",
+				description:
+					"Eight weeks on site. Permits pulled for the covered roof and gas line. Drainage graded first, paving second, kitchen last.",
+			},
+			{
+				label: "Seasonal Check",
+				description:
+					"Returned after the first heavy rain to confirm the drainage performed as designed. Zero water pooling, zero punch items.",
+			},
+		],
+		imageOne: processImageOne,
+		imageOneAlt: "Before: Austin backyard awaiting outdoor living build",
+		imageTwo: processImageTwo,
+		imageTwoAlt: "After: completed outdoor living suite by Blue Dog Contracting",
+	},
+
+	faq: {
+		title: "Outdoor Living FAQs",
+		questions: [
+			{
+				question: "How long do outdoor kitchens last in Austin?",
+				answer:
+					"A well-built outdoor kitchen with stainless components and weather-rated cabinetry easily lasts 15+ years with minimal maintenance. Cheap outdoor kitchens fail within five. The difference is almost entirely material quality — I'll show you what's worth the money and what isn't.",
+			},
+			{
+				question: "What's the best decking material for Austin?",
+				answer:
+					"For low maintenance and longevity, I recommend composite (Trex or TimberTech) — it handles Austin UV and humidity well and doesn't splinter. For warm-color patina and a traditional look, cedar — but it needs re-sealing every 2–3 years. Ipe is premium but expensive. I'll walk through the trade-offs with your budget in mind.",
+			},
+			{
+				question: "Can I get an outdoor kitchen installed before summer?",
+				answer:
+					"If you start the conversation in late winter (February–March), yes. Outdoor living is seasonal in Austin — clients who wait until May usually get queued into late summer or fall. Plan ahead for the outdoor season you want.",
+			},
+			{
+				question: "Do outdoor projects need permits?",
+				answer:
+					"Most do. Covered patios, decks over 30 inches above grade, gas lines for outdoor kitchens, and electrical additions all require permits. I pull them as part of the scope.",
+			},
+			{
+				question: "Do you build pools?",
+				answer:
+					"I don't build pools directly — pools are a specialized trade with their own licensing. I partner with pool builders I trust on integrated projects where the patio, deck, outdoor kitchen, and pool decking are designed as one.",
+			},
+			{
+				question: "Can you match my existing house's style?",
+				answer:
+					"Yes — and I think it matters a lot more than most contractors do. My design background means I look at proportion, trim, material, and rhythm of your existing house, and I design outdoor projects to extend that grammar.",
+			},
+		],
+	},
+};
+---
+
+<ServiceLayout {...service} />

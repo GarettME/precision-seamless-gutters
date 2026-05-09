@@ -1,0 +1,31 @@
+{
+  "report": "phrase_these",
+  "display_date": "20260315",
+  "run_date": "2026-04-24",
+  "note": "12-month trend index (rolling). Each value 0-1.00 shows relative search volume month-over-month, oldest to newest. 1.00 = peak of the window.",
+  "seasonality_read": {
+    "kitchen remodel austin": {
+      "trend_array": [1.00, 0.24, 0.45, 0.45, 0.30, 0.45, 0.45, 1.00, 0.55, 0.30, 0.45, 0.45],
+      "interpretation": "Double peak — early-spring and late-fall (likely Apr + Nov). Seasonality suggests publishing kitchen content by late Feb (to rank for spring wave) and again late September (for fall/winter wave)."
+    },
+    "bathroom remodel austin": {
+      "trend_array": [0.29, 1.00, 0.13, 0.04, 0.04, 0.10, 0.13, 0.20, 0.08, 0.03, 0.05, 0.10],
+      "interpretation": "Early spike (second month in window = roughly May) then low all year. Publish bathroom content by early April to capture the peak."
+    },
+    "home remodel austin tx": {
+      "trend_array": [0.03, 0.03, 0.03, 0.07, 1.00, 0.03, 0.03, 0.07, 0.03, 0.03, 0.15, 0.15],
+      "interpretation": "Single spike mid-window (~month 5). Likely Aug-Sep. Low ambient volume the rest of the year. Not a year-round anchor — use for seasonal push."
+    },
+    "outdoor kitchen austin": {
+      "trend_array": [0.19, 0.34, 0.26, 0.26, 0.26, 0.65, 0.53, 0.26, 0.19, 0.11, 0.26, 0.11],
+      "interpretation": "Classic outdoor seasonality — peaks in month 6-7 (Sep-Oct in this window) corresponding to post-Texas-summer planning for cooler months. Publish outdoor content by July to ride the peak."
+    }
+  },
+  "publishing_calendar_recommendation": {
+    "feb": "Publish / refresh kitchen remodel content before spring wave",
+    "mar-apr": "Publish / refresh bathroom content before peak",
+    "jul": "Publish outdoor living / deck / patio content before late-summer wave",
+    "sep": "Refresh kitchen content before fall wave",
+    "oct-nov": "Publish whole-home / addition content — Austinites plan big winter/spring projects"
+  }
+}

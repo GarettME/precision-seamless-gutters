@@ -1,0 +1,182 @@
+---
+// ESTATE CLEANOUT — /services/estate-cleanout/
+import { getImage } from "astro:assets";
+import ServiceLayout from "@layouts/ServiceLayout.astro";
+import {
+	buildServiceSchema,
+	buildFaqSchema,
+	buildBreadcrumbSchema,
+} from "@js/serviceSchema.js";
+
+import bannerImage from "@assets/images/site/living-room-cleaned.webp";
+import introImage from "@assets/images/site/garage-junk.webp";
+import whyImageOne from "@assets/images/site/living-room-cleaned.webp";
+import whyImageTwo from "@assets/images/site/empty-carport-after.webp";
+import processBefore from "@assets/images/site/messy-carport-before.jpg";
+import processAfter from "@assets/images/site/empty-carport-after.webp";
+
+const optimizedBanner = await getImage({ src: bannerImage, format: "webp" });
+
+const service = {
+	meta: {
+		title: "Estate Cleanout Byron, GA",
+		seoDescription:
+			"Compassionate estate cleanouts in Byron and across Houston County. Full-property clearouts after a loss, move, or downsize — handled with care and on your timeline.",
+	},
+	banner: {
+		title: "Estate Cleanouts",
+		description:
+			"Full-property cleanouts handled with care. Byron, Macon, Warner Robins, and across Houston County.",
+		image: optimizedBanner,
+	},
+	intro: {
+		titleHighlight: "Estate Cleanouts",
+		titleSuffix: " for Houston County Families",
+		intro: [
+			"Estate cleanouts are rarely about junk. They're about closing a chapter — a parent who passed, a grandparent moving into care, a home that has to be on the market by the end of the month. Cory's Cleanouts handles them with the patience and discretion they deserve.",
+			"We can do the whole house in one pass, or work in phases while you and the family go through what matters. We bring the manpower, the trailer, and the clean-up — you set the pace.",
+		],
+		emphasis:
+			"Discreet. Patient. Done on your timeline — same day, or over a week of staged visits.",
+		listIntro: "What an estate cleanout typically includes:",
+		listItems: [
+			{
+				label: "Initial walkthrough",
+				description:
+					"We meet you (or the family rep) at the property, walk every room, and identify items to keep, donate, sell, or haul.",
+			},
+			{
+				label: "Sorted removal",
+				description:
+					"Donations go to local partners. Recyclables get separated. Trash and unsalvageable items get hauled.",
+			},
+			{
+				label: "Heavy lifting",
+				description:
+					"Furniture, appliances, basement contents, attic boxes, garage tools — all of it cleared by our two-man crew.",
+			},
+			{
+				label: "Final clean",
+				description:
+					"Floors swept, surfaces wiped, every closet emptied. We hand the property back ready to list, sell, or hand to the next family.",
+			},
+		],
+		image: introImage,
+		imageAlt:
+			"Estate cleanout in progress at a Byron, GA home",
+	},
+	whyChoose: {
+		introPara:
+			"You shouldn't have to call three different contractors for an estate cleanout. We're set up to handle the entire job — sorting, hauling, donation drops, and the final broom-finish — from a single phone call.",
+		reasons: [
+			{
+				heading: "Single Point of Contact",
+				description:
+					"You call once. We coordinate the donations, the haul-offs, the recycling, and the final clean. No bouncing between vendors.",
+			},
+			{
+				heading: "Patient & Respectful",
+				description:
+					"Estates carry weight. We work quietly, ask before we move anything sentimental, and never rush the family through it.",
+			},
+			{
+				heading: "Donation Partners",
+				description:
+					"Furniture, clothing, and usable goods go to local nonprofits when you want them to — keeps the cost down and helps the community.",
+			},
+			{
+				heading: "Realtor-Ready Finish",
+				description:
+					"By the time we're done, the property is broom-clean and listing-ready. No staging needed before the photographer comes.",
+			},
+		],
+		imageOne: whyImageOne,
+		imageOneAlt: "Living room cleared and cleaned after an estate cleanout",
+		imageTwo: whyImageTwo,
+		imageTwoAlt: "Empty carport ready for the next chapter",
+	},
+	process: {
+		title: "Full-House Cleanout in Three Visits",
+		paragraph:
+			"A family in Macon needed their late father's home cleared before listing it. Decades of belongings, a packed garage, a basement workshop, and an attic that hadn't been opened in a long time. We did it in three staged visits over six days.",
+		headingThree: "How we handled it",
+		bullets: [
+			{
+				label: "Walkthrough & plan",
+				description:
+					"Met with the executor, walked every room, and built a plan that kept the family in control of what stayed and what went.",
+			},
+			{
+				label: "Visit 1: keepsakes & donations",
+				description:
+					"Boxed and labeled the items the family wanted to keep. Drove the donation load to a local nonprofit on the same day.",
+			},
+			{
+				label: "Visit 2: heavy lift",
+				description:
+					"Cleared the basement workshop, the appliances, and the furniture. Two trailer loads in one afternoon.",
+			},
+			{
+				label: "Visit 3: final pass",
+				description:
+					"Cleared the attic, swept the house, and walked it with the family. Listed the next week.",
+			},
+		],
+		imageOne: processBefore,
+		imageOneAlt: "Cluttered carport before estate cleanout in Macon, GA",
+		imageTwo: processAfter,
+		imageTwoAlt: "Cleared and broom-finished property after estate cleanout",
+	},
+	faq: {
+		title: "Estate Cleanout FAQs",
+		questions: [
+			{
+				question: "How much does an estate cleanout cost?",
+				answer:
+					"It depends on the size of the property and how much is in it. A small one-bedroom or condo cleanout runs $600–$1,200. A typical 3-bed home is $1,500–$3,500. Larger properties with full garages, sheds, or workshops can run higher — we'll quote it accurately after a walkthrough.",
+			},
+			{
+				question: "Can you work around the family's timeline?",
+				answer:
+					"Always. We'll do it in one day, two visits, or stretch it across a week so the family has time to sort. Just tell us what you need.",
+			},
+			{
+				question: "Do you donate items where possible?",
+				answer:
+					"Yes. Furniture and household goods in usable condition go to local Houston County nonprofits when you want them to. Lowers the disposal cost and keeps usable goods out of the landfill.",
+			},
+			{
+				question: "Can you handle the cleanout if I'm out of state?",
+				answer:
+					"Yes. We work with executors, family members, and realtors remotely. Send us photos or a video walkthrough and we'll quote it; we'll keep you updated with photos throughout the job.",
+			},
+			{
+				question: "Do you offer realtor or executor pricing?",
+				answer:
+					"For repeat realtor and probate-attorney clients, we have flat-rate pricing tiers based on home size. Reach out and we'll set up a standing arrangement.",
+			},
+		],
+	},
+};
+
+const serviceSchema = buildServiceSchema({
+	name: "Estate Cleanout",
+	description: service.meta.seoDescription,
+	slug: "estate-cleanout",
+	serviceType: "Estate cleanout and property clearance",
+});
+const faqSchema = buildFaqSchema(service.faq.questions);
+const breadcrumbSchema = buildBreadcrumbSchema([
+	{ name: "Home", url: "/" },
+	{ name: "Services", url: "/services/" },
+	{ name: "Estate Cleanout", url: "/services/estate-cleanout/" },
+]);
+---
+
+<ServiceLayout {...service}>
+	<Fragment slot="schema">
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+	</Fragment>
+</ServiceLayout>

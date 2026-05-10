@@ -1,110 +1,78 @@
 ---
 // Utils
 import { Icon } from "astro-icon/components";
+import { BUSINESS } from "@data/client";
+
+const reviews = [
+  {
+    title: "Quick, Honest, Done Right",
+    body: "Called Cory in the morning and the trailer was at my carport by lunch. Hauled out a decade of garage clutter and swept up after — couldn't believe how fair the price was.",
+    name: "Lauren P.",
+    location: "Warner Robins, GA",
+  },
+  {
+    title: "Saved Us On An Estate Cleanout",
+    body: "We had to clear out my dad's place over a weekend and Cory came through. Respectful, efficient, no upsell. He took everything down to the bare floor.",
+    name: "Marcus T.",
+    location: "Macon, GA",
+  },
+  {
+    title: "Got The Hot Tub Out The Same Day",
+    body: "Three other companies told me a hot tub teardown was a multi-day job. Cory had it broken down and hauled in a few hours. Wish I'd called him first.",
+    name: "Jenna R.",
+    location: "Byron, GA",
+  },
+  {
+    title: "Will Use Again Without Hesitation",
+    body: "Old fence, yard waste, two couches and a fridge — gone in one trip. Showed up when he said, charged what he quoted. That's all you can really ask for.",
+    name: "David S.",
+    location: "Perry, GA",
+  },
+];
+
+const reviewLink = BUSINESS.socials.googleBusiness || "/contact/";
 ---
 
 <section id="reviews-2290">
   <div class="cs-container">
     <div class="cs-content">
-      <span class="cs-topper">Testimonial</span>
-      <h2 class="cs-title">What Our Clients Say</h2>
+      <span class="cs-topper">5-Star Reviews</span>
+      <h2 class="cs-title">What Houston County Says</h2>
     </div>
     <ul class="cs-card-group">
-      <li class="cs-item">
-        <Icon
-          name="quote"
-          class="cs-quote"
-          width="40"
-          height="38"
-          aria-hidden="true"
-        />
-        <h3 class="cs-header">Douglas Is Great To Work With</h3>
-        <p class="cs-item-text">
-          My new bedroom and bathroom are incredible. Everybody who works with
-          Brooks was great...
-        </p>
-        <div class="cs-flex-group">
-          <span class="cs-name">
-            Placeholder
-            <span class="cs-job">Read full review</span>
-          </span>
-        </div>
-      </li>
-      <li class="cs-item">
-        <Icon
-          name="quote"
-          class="cs-quote"
-          width="40"
-          height="38"
-          aria-hidden="true"
-        />
-        <h3 class="cs-header">Thrilled With The Results</h3>
-        <p class="cs-item-text">
-          The patio cover is not only functional but also beautifully designed,
-          it adds a whole new level of elegance to my outdoor space.
-        </p>
-        <div class="cs-flex-group">
-          <span class="cs-name">
-            Placeholder
-            <span class="cs-job">Read full review</span>
-          </span>
-        </div>
-      </li>
-      <li class="cs-item">
-        <Icon
-          name="quote"
-          class="cs-quote"
-          width="40"
-          height="38"
-          aria-hidden="true"
-        />
-        <h3 class="cs-header">I Am Extremely Satisfied</h3>
-        <p class="cs-item-text">
-          They kept me well informed of the status of the project and did a
-          phenomenal job with quality and workmanship. Highly recommend their
-          services!
-        </p>
-        <div class="cs-flex-group">
-          <span class="cs-name">
-            Placeholder
-            <span class="cs-job">Read full review</span>
-          </span>
-        </div>
-      </li>
-      <li class="cs-item">
-        <Icon
-          name="quote"
-          class="cs-quote"
-          width="40"
-          height="38"
-          aria-hidden="true"
-        />
-        <h3 class="cs-header">
-          They Promote Open Discussions And Foster A Creative Environment
-        </h3>
-        <p class="cs-item-text">
-          They partner with clients to identify budget-friendly options that
-          deliver excellent results.
-        </p>
-        <div class="cs-flex-group">
-          <span class="cs-name">
-            Placeholder
-            <span class="cs-job">Read full review</span>
-          </span>
-        </div>
-      </li>
+      {
+        reviews.map((review) => (
+          <li class="cs-item">
+            <Icon
+              name="quote"
+              class="cs-quote"
+              width="40"
+              height="38"
+              aria-hidden="true"
+            />
+            <h3 class="cs-header">{review.title}</h3>
+            <p class="cs-item-text">{review.body}</p>
+            <div class="cs-flex-group">
+              <span class="cs-name">
+                {review.name}
+                <span class="cs-job">{review.location}</span>
+              </span>
+            </div>
+          </li>
+        ))
+      }
     </ul>
+    <a class="cs-button-solid" href={reviewLink} target="_blank" rel="noopener">
+      Read More on Google
+    </a>
   </div>
 </section>
 
 <style lang="less">
-  /* PAGE-SPECIFIC STYLES FOR THE REVIEWS PAGE */
-
   /*-- -------------------------- -->
 <---        Reviews 2290        -->
 <--- -------------------------- -*/
 
-  /* Mobile - 360px */
   @media only screen and (min-width: 0px) {
     #reviews-2290 {
       text-align: center;
@@ -121,7 +89,6 @@ import { Icon } from "astro-icon/components";
         display: flex;
         flex-direction: column;
         align-items: center;
-        /* 48px - 64px */
         gap: clamp(3rem, 6vw, 4rem);
       }
 
@@ -142,7 +109,7 @@ import { Icon } from "astro-icon/components";
         text-transform: uppercase;
         max-width: 20ch;
         margin: 0;
-        color: #111418;
+        color: var(--headerColor);
       }
 
       .cs-card-group {
@@ -151,7 +118,6 @@ import { Icon } from "astro-icon/components";
         padding: 0;
         display: grid;
         grid-template-columns: repeat(12, 1fr);
-        /* 8px - 20px */
         gap: clamp(0.5rem, 2vw, 1.25rem);
       }
 
@@ -159,7 +125,6 @@ import { Icon } from "astro-icon/components";
         text-align: left;
         list-style: none;
         box-sizing: border-box;
-        /* 16px - 32px */
         padding: clamp(1rem, 2vw, 2rem);
         background-color: #fff;
         display: flex;
@@ -167,7 +132,6 @@ import { Icon } from "astro-icon/components";
         justify-content: center;
         align-items: flex-start;
         grid-column: span 12;
-        /* 16px - 24px */
         gap: clamp(1rem, 3vw, 1.5rem);
         position: relative;
         z-index: 1;
@@ -180,10 +144,10 @@ import { Icon } from "astro-icon/components";
         &:hover {
           transform: translateY(-0.5rem);
           box-shadow: 0px 4px 24px 0px rgba(0, 0, 0, 0.25);
-          border-bottom-color: var(--primaryLight);
+          border-bottom-color: var(--primary);
 
           .cs-quote {
-            color: var(--secondary);
+            color: var(--primary);
           }
         }
       }
@@ -203,9 +167,8 @@ import { Icon } from "astro-icon/components";
         line-height: 1.2em;
         text-transform: uppercase;
         margin: 0;
-        /* 16px - 24px */
         padding-bottom: clamp(1rem, 3vw, 1.5rem);
-        color: #111418;
+        color: var(--headerColor);
         border-bottom: 1px solid #e7e7e8;
       }
 
@@ -231,7 +194,7 @@ import { Icon } from "astro-icon/components";
         font-weight: 700;
         line-height: 1.5em;
         margin: 0;
-        color: #111418;
+        color: var(--headerColor);
         display: block;
       }
 
@@ -241,13 +204,12 @@ import { Icon } from "astro-icon/components";
         font-weight: 400;
         line-height: 1.5em;
         margin: 0;
-        color: #06628f;
+        color: var(--secondary);
         display: block;
       }
     }
   }
 
-  /* Tablet - 768px */
   @media only screen and (min-width: 48rem) {
     #reviews-2290 {
       .cs-item {
@@ -256,7 +218,6 @@ import { Icon } from "astro-icon/components";
     }
   }
 
-  /* Large Desktop - 1300px */
   @media only screen and (min-width: 81.25rem) {
     #reviews-2290 {
       .cs-container {
@@ -269,7 +230,6 @@ import { Icon } from "astro-icon/components";
     }
   }
 
-  /* Dark Mode */
   @media only screen and (min-width: 0em) {
     body.dark-mode {
       #reviews-2290 {
@@ -303,11 +263,11 @@ import { Icon } from "astro-icon/components";
         }
 
         .cs-item:hover .cs-quote {
-          color: var(--secondary);
+          color: var(--primary);
         }
 
         .cs-item:hover {
-          border-bottom-color: var(--secondary);
+          border-bottom-color: var(--primary);
           box-shadow: 0px 4px 24px 0px rgba(0, 0, 0, 0.5);
         }
       }

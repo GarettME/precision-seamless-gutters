@@ -91,14 +91,14 @@ const { questions, title = "Frequently Asked Questions" } = Astro.props;
         &.active {
           .cs-button {
             background-color: var(--primary);
-            color: var(--bodyTextColorWhite);
+            color: var(--headerColor);
 
             &:before {
-              background-color: var(--secondaryLight);
+              background-color: var(--headerColor);
               transform: rotate(315deg);
             }
             &:after {
-              background-color: var(--secondaryLight);
+              background-color: var(--headerColor);
               transform: rotate(-315deg);
             }
           }
@@ -207,12 +207,12 @@ const { questions, title = "Frequently Asked Questions" } = Astro.props;
           background-color: var(--accent);
           &.active {
             .cs-button {
-              background-color: var(--secondaryLight);
-              color: var(--primary);
+              background-color: var(--primary);
+              color: var(--headerColor);
 
               &:before,
               &:after {
-                background-color: var(--primary);
+                background-color: var(--headerColor);
               }
             }
           }

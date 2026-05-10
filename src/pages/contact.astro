@@ -1,7 +1,6 @@
 ---
 // Utils
 import { getImage } from "astro:assets";
-import { Icon } from "astro-icon/components";
 
 // Components
 import BaseLayout from "@layouts/BaseLayout.astro";
@@ -9,39 +8,44 @@ import Banner from "@components/Banner/Banner.astro";
 
 // Data
 import { BUSINESS } from "@data/client";
+import { SERVICES } from "@data/services";
 
 // Images
-import bannerImage from "@assets/images/banners/kitchen-remodeling.png"; // TODO: swap for a contact-specific banner when available
-import bgImage from "@assets/images/services/construction.jpg";
+import bannerImage from "@assets/images/site/full-trailer.webp";
+import bgImage from "@assets/images/site/junk-trailer.webp";
 const optimizedImage = await getImage({ src: bannerImage, format: "webp" });
 ---
 
 <BaseLayout
-  title="Contact"
-  description="Get in touch with Blue Dog Contracting — Austin's trusted general contractor and remodeler. Free estimates within 5 business days of a site visit."
+  title="Contact Cory's Cleanouts"
+  description="Get in touch for a free junk removal quote. Same-day service across Byron, Macon, Warner Robins, and all of Houston County. Call (850) 483-4522 or send a message."
   heroImage={optimizedImage}
 >
   <Banner
-    title="Contact"
-    description="Reach out for a free estimate — we respond quickly and get your project moving."
+    title="Contact Us"
+    description="Free quotes by phone, text, or message. Same-day service when we can swing it."
     image={optimizedImage}
   />
 
   <!-- ============================================ -->
-  <!--                   Contact                    -->
+  <!--                   Contact form                -->
   <!-- ============================================ -->
-
   <section id="contact-2320">
     <div class="cs-container">
       <div class="cs-content">
-        <span class="cs-topper">Contact Us</span>
-        <h2 class="cs-title">Get In Touch With Blue Dog Contracting</h2>
-        <!--Form-->
+        <span class="cs-topper">Free Quote</span>
+        <h2 class="cs-title">Tell us what you need hauled</h2>
+        <p class="cs-text">
+          The fastest way to a quote is a phone call or a text with a couple
+          of photos. Or fill out the form below and we'll get back to you the
+          same day.
+        </p>
         <form
           class="cs-form"
           id="cs-form-323-2320"
           name="Contact Form"
           method="post"
+          data-netlify="true"
         >
           <label class="cs-label">
             Name
@@ -50,7 +54,7 @@ const optimizedImage = await getImage({ src: bannerImage, format: "webp" });
               required
               type="text"
               name="name"
-              placeholder="Name"
+              placeholder="Your name"
             />
           </label>
           <label class="cs-label cs-email">
@@ -60,7 +64,7 @@ const optimizedImage = await getImage({ src: bannerImage, format: "webp" });
               required
               type="email"
               name="email"
-              placeholder="Email"
+              placeholder="you@email.com"
             />
           </label>
           <label class="cs-label cs-phone">
@@ -70,53 +74,47 @@ const optimizedImage = await getImage({ src: bannerImage, format: "webp" });
               required
               type="tel"
               name="phone"
-              placeholder="Phone"
+              placeholder="(555) 555-5555"
             />
           </label>
           <label class="cs-label cs-services">
-            Services
-            <select class="cs-input" name="Services">
-              <option value="" disabled selected>Select a Service</option>
-              <option value="Kitchen Remodeling">Kitchen Remodeling</option>
-              <option value="Bathroom Remodeling">Bathroom Remodeling</option>
-              <option value="Custom Home Building">Custom Home Building</option>
-              <option value="Home Additions">Home Additions</option>
-              <option value="Commercial Remodeling"
-                >Commercial Remodeling</option
-              >
-              <option value="Exterior & Outdoor Living"
-                >Exterior & Outdoor Living</option
-              >
-              <option value="Other">Other</option>
+            Service Needed
+            <select class="cs-input" name="service">
+              <option value="" disabled selected>Select a service</option>
+              {SERVICES.map((s) => <option value={s.title}>{s.title}</option>)}
+              <option value="Other">Not sure / Other</option>
             </select>
           </label>
           <label class="cs-label">
-            Message
+            What needs hauled?
             <textarea
               class="cs-input cs-textarea"
               required
-              name="Message"
-              placeholder="Write message..."></textarea>
+              name="message"
+              placeholder="Briefly describe what you need cleared, the address, and any access notes."></textarea>
           </label>
           <button class="cs-button-solid cs-submit" type="submit"
             >Send Message</button
           >
         </form>
       </div>
-      <!--Map Image, pin is made in the Figma then export as one image-->
+      <!-- Map (defaults to Byron, GA address until a real Maps embed is provided) -->
       <div class="cs-map">
         <div class="cs-iframe-wrapper">
           <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3448.0234307168535!2d-97.8013421!3d30.207878700000002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8644b52cf96f633d%3A0x89e60b94323f3735!2sBlue%20Dog%20Contracting%20LLC!5e0!3m2!1sen!2sus!4v1776962399400!5m2!1sen!2sus"
+            src="https://www.google.com/maps?q=Byron%2C+GA+31008&output=embed"
             width="600"
             height="450"
             style="border:0;"
             allowfullscreen=""
             loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"></iframe>
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Cory's Cleanouts service area map"></iframe>
         </div>
       </div>
     </div>
+
+    <!-- Working hours band -->
     <div class="cs-container2">
       <picture class="cs-background">
         <img
@@ -131,9 +129,7 @@ const optimizedImage = await getImage({ src: bannerImage, format: "webp" });
       </picture>
       <div class="cs-hours">
         <div class="cs-topper">Working Hours</div>
-        <span class="cs-hours-info"
-          >Monday – Friday: 8:00 AM – 5:00 PM • Saturday – Sunday: Closed</span
-        >
+        <span class="cs-hours-info">{BUSINESS.hours.display}</span>
       </div>
     </div>
   </section>
@@ -144,33 +140,28 @@ const optimizedImage = await getImage({ src: bannerImage, format: "webp" });
 <---          Contact           -->
 <--- -------------------------- -*/
 
-  /* Mobile - 360px */
   @media only screen and (min-width: 0rem) {
     #contact-2320 {
       padding: var(--sectionPadding);
       display: flex;
       flex-direction: column;
-      /* 48px - 64px */
       gap: clamp(3rem, 6vw, 4rem);
       position: relative;
       z-index: 1;
 
       .cs-container {
         width: 100%;
-        /* changes to 1280px at desktop */
         max-width: (580/16rem);
         margin: auto;
         display: flex;
         justify-content: center;
         align-items: center;
         flex-direction: column;
-        /* 48px - 64px */
         gap: clamp(3rem, 6vw, 4rem);
       }
 
       .cs-container2 {
         width: 100%;
-        /* changes to 1280px at desktop */
         max-width: (580/16rem);
         padding: (80/16rem) (48/16rem);
         margin: auto;
@@ -187,7 +178,11 @@ const optimizedImage = await getImage({ src: bannerImage, format: "webp" });
       }
 
       .cs-title {
-        margin-bottom: (32/16rem);
+        margin-bottom: (16/16rem);
+      }
+
+      .cs-text {
+        margin-bottom: (24/16rem);
       }
 
       .cs-form {
@@ -200,7 +195,6 @@ const optimizedImage = await getImage({ src: bannerImage, format: "webp" });
       }
 
       .cs-label {
-        /* 14px - 16px */
         font-size: clamp(0.875rem, 1.5vw, 1rem);
         width: 100%;
         color: var(--headerColor);
@@ -218,9 +212,8 @@ const optimizedImage = await getImage({ src: bannerImage, format: "webp" });
         padding: 0;
         padding-left: (24/16rem);
         color: var(--headerColor);
-        background-color: #f7f7f7;
-        border: none;
-        /* prevents padding from adding to height and width */
+        background-color: var(--bgLight);
+        border: 1px solid #e3e6e1;
         box-sizing: border-box;
         &::placeholder {
           color: #7d799c;
@@ -243,7 +236,6 @@ const optimizedImage = await getImage({ src: bannerImage, format: "webp" });
         transition: color 0.3s;
         &:hover {
           cursor: pointer;
-          color: var(--secondary);
         }
       }
 
@@ -261,7 +253,6 @@ const optimizedImage = await getImage({ src: bannerImage, format: "webp" });
         position: absolute;
         top: 0;
         left: 0;
-        /* 40px - 56px */
         bottom: clamp(2.5rem, 5vw, 3.5rem);
 
         iframe {
@@ -274,63 +265,6 @@ const optimizedImage = await getImage({ src: bannerImage, format: "webp" });
         }
       }
 
-      .cs-box {
-        width: 90%;
-        max-width: (450/16rem);
-        /* 16px - 32px top & bottom */
-        /* 16px left & right */
-        padding: clamp(1rem, 3vw, 2rem) clamp(1rem, 2.4vw, 1rem);
-        background-color: #fff;
-        display: flex;
-        align-items: flex-start;
-        gap: (8/16rem);
-        position: absolute;
-        bottom: 0;
-        left: 50%;
-        transform: translateX(-50%);
-        z-index: 100;
-
-        &:before {
-          content: "";
-          width: 100%;
-          height: 100%;
-          background: var(--primary);
-          pointer-events: none;
-          opacity: 0.1;
-          display: block;
-          position: absolute;
-          top: 0;
-          left: 0;
-          z-index: -1;
-        }
-      }
-
-      .cs-icon {
-        width: (32/16rem);
-        height: auto;
-        display: block;
-      }
-
-      .cs-flex {
-        display: flex;
-        flex-direction: column;
-      }
-
-      .cs-header {
-        font-size: (20/16rem);
-        font-weight: 700;
-        line-height: 1.2em;
-        margin: 0 0 (8/16rem);
-        color: var(--headerColor);
-      }
-
-      .cs-address {
-        font-size: clamp(0.75rem, 2.8vw, 1rem);
-        line-height: 1.5em;
-        margin: 0;
-        color: var(--bodyTextColor);
-      }
-
       .cs-hours {
         text-align: center;
         display: flex;
@@ -339,7 +273,6 @@ const optimizedImage = await getImage({ src: bannerImage, format: "webp" });
       }
 
       .cs-hours-info {
-        /* 20px - 25px */
         font-size: clamp(1.25rem, 3vw, 1.5625rem);
         line-height: 1.2em;
         font-weight: 700;
@@ -359,13 +292,12 @@ const optimizedImage = await getImage({ src: bannerImage, format: "webp" });
         z-index: -1;
 
         &:before {
-          /* background color overlay */
           content: "";
           position: absolute;
           display: block;
           height: 100%;
           width: 100%;
-          background: #000;
+          background: var(--headerColor);
           opacity: 0.72;
           top: 0;
           left: 0;
@@ -378,14 +310,12 @@ const optimizedImage = await getImage({ src: bannerImage, format: "webp" });
           left: 0;
           height: 100%;
           width: 100%;
-          /* Makes img tag act as a background image */
           object-fit: cover;
         }
       }
     }
   }
 
-  /* Small Desktop - 1024px */
   @media only screen and (min-width: 64rem) {
     #contact-2320 {
       .cs-container {
@@ -402,7 +332,6 @@ const optimizedImage = await getImage({ src: bannerImage, format: "webp" });
 
       .cs-content {
         max-width: (522/16rem);
-        /* 24px - 80px */
         padding: clamp(2rem, 5vw, 5rem) 0;
       }
 
@@ -413,17 +342,9 @@ const optimizedImage = await getImage({ src: bannerImage, format: "webp" });
         margin-left: 0;
       }
 
-      .cs-title {
-        max-width: (522/16rem);
-      }
-
       .cs-services,
       .cs-phone {
         width: 47%;
-      }
-
-      .cs-button-solid {
-        margin-left: 0;
       }
 
       .cs-map {
@@ -439,21 +360,16 @@ const optimizedImage = await getImage({ src: bannerImage, format: "webp" });
     body.dark-mode {
       #contact-2320 {
         .cs-topper {
-          color: var(--secondaryLight);
+          color: var(--primaryLight);
         }
 
-        .cs-title,
-        .cs-header,
-        .cs-address {
+        .cs-title {
           color: var(--bodyTextColorWhite);
         }
 
-        .cs-box {
-          background-color: var(--dark);
-          &:before {
-            background-color: #000;
-            opacity: 0.4;
-          }
+        .cs-text {
+          color: var(--bodyTextColorWhite);
+          opacity: 0.85;
         }
 
         .cs-label {
@@ -463,6 +379,7 @@ const optimizedImage = await getImage({ src: bannerImage, format: "webp" });
         .cs-input {
           background-color: rgba(255, 255, 255, 0.05);
           color: var(--bodyTextColorWhite);
+          border-color: rgba(255, 255, 255, 0.1);
           &::placeholder {
             color: #fff;
             opacity: 0.5;

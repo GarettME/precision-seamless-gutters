@@ -1,59 +1,6 @@
 ---
-// Utils
 import { Picture } from "astro:assets";
-
-// Assets
-import bathroomRemodeling from "@assets/images/services/bathroom-remodeling.png";
-import kitchenRemodeling from "@assets/images/services/kitchen-remodeling.png";
-import commercial from "@assets/images/services/commercial.png";
-import exterior from "@assets/images/services/exterior.png";
-import homeAdditions from "@assets/images/services/home-additions.png";
-import customHomes from "@assets/images/services/custom-homes.png";
-
-const services = [
-  {
-    title: "Kitchen Remodeling",
-    href: "/services/kitchen-remodeling/",
-    image: kitchenRemodeling,
-    description:
-      "Full custom kitchens, cabinet refreshes, and everything between. Built around how you actually cook, entertain, and live — not a showroom template.",
-  },
-  {
-    title: "Bathroom Remodeling",
-    href: "/services/bathroom-remodeling/",
-    image: bathroomRemodeling,
-    description:
-      "From master-suite redesigns to guest-bath refreshes. Waterproofing done right, finishes chosen like paintings, fixtures selected to last.",
-  },
-  {
-    title: "Custom Homes",
-    href: "/services/custom-homes/",
-    image: customHomes,
-    description:
-      "The house of your dreams, built by local experts, at a competitive price. Big or small, I help design, construct, and finish your vision into reality.",
-  },
-  {
-    title: "Home Additions",
-    href: "/services/home-additions/",
-    image: homeAdditions,
-    description:
-      "Adding a room, a story, or a sunroom gives you more living area tailored to your life — without the hassle of moving.",
-  },
-  {
-    title: "Commercial Remodeling",
-    href: "/services/commercial/",
-    image: commercial,
-    description:
-      "Offices, shops, restaurants. Vast commercial experience and specialized crews ready to serve your business, on a timeline that respects your operation.",
-  },
-  {
-    title: "Exterior & Outdoor Living",
-    href: "/services/exterior/",
-    image: exterior,
-    description:
-      "Concrete patios, wood and composite decks, outdoor kitchens. I also do accessible remodels to make your property wheelchair friendly.",
-  },
-];
+import { SERVICES } from "@data/services";
 ---
 
 <!-- ============================================ --><!--                    Services                  --><!-- ============================================ -->
@@ -61,22 +8,22 @@ const services = [
   <div class="cs-container">
     <div class="cs-content">
       <div class="cs-flex-group">
-        <span class="cs-topper">What I Do</span>
-        <h2 class="cs-title">Remodeling Services for Austin</h2>
+        <span class="cs-topper">What We Haul</span>
+        <h2 class="cs-title">Eight services. One phone call.</h2>
       </div>
       <p class="cs-text">
-        From kitchens and baths to whole-home remodels and commercial
-        buildouts — every project scoped, designed, and built with the same
-        person on the job from first estimate to final walkthrough.
+        From a single fridge to a full estate cleanout, Cory's Cleanouts
+        handles the whole thing — quoted up front, hauled in one trip when
+        we can, and finished with a swept floor.
       </p>
     </div>
     <ul class="cs-card-group">
       {
-        services.map((service) => (
+        SERVICES.map((service) => (
           <li class="cs-item">
             <a href={service.href} class="cs-link">
               <h3 class="cs-h3">{service.title}</h3>
-              <p class="cs-item-text">{service.description}</p>
+              <p class="cs-item-text">{service.tagline}</p>
             </a>
             <Picture
               src={service.image}
@@ -100,7 +47,6 @@ const services = [
 <---          Services          -->
 <--- -------------------------- -*/
 
-  /* Mobile - 360px */
   @media only screen and (min-width: 0rem) {
     #services-1253 {
       padding: var(--sectionPadding);
@@ -119,17 +65,15 @@ const services = [
       }
 
       .cs-content {
-        /* set text align to left if content needs to be left aligned */
         text-align: left;
         width: 100%;
         display: flex;
         flex-direction: column;
-        /* centers content horizontally, set to flex-start to left align */
         align-items: flex-start;
       }
 
       .cs-title {
-        max-width: 20ch;
+        max-width: 28ch;
       }
 
       .cs-card-group {
@@ -138,7 +82,6 @@ const services = [
         width: 100%;
         display: grid;
         grid-template-columns: repeat(12, 1fr);
-        /* 16px - 20px */
         gap: clamp(1rem, 2.5vw, 1.25rem);
       }
 
@@ -149,10 +92,8 @@ const services = [
         margin: 0;
         padding: 0;
         background-color: #000;
-        /* clips background image corners */
         overflow: hidden;
         box-shadow: 0 4px 14px 0 rgba(0, 0, 0, 0.05);
-        /* prevents padding and border from affecting height and width */
         box-sizing: border-box;
         grid-column: span 12;
         grid-row: span 1;
@@ -181,9 +122,7 @@ const services = [
           width: 100%;
           height: 100%;
           border: 1px solid rgba(255, 255, 255, 0.4);
-          /* prevents border from affecting height and width */
           box-sizing: border-box;
-          /* prevents the mouse from interacting with it so when you hover hover the other elements inside the card it doesn't block your mouse from hovering over them */
           pointer-events: none;
           opacity: 1;
           position: absolute;
@@ -196,30 +135,25 @@ const services = [
 
       .cs-link {
         text-decoration: none;
-        /* 125px - 236px */
-        /* padding goes on the link, not the cs-item as is normal. We do this because we want the whole card to be hoverable. So we add the padding to the link tag to create the space inside the card. By adding the space inside the cs-link tag we can make the whole card hoverable since the padding is now contributing to the height and widht of the link */
         padding: clamp(7.8125rem, 19vw, 14.75rem) (24/16rem) (24/16rem);
       }
 
       .cs-h3 {
-        /* 20px - 25px */
         font-size: clamp(1.25rem, 2.5vw, 1.5625rem);
         line-height: 1.2em;
         font-weight: bold;
-        text-align: inherit;
         margin: 0 0 (12/16rem) 0;
         color: var(--bodyTextColorWhite);
         transition: color 0.3s;
       }
 
       .cs-item-text {
-        /* 14px - 16px */
         font-size: clamp(0.875rem, 1.5vw, 1rem);
         line-height: 1.5em;
         max-width: (450/16rem);
         margin: 0;
-        padding: 0;
         color: var(--bodyTextColorWhite);
+        opacity: 0.9;
       }
 
       .cs-item-background {
@@ -232,42 +166,26 @@ const services = [
         z-index: -1;
 
         &:before {
-          /* background color overlay */
           content: "";
           position: absolute;
           display: block;
           height: 100%;
           width: 100%;
-          background: #1a1a1a;
-          opacity: 0.24;
+          background: var(--headerColor);
+          opacity: 0.3;
           top: 0;
           left: 0;
           z-index: 1;
         }
 
         &:after {
-          /* background color overlay */
           content: "";
           position: absolute;
           display: block;
           height: 100%;
           width: 100%;
-          background: -moz-linear-gradient(
-            top,
-            rgba(0, 0, 0, 0) 0%,
-            rgba(0, 0, 0, 1) 100%
-          ); /* FF3.6-15 */
-          background: -webkit-linear-gradient(
-            top,
-            rgba(0, 0, 0, 0) 0%,
-            rgba(0, 0, 0, 1) 100%
-          ); /* Chrome10-25,Safari5.1-6 */
-          background: linear-gradient(
-            to bottom,
-            rgba(0, 0, 0, 0) 0%,
-            rgba(0, 0, 0, 1) 100%
-          );
-          opacity: 0.4;
+          background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 100%);
+          opacity: 0.5;
           bottom: 0;
           left: 0;
           z-index: 2;
@@ -279,17 +197,13 @@ const services = [
           left: 0;
           height: 100%;
           width: 100%;
-          /* Makes img tag act as a background image */
           object-fit: cover;
-          transition:
-            transform 0.6s,
-            opacity 0.3s;
+          transition: transform 0.6s, opacity 0.3s;
         }
       }
     }
   }
 
-  /* Tablet - 768px */
   @media only screen and (min-width: 48rem) {
     #services-1253 {
       .cs-content {
@@ -308,12 +222,21 @@ const services = [
       }
 
       .cs-item {
-        grid-column: span 4;
+        grid-column: span 6;
       }
     }
   }
 
-  /* Dark Mode */
+  @media only screen and (min-width: 64rem) {
+    #services-1253 .cs-item {
+      grid-column: span 3;
+    }
+
+    #services-1253 .cs-link {
+      padding: clamp(6rem, 14vw, 11rem) (20/16rem) (20/16rem);
+    }
+  }
+
   @media only screen and (min-width: 0rem) {
     body.dark-mode {
       #services-1253 {

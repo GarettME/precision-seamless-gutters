@@ -2,49 +2,61 @@
 // Utils
 import { Picture } from "astro:assets";
 
-// Images (placeholders reused from services until real gallery photos are added)
-import bathroom from "@assets/images/services/bathroom-remodeling.png";
-import kitchen from "@assets/images/services/kitchen-remodeling.png";
-import customHomes from "@assets/images/services/custom-homes.png";
-import homeAdditions from "@assets/images/services/home-additions.png";
-import exterior from "@assets/images/services/exterior.png";
-import commercial from "@assets/images/services/commercial.png";
+// Real photos
+import yardBefore from "@assets/images/site/yard-before.webp";
+import yardAfter from "@assets/images/site/yard-after.webp";
+import hottubBefore from "@assets/images/site/hottub-before.jpg";
+import hottubAfter from "@assets/images/site/hottub-after.png";
+import carportBefore from "@assets/images/site/messy-carport-before.jpg";
+import carportAfter from "@assets/images/site/empty-carport-after.webp";
+import truck from "@assets/images/site/truck-2.webp";
+import truckTrailer from "@assets/images/site/truck-trailer.jpg";
+import fullTrailer from "@assets/images/site/full-trailer.webp";
+import junkTrailer from "@assets/images/site/junk-trailer.webp";
+import couchRemoval from "@assets/images/site/couch-removal-2.webp";
+import sofaTeardown from "@assets/images/site/sofa-teardown.webp";
+import sofaRemoval from "@assets/images/site/sofa-removal.webp";
+import applianceRemoval from "@assets/images/site/appliance-removal.jpg";
+import trailerFurniture from "@assets/images/site/trailer-furniture-full.webp";
+import garageJunk from "@assets/images/site/garage-junk.webp";
+import livingRoomCleaned from "@assets/images/site/living-room-cleaned.webp";
+import fenceRemoval from "@assets/images/site/fence-removal.webp";
 
 type GalleryCategory = {
-	key: string; // matches data-filter / data-category
+	key: string;
 	label: string;
 	images: { src: ImageMetadata; alt: string }[];
 };
 
 const galleries: GalleryCategory[] = [
 	{
-		key: "bathrooms",
-		label: "Bathrooms",
+		key: "before-after",
+		label: "Before & After",
 		images: [
-			{ src: bathroom, alt: "bathroom remodel" },
-			{ src: bathroom, alt: "bathroom remodel" },
-			{ src: bathroom, alt: "bathroom remodel" },
-			{ src: bathroom, alt: "bathroom remodel" },
+			{ src: carportBefore, alt: "Cluttered carport before junk removal in Byron, GA" },
+			{ src: carportAfter, alt: "Empty carport after Cory's Cleanouts hauled the junk away" },
+			{ src: yardBefore, alt: "Yard full of debris before cleanup" },
+			{ src: yardAfter, alt: "Clean yard after debris removal" },
 		],
 	},
 	{
-		key: "kitchens",
-		label: "Kitchens",
+		key: "hauls",
+		label: "On The Job",
 		images: [
-			{ src: kitchen, alt: "kitchen remodel" },
-			{ src: kitchen, alt: "kitchen remodel" },
-			{ src: kitchen, alt: "kitchen remodel" },
-			{ src: kitchen, alt: "kitchen remodel" },
+			{ src: truck, alt: "Cory's Cleanouts truck and trailer ready for a job" },
+			{ src: fullTrailer, alt: "Trailer fully loaded with junk" },
+			{ src: trailerFurniture, alt: "Trailer loaded with old furniture" },
+			{ src: fenceRemoval, alt: "Old fence demoed and loaded for haul-off" },
 		],
 	},
 	{
-		key: "custom-work",
-		label: "Custom Work",
+		key: "furniture-appliances",
+		label: "Furniture & Appliances",
 		images: [
-			{ src: customHomes, alt: "custom home" },
-			{ src: homeAdditions, alt: "home addition" },
-			{ src: exterior, alt: "exterior project" },
-			{ src: commercial, alt: "commercial project" },
+			{ src: couchRemoval, alt: "Couch removal service" },
+			{ src: sofaTeardown, alt: "Old sofa being broken down for hauling" },
+			{ src: applianceRemoval, alt: "Appliance removal in progress" },
+			{ src: livingRoomCleaned, alt: "Living room cleared after household cleanout" },
 		],
 	},
 ];
@@ -55,8 +67,8 @@ const galleries: GalleryCategory[] = [
 	<div class="cs-container">
 		<div class="cs-content">
 			<div class="cs-flex">
-				<span class="cs-topper">Portfolio</span>
-				<h2 class="cs-title">Our Gallery</h2>
+				<span class="cs-topper">Recent Work</span>
+				<h2 class="cs-title">Hauls & Cleanouts</h2>
 			</div>
 			<div class="cs-button-group">
 				<button class="cs-button cs-active" data-filter="all">All</button>
@@ -88,7 +100,7 @@ const galleries: GalleryCategory[] = [
 				))
 			}
 		</div>
-		<a href="/projects/" class="cs-button-solid">View Full Gallery</a>
+		<a href="/contact/" class="cs-button-solid">Get a Free Quote</a>
 	</div>
 </section>
 
@@ -108,7 +120,6 @@ const galleries: GalleryCategory[] = [
 
 			if (!$filters.length) return;
 
-			// Click the first filter to set initial active state
 			this.onClick($filters[0]);
 
 			for (const $filter of $filters) {
@@ -145,33 +156,27 @@ const galleries: GalleryCategory[] = [
 <---          Gallery           -->
 <--- -------------------------- -*/
 
-	/* Mobile - 360px */
 	@media only screen and (min-width: 0rem) {
 		#gallery-453 {
-			/* centers the inline-block button */
 			text-align: center;
 			padding: var(--sectionPadding);
 
 			.cs-container {
 				width: 100%;
-				/* changes to 1280px at tablet */
 				max-width: (550/16rem);
 				margin: auto;
 				display: flex;
 				flex-direction: column;
 				align-items: center;
-				/* 48px - 64px */
 				gap: clamp(3rem, 6vw, 4rem);
 				position: relative;
 			}
 
 			.cs-content {
-				/* set text align to left if content needs to be left aligned */
 				text-align: left;
 				width: 100%;
 				display: flex;
 				flex-direction: column;
-				/* centers content horizontally, set to flex-start to left align */
 				align-items: flex-start;
 				gap: (32/16rem);
 			}
@@ -246,7 +251,6 @@ const galleries: GalleryCategory[] = [
 				width: 100%;
 				padding: 0;
 				margin: 0;
-				/* 48px - 64px */
 				margin-bottom: clamp(3rem, 3vw, 4rem);
 				opacity: 1;
 				visibility: visible;
@@ -256,7 +260,6 @@ const galleries: GalleryCategory[] = [
 				align-items: center;
 				flex-wrap: wrap;
 				left: 0;
-				/* 16px - 20px */
 				gap: clamp(1rem, 1vw, 1.25rem);
 				transition:
 					transform 0.7s,
@@ -295,30 +298,14 @@ const galleries: GalleryCategory[] = [
 					opacity 0.6s,
 					transform 0.6s;
 
-				&:nth-of-type(1) {
-					transition-delay: 0.15s;
-				}
-				&:nth-of-type(2) {
-					transition-delay: 0.3s;
-				}
-				&:nth-of-type(3) {
-					transition-delay: 0.45s;
-				}
-				&:nth-of-type(4) {
-					transition-delay: 0.6s;
-				}
-				&:nth-of-type(5) {
-					transition-delay: 0.75s;
-				}
-				&:nth-of-type(6) {
-					transition-delay: 0.9s;
-				}
-				&:nth-of-type(7) {
-					transition-delay: 1.05s;
-				}
-				&:nth-of-type(8) {
-					transition-delay: 1.2s;
-				}
+				&:nth-of-type(1) { transition-delay: 0.10s; }
+				&:nth-of-type(2) { transition-delay: 0.20s; }
+				&:nth-of-type(3) { transition-delay: 0.30s; }
+				&:nth-of-type(4) { transition-delay: 0.40s; }
+				&:nth-of-type(5) { transition-delay: 0.50s; }
+				&:nth-of-type(6) { transition-delay: 0.60s; }
+				&:nth-of-type(7) { transition-delay: 0.70s; }
+				&:nth-of-type(8) { transition-delay: 0.80s; }
 
 				img {
 					position: absolute;
@@ -332,7 +319,6 @@ const galleries: GalleryCategory[] = [
 		}
 	}
 
-	/* Tablet - 768px */
 	@media only screen and (min-width: 48rem) {
 		#gallery-453 {
 			.cs-container {
@@ -359,18 +345,16 @@ const galleries: GalleryCategory[] = [
 			}
 
 			.cs-gallery {
-				justify-content: space-between;
+				justify-content: flex-start;
 			}
 
 			.cs-image {
-				/* 171px - 305px */
 				width: ~"clamp(10.6875rem, 23.3%, 19.0625rem)";
 				aspect-ratio: 304/425;
 			}
 		}
 	}
 
-	/* Dark Mode */
 	@media only screen and (min-width: 0rem) {
 		body.dark-mode {
 			#gallery-453 {

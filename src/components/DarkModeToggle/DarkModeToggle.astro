@@ -70,6 +70,9 @@ import { Icon } from "astro-icon/components";
 
 			.cs-moon {
 				z-index: 2;
+				/* Themed: cool blue moon */
+				fill: #A4C2F4;
+				color: #A4C2F4;
 				transition:
 					transform 0.3s,
 					opacity 0.3s;
@@ -78,6 +81,9 @@ import { Icon } from "astro-icon/components";
 			.cs-sun {
 				z-index: 1;
 				opacity: 0;
+				/* Themed: warm orange sun (astro-icon uses currentColor) */
+				color: #FFB236;
+				fill: #FFB236;
 				/* Sun parked below the centered position — slides up into view when dark mode is active */
 				transform: translateY((20/16rem));
 				transition:
@@ -96,7 +102,6 @@ import { Icon } from "astro-icon/components";
 				.cs-moon {
 					opacity: 0;
 					transform: translateY((-20/16rem));
-					fill: #fff;
 				}
 			}
 		}

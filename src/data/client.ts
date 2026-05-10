@@ -1,34 +1,50 @@
 // ===== SITE CONSTANTS =====
 export const SITE = {
-	title: "Blue Dog Contracting",
-	tagline: "Top Rated Remodeler & General Contractor Serving Austin TX",
+	title: "Cory's Cleanouts & Junk Removal",
+	tagline: "Byron's Trusted Junk Removal & Cleanout Experts",
 	description:
-		"Blue Dog Contracting is a person-to-person remodeling and general contracting company serving the Greater Austin, TX area. From kitchen and bathroom remodels to custom home builds and commercial construction, we pair creative vision with expert craftsmanship at competitive rates.",
-	url: "https://www.bluedogcontracting.com", // TODO: confirm production domain
-	author: "Blue Dog Contracting",
+		"Cory's Cleanouts & Junk Removal is Byron, GA's locally owned junk hauling and cleanout company. Same-day service, transparent pricing, 5-star reviews. Serving Byron, Macon, Warner Robins, Perry, and all of Houston County.",
+	url: "https://coryscleanoutsjunkremoval.com",
+	author: "Cory's Cleanouts & Junk Removal",
 	locale: "en",
 };
 
 // ===== BUSINESS INFO =====
 export const BUSINESS = {
-	name: "Blue Dog Contracting",
-	email: "info@bluedogcontracting.com", // TODO: confirm real contact email
-	phoneForTel: "512-548-4279",
-	phoneFormatted: "(512) 548-4279",
+	name: "Cory's Cleanouts & Junk Removal",
+	email: "coryscleanoutsjunkremoval@gmail.com",
+	phoneForTel: "850-483-4522",
+	phoneFormatted: "(850) 483-4522",
 	logo: "/assets/favicons/favicon.svg",
 	address: {
-		lineOne: "6300 Cannonleague Dr",
+		lineOne: "102 East St",
 		lineTwo: "",
-		city: "Austin",
-		state: "TX",
-		zip: "78745",
-		mapLink: "https://share.google/zX0Ug50Kk0UKGRExQ",
+		city: "Byron",
+		state: "GA",
+		zip: "31008",
+		mapLink: "https://maps.google.com/?q=102+East+St+Byron+GA+31008",
 	},
+	hours: {
+		display: "Monday – Sunday: 11:00 AM – 8:00 PM",
+		opens: "11:00",
+		closes: "20:00",
+		days: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+	},
+	serviceArea: [
+		"Byron, GA",
+		"Macon, GA",
+		"Warner Robins, GA",
+		"Centerville, GA",
+		"Perry, GA",
+		"Fort Valley, GA",
+		"Kathleen, GA",
+		"Bonaire, GA",
+		"Houston County, GA",
+	],
 	socials: {
-		// TODO: fill in real profile URLs
-		facebook: "https://www.facebook.com/",
-		instagram: "https://www.instagram.com/",
-		googleBusiness: "https://share.google/zX0Ug50Kk0UKGRExQ",
+		facebook: "",
+		instagram: "",
+		googleBusiness: "https://share.google/oD8BrQRaCJx2Kjwnp",
 	},
 };
 
@@ -41,5 +57,5 @@ export const SEO = {
 // ===== OPEN GRAPH DEFAULTS =====
 export const OG = {
 	locale: "en_US",
-	image: "/assets/social.jpg", // Default fallback social image located in public/
+	image: "/assets/social.jpg",
 };

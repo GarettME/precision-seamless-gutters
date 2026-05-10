@@ -7,7 +7,6 @@
 
 import { Picture } from "astro:assets";
 import type { ImageMetadata } from "astro";
-import mascotImage from "@assets/images/brand/blue-dog-mascot.png";
 
 interface ListItem {
   label: string;
@@ -81,17 +80,6 @@ const {
       />
     </div>
   </div>
-
-  <!-- Brand mascot decoration, absolutely positioned bottom-left -->
-  <Picture
-    src={mascotImage}
-    alt=""
-    widths={[267, 534]}
-    sizes="267px"
-    formats={["avif", "webp"]}
-    pictureAttributes={{ class: "cs-mascot", "aria-hidden": "true" }}
-    loading="lazy"
-  />
 </section>
 
 <style lang="less">
@@ -241,7 +229,7 @@ const {
       }
 
       .cs-mascot {
-        /* Figma: absolute-positioned blue dog bottom-left */
+        /* Reserved for an optional brand decoration bottom-left */
         display: block;
         position: absolute;
         bottom: 0;

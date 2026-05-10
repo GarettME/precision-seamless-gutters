@@ -9,16 +9,20 @@ import { BUSINESS } from "@data/client";
 const currentYear = getCurrentYear();
 
 const quickLinks = [
-  { label: "About Us", href: "/about/" },
-  { label: "Projects", href: "/projects/" },
-  { label: "Contact Us", href: "/contact/" },
+  { label: "About", href: "/about/" },
+  { label: "Service Areas", href: "/byron/" },
+  { label: "Contact", href: "/contact/" },
 ];
 
 const services = [
-  { label: "Bathroom Remodeling", href: "/services/bathroom-remodeling/" },
-  { label: "Kitchen Remodeling", href: "/services/kitchen-remodeling/" },
-  { label: "Commercial", href: "/services/commercial/" },
-  { label: "Custom Homes", href: "/services/custom-homes/" },
+  { label: "Junk Removal", href: "/services/junk-removal/" },
+  { label: "Appliance Removal", href: "/services/appliance-removal/" },
+  { label: "Construction Debris Removal", href: "/services/construction-debris-removal/" },
+  { label: "Estate Cleanout", href: "/services/estate-cleanout/" },
+  { label: "Debris Hauling", href: "/services/debris-hauling/" },
+  { label: "Yard Waste Removal", href: "/services/yard-waste-removal/" },
+  { label: "Furniture Removal", href: "/services/furniture-removal/" },
+  { label: "Household Item Removal", href: "/services/household-item-removal/" },
 ];
 ---
 
@@ -107,7 +111,7 @@ const services = [
   </div>
   <div class="cs-bottom">
     <span class="cs-copyright"
-      >© Copyright {currentYear} - {BUSINESS.name}, LLC</span
+      >© Copyright {currentYear} - {BUSINESS.name}</span
     >
     <span class="cs-copyright">
       Designed &amp; Hand-Coded by
@@ -129,14 +133,14 @@ const services = [
   @media only screen and (min-width: 0rem) {
     #cs-footer-1110 {
       padding: var(--sectionPadding);
-      /* Figma gradient: dark overlay on top of primary navy */
+      /* Near-black brand footer with subtle vignette */
       background:
         linear-gradient(
           -73.74deg,
           rgba(0, 0, 0, 0) 8.97%,
-          rgba(0, 0, 0, 0.8) 83.86%
+          rgba(0, 0, 0, 0.5) 83.86%
         ),
-        var(--primary);
+        var(--headerColor);
       position: relative;
       z-index: 10;
 
@@ -208,7 +212,7 @@ const services = [
         }
 
         &:hover {
-          color: var(--secondary);
+          color: var(--primary);
           &:before {
             width: 100%;
           }
@@ -249,7 +253,7 @@ const services = [
         text-decoration: none;
         transition: color 0.3s;
         &:hover {
-          color: var(--secondary);
+          color: var(--primary);
         }
       }
     }

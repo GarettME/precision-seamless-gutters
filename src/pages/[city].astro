@@ -1,0 +1,649 @@
+---
+// Dynamic city/service-area page — /<city>/
+// Generates one page per entry in src/data/cities.json
+import { getImage, Picture } from "astro:assets";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Banner from "@components/Banner/Banner.astro";
+import CTASimple from "@components/CTA/CTASimple.astro";
+import Reviews from "@components/Reviews/Reviews.astro";
+import FAQ from "@components/FAQ/FAQ.astro";
+import { BUSINESS, SITE } from "@data/client";
+import { SERVICES } from "@data/services";
+import { buildBreadcrumbSchema, buildFaqSchema } from "@js/serviceSchema.js";
+import cities from "@data/cities.json";
+
+// Static banner image registry — Astro requires statically analyzable imports
+import truck2 from "@assets/images/site/truck-2.webp";
+import truckTrailer from "@assets/images/site/truck-trailer.jpg";
+import fullTrailer from "@assets/images/site/full-trailer.webp";
+import junkTrailer from "@assets/images/site/junk-trailer.webp";
+import trailerHauling from "@assets/images/site/trailer-hauling.webp";
+import yardAfter from "@assets/images/site/yard-after.webp";
+import emptyCarport from "@assets/images/site/empty-carport-after.webp";
+import livingRoomCleaned from "@assets/images/site/living-room-cleaned.webp";
+
+const bannerImages: Record<string, ImageMetadata> = {
+	"truck-2": truck2,
+	"truck-trailer": truckTrailer,
+	"full-trailer": fullTrailer,
+	"junk-trailer": junkTrailer,
+	"trailer-hauling": trailerHauling,
+	"yard-after": yardAfter,
+	"empty-carport-after": emptyCarport,
+	"living-room-cleaned": livingRoomCleaned,
+};
+
+type Scenario = { title: string; description: string };
+
+type City = {
+	slug: string;
+	name: string;
+	state: string;
+	isHomeBase?: boolean;
+	isCounty?: boolean;
+	banner: string;
+	lead: string;
+	body: string[];
+	commonHauls?: string[];
+	scenarios?: Scenario[];
+	neighborhoods: string[];
+};
+
+export async function getStaticPaths() {
+	return (cities as City[]).map((city) => ({
+		params: { city: city.slug },
+		props: { city },
+	}));
+}
+
+const { city } = Astro.props as { city: City };
+const bannerImage = bannerImages[city.banner] ?? truck2;
+const optimizedBanner = await getImage({ src: bannerImage, format: "webp" });
+
+const pageTitle = city.isCounty
+	? `Junk Removal in ${city.name}, ${city.state}`
+	: `Junk Removal in ${city.name}, ${city.state}`;
+
+const seoDescription = `${BUSINESS.name} provides junk removal, cleanouts, appliance haul-off, and debris hauling in ${city.name}, ${city.state}. Same-day service. Free quotes. Locally owned.`;
+
+const cityFaq = {
+	title: `${city.name} Junk Removal FAQs`,
+	questions: [
+		{
+			question: `Do you serve all of ${city.name}, ${city.state}?`,
+			answer: `Yes — Cory's Cleanouts services every neighborhood in ${city.name}. ${city.isCounty ? "From Byron to Perry to Warner Robins, we run trips county-wide several days a week." : `We're based 15–20 minutes away in Byron and run regular trips through ${city.name}.`}`,
+		},
+		{
+			question: `How fast can you get to ${city.name}?`,
+			answer: `Most ${city.name} calls before noon get a same-day slot. If our schedule's full, we'll book the next available window — usually within 24–48 hours. After major storms we run extended hours and prioritize storm-cleanup calls in ${city.name} and across Houston County.`,
+		},
+		{
+			question: `What does junk removal cost in ${city.name}?`,
+			answer: `Pricing is based on volume — how much of the truck or trailer your load fills. Single-item pickups start around $75–$125; full trailer loads run $400–$650 in most cases. We give you an exact, all-in quote before we start. No travel-fee gouging for ${city.name} addresses.`,
+		},
+		{
+			question: `Do you handle estate cleanouts in ${city.name}?`,
+			answer: `Yes. Estate and full-property cleanouts are one of our most-requested services in ${city.name}. We work with families, executors, and realtors — patiently, discreetly, and on your timeline. Donations go to local Houston County nonprofits where possible, which keeps usable items out of landfills and reduces what you pay.`,
+		},
+		{
+			question: `What kinds of junk and debris do you haul in ${city.name}?`,
+			answer: `Almost anything non-hazardous. Furniture, mattresses, appliances (including fridges and freezers), construction debris, fencing, hot tubs, electronics, yard waste, storm debris, and full-property cleanouts. We don't haul hazardous waste — paint, solvents, motor oil, propane tanks, asbestos, or medical waste. If you're not sure, send a photo and we'll be straight with you on the spot.`,
+		},
+		{
+			question: `Can you do same-day appliance removal in ${city.name}?`,
+			answer: `Yes — most appliance pickups in ${city.name} get a same-day slot if you call before noon. We bring two-man crews, dollies, and floor protectors so we can pull a fridge, washer, dryer, or water heater out without scuffing your floors or door frames.`,
+		},
+		{
+			question: `What if I'm not home when you come?`,
+			answer: `That's fine — as long as we have access to the items and a way to confirm scope (a photo, a brief call), we can handle the job and send payment details after. Many ${city.name} clients book us this way, especially landlords, realtors, and out-of-state executors.`,
+		},
+	],
+};
+
+const breadcrumbSchema = buildBreadcrumbSchema([
+	{ name: "Home", url: "/" },
+	{ name: "Service Areas", url: "/byron/" },
+	{ name: `${city.name}, ${city.state}`, url: `/${city.slug}/` },
+]);
+const faqSchema = buildFaqSchema(cityFaq.questions);
+
+const localBusinessForCity = {
+	"@context": "https://schema.org",
+	"@type": "LocalBusiness",
+	"name": `${BUSINESS.name} — Serving ${city.name}, ${city.state}`,
+	"description": seoDescription,
+	"url": `${SITE.url}/${city.slug}/`,
+	"telephone": BUSINESS.phoneForTel,
+	"email": BUSINESS.email,
+	"address": {
+		"@type": "PostalAddress",
+		"streetAddress": BUSINESS.address.lineOne,
+		"addressLocality": BUSINESS.address.city,
+		"addressRegion": BUSINESS.address.state,
+		"postalCode": BUSINESS.address.zip,
+	},
+	"areaServed": {
+		"@type": city.isCounty ? "AdministrativeArea" : "City",
+		"name": `${city.name}, ${city.state}`,
+	},
+};
+---
+
+<BaseLayout
+	title={pageTitle}
+	description={seoDescription}
+	heroImage={optimizedBanner}
+>
+	<Fragment slot="schema">
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(localBusinessForCity)} />
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+	</Fragment>
+
+	<Banner
+		title={`${city.name}, ${city.state}`}
+		description={city.lead}
+		image={optimizedBanner}
+	/>
+
+	<!-- Intro -->
+	<section id="city-intro">
+		<div class="cs-container">
+			<span class="cs-topper">Service Area</span>
+			<h2 class="cs-title">
+				Junk Removal in <span class="cs-title-highlight">{city.name}, {city.state}</span>
+			</h2>
+			{city.body.map((p) => <p class="cs-text">{p}</p>)}
+			{city.neighborhoods?.length > 0 && (
+				<>
+					<h3 class="cs-h3">Neighborhoods we serve</h3>
+					<ul class="cs-neighborhood-list">
+						{city.neighborhoods.map((n) => <li>{n}</li>)}
+					</ul>
+				</>
+			)}
+			<a href="/contact/" class="cs-button-solid">Get a Free {city.name} Quote</a>
+		</div>
+	</section>
+
+	<!-- What we haul -->
+	{city.commonHauls && city.commonHauls.length > 0 && (
+		<section id="city-haul-list">
+			<div class="cs-container">
+				<div class="cs-content">
+					<span class="cs-topper">What We Haul</span>
+					<h2 class="cs-title">Common loads in {city.name}</h2>
+					<p class="cs-text">
+						{city.isCounty
+							? `Across the county we run a steady mix of jobs — here are the loads we handle most often:`
+							: `These are the kinds of jobs we run in ${city.name} most weeks. If you've got something that isn't on the list, ask — chances are we've hauled it before.`}
+					</p>
+				</div>
+				<ul class="cs-haul-list">
+					{city.commonHauls.map((item) => (
+						<li class="cs-haul-item">{item}</li>
+					))}
+				</ul>
+			</div>
+		</section>
+	)}
+
+	<!-- Recent jobs / scenarios -->
+	{city.scenarios && city.scenarios.length > 0 && (
+		<section id="city-scenarios">
+			<div class="cs-container">
+				<div class="cs-content">
+					<span class="cs-topper">Recent Work</span>
+					<h2 class="cs-title">{city.name} jobs we've handled</h2>
+					<p class="cs-text">
+						A few real {city.isCounty ? "county-wide" : city.name} jobs from
+						the last few months — same approach we'd take with yours.
+					</p>
+				</div>
+				<div class="cs-scenario-grid">
+					{city.scenarios.map((s) => (
+						<article class="cs-scenario">
+							<h3 class="cs-scenario-title">{s.title}</h3>
+							<p class="cs-scenario-text">{s.description}</p>
+						</article>
+					))}
+				</div>
+			</div>
+		</section>
+	)}
+
+	<!-- Services grid -->
+	<section id="city-services">
+		<div class="cs-container">
+			<div class="cs-content">
+				<span class="cs-topper">Services in {city.name}</span>
+				<h2 class="cs-title">Everything we haul</h2>
+				<p class="cs-text">
+					Eight services, one phone call. From single-item pickups to full estate
+					cleanouts, we handle the whole job from {city.name}.
+				</p>
+			</div>
+			<ul class="cs-card-group">
+				{SERVICES.map((s) => (
+					<li class="cs-item">
+						<a href={s.href} class="cs-link">
+							<h3 class="cs-h3">{s.title}</h3>
+							<p class="cs-item-text">{s.tagline}</p>
+						</a>
+						<Picture
+							src={s.image}
+							alt={s.title}
+							widths={[400, 800]}
+							sizes="(min-width: 48rem) 33vw, 100vw"
+							formats={["avif", "webp"]}
+							pictureAttributes={{ class: "cs-item-background" }}
+							loading="lazy"
+						/>
+					</li>
+				))}
+			</ul>
+		</div>
+	</section>
+
+	<CTASimple />
+	<Reviews />
+	<FAQ {...cityFaq} />
+</BaseLayout>
+
+<style lang="less">
+	#city-intro {
+		padding: var(--sectionPadding);
+		background-color: #fff;
+
+		.cs-container {
+			width: 100%;
+			max-width: (1100/16rem);
+			margin: auto;
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+			gap: (16/16rem);
+		}
+
+		.cs-topper {
+			color: var(--primary);
+		}
+
+		.cs-title {
+			font-size: clamp(2rem, 4vw, 3rem);
+			font-family: var(--headerFont);
+			font-weight: 700;
+			text-transform: uppercase;
+			line-height: 1.2em;
+			margin: 0 0 (16/16rem) 0;
+			color: var(--headerColor);
+		}
+
+		.cs-title-highlight {
+			color: var(--primary);
+		}
+
+		.cs-text {
+			font-size: var(--bodyFontSize);
+			line-height: 1.5em;
+			color: var(--bodyTextColor);
+			margin: 0;
+		}
+
+		.cs-h3 {
+			margin-top: (24/16rem);
+			color: var(--headerColor);
+		}
+
+		.cs-neighborhood-list {
+			list-style: none;
+			padding: 0;
+			margin: 0;
+			display: flex;
+			flex-wrap: wrap;
+			gap: (8/16rem) (16/16rem);
+
+			li {
+				font-size: (16/16rem);
+				line-height: 1.5em;
+				color: var(--bodyTextColor);
+				padding: (4/16rem) (12/16rem);
+				background-color: var(--bgLight);
+				border: 1px solid #e3e6e1;
+				border-radius: (4/16rem);
+			}
+		}
+
+		.cs-button-solid {
+			margin-top: (24/16rem);
+		}
+	}
+
+	#city-haul-list {
+		padding: var(--sectionPadding);
+		background-color: var(--bgLight);
+
+		.cs-container {
+			width: 100%;
+			max-width: (1100/16rem);
+			margin: auto;
+			display: flex;
+			flex-direction: column;
+			gap: clamp(2rem, 4vw, 3rem);
+		}
+
+		.cs-content {
+			max-width: (740/16rem);
+		}
+
+		.cs-topper {
+			color: var(--primary);
+		}
+
+		.cs-title {
+			font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+			font-family: var(--headerFont);
+			font-weight: 700;
+			text-transform: uppercase;
+			line-height: 1.2em;
+			margin: (8/16rem) 0 (16/16rem) 0;
+			color: var(--headerColor);
+		}
+
+		.cs-text {
+			font-size: var(--bodyFontSize);
+			line-height: 1.5em;
+			color: var(--bodyTextColor);
+			margin: 0;
+		}
+
+		.cs-haul-list {
+			list-style: none;
+			padding: 0;
+			margin: 0;
+			display: grid;
+			grid-template-columns: 1fr;
+			gap: (12/16rem);
+		}
+
+		.cs-haul-item {
+			padding: (16/16rem) (20/16rem);
+			background-color: #fff;
+			border-left: 4px solid var(--primary);
+			color: var(--bodyTextColor);
+			font-size: (16/16rem);
+			line-height: 1.5em;
+		}
+	}
+
+	@media (min-width: 48rem) {
+		#city-haul-list .cs-haul-list {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+
+	#city-scenarios {
+		padding: var(--sectionPadding);
+		background-color: #fff;
+
+		.cs-container {
+			width: 100%;
+			max-width: (1280/16rem);
+			margin: auto;
+			display: flex;
+			flex-direction: column;
+			gap: clamp(2rem, 4vw, 3rem);
+		}
+
+		.cs-content {
+			max-width: (740/16rem);
+		}
+
+		.cs-topper {
+			color: var(--primary);
+		}
+
+		.cs-title {
+			font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+			font-family: var(--headerFont);
+			font-weight: 700;
+			text-transform: uppercase;
+			line-height: 1.2em;
+			margin: (8/16rem) 0 (16/16rem) 0;
+			color: var(--headerColor);
+		}
+
+		.cs-text {
+			font-size: var(--bodyFontSize);
+			line-height: 1.5em;
+			color: var(--bodyTextColor);
+			margin: 0;
+		}
+
+		.cs-scenario-grid {
+			display: grid;
+			grid-template-columns: 1fr;
+			gap: (20/16rem);
+		}
+
+		.cs-scenario {
+			padding: clamp(1.25rem, 3vw, 2rem);
+			background-color: var(--bgLight);
+			border-top: 4px solid var(--primary);
+		}
+
+		.cs-scenario-title {
+			font-size: (20/16rem);
+			font-family: var(--headerFont);
+			font-weight: 700;
+			text-transform: uppercase;
+			line-height: 1.3em;
+			margin: 0 0 (12/16rem) 0;
+			color: var(--headerColor);
+		}
+
+		.cs-scenario-text {
+			font-size: (16/16rem);
+			line-height: 1.55em;
+			margin: 0;
+			color: var(--bodyTextColor);
+		}
+	}
+
+	@media (min-width: 48rem) {
+		#city-scenarios .cs-scenario-grid {
+			grid-template-columns: repeat(3, 1fr);
+		}
+	}
+
+	#city-services {
+		padding: var(--sectionPadding);
+		background-color: var(--bgLight);
+		position: relative;
+		z-index: 10;
+
+		.cs-container {
+			width: 100%;
+			max-width: (1280/16rem);
+			margin: auto;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: clamp(3rem, 6vw, 4rem);
+		}
+
+		.cs-content {
+			text-align: center;
+			width: 100%;
+			max-width: (740/16rem);
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+		}
+
+		.cs-card-group {
+			margin: 0;
+			padding: 0;
+			width: 100%;
+			display: grid;
+			grid-template-columns: repeat(12, 1fr);
+			gap: clamp(1rem, 2.5vw, 1.25rem);
+		}
+
+		.cs-item {
+			width: 100%;
+			text-align: left;
+			list-style: none;
+			margin: 0;
+			padding: 0;
+			background-color: #000;
+			overflow: hidden;
+			box-shadow: 0 4px 14px 0 rgba(0, 0, 0, 0.1);
+			box-sizing: border-box;
+			grid-column: span 12;
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+			justify-content: flex-end;
+			position: relative;
+			z-index: 1;
+
+			&:hover {
+				.cs-item-background img {
+					opacity: 0.4;
+					transform: scale(1.1);
+				}
+				.cs-h3 {
+					color: var(--primary);
+				}
+			}
+		}
+
+		.cs-link {
+			text-decoration: none;
+			padding: clamp(7rem, 16vw, 11rem) (24/16rem) (24/16rem);
+		}
+
+		.cs-h3 {
+			font-size: clamp(1.125rem, 2vw, 1.4rem);
+			line-height: 1.2em;
+			font-weight: bold;
+			margin: 0 0 (8/16rem) 0;
+			color: var(--bodyTextColorWhite);
+			transition: color 0.3s;
+		}
+
+		.cs-item-text {
+			font-size: clamp(0.875rem, 1.5vw, 1rem);
+			line-height: 1.5em;
+			margin: 0;
+			color: var(--bodyTextColorWhite);
+			opacity: 0.9;
+		}
+
+		.cs-item-background {
+			width: 100%;
+			height: 100%;
+			display: block;
+			position: absolute;
+			top: 0;
+			left: 0;
+			z-index: -1;
+
+			&:before {
+				content: "";
+				position: absolute;
+				display: block;
+				height: 100%;
+				width: 100%;
+				background: var(--headerColor);
+				opacity: 0.3;
+				top: 0;
+				left: 0;
+				z-index: 1;
+			}
+
+			&:after {
+				content: "";
+				position: absolute;
+				display: block;
+				height: 100%;
+				width: 100%;
+				background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 100%);
+				opacity: 0.5;
+				bottom: 0;
+				left: 0;
+				z-index: 2;
+			}
+
+			img {
+				position: absolute;
+				top: 0;
+				left: 0;
+				height: 100%;
+				width: 100%;
+				object-fit: cover;
+				transition: transform 0.6s, opacity 0.3s;
+			}
+		}
+	}
+
+	@media only screen and (min-width: 48rem) {
+		#city-services .cs-item {
+			grid-column: span 6;
+		}
+	}
+
+	@media only screen and (min-width: 64rem) {
+		#city-services .cs-item {
+			grid-column: span 4;
+		}
+	}
+
+	/* Dark mode */
+	body.dark-mode {
+		#city-intro {
+			background-color: var(--dark);
+			.cs-title,
+			.cs-h3 {
+				color: var(--bodyTextColorWhite);
+			}
+			.cs-text {
+				color: var(--bodyTextColorWhite);
+				opacity: 0.85;
+			}
+			.cs-neighborhood-list li {
+				background-color: rgba(255, 255, 255, 0.05);
+				border-color: rgba(255, 255, 255, 0.1);
+				color: var(--bodyTextColorWhite);
+			}
+		}
+		#city-haul-list {
+			background-color: rgba(0, 0, 0, 0.3);
+			.cs-title { color: var(--bodyTextColorWhite); }
+			.cs-text { color: var(--bodyTextColorWhite); opacity: 0.85; }
+			.cs-haul-item {
+				background-color: var(--medium);
+				color: var(--bodyTextColorWhite);
+			}
+		}
+		#city-scenarios {
+			background-color: var(--dark);
+			.cs-title { color: var(--bodyTextColorWhite); }
+			.cs-text { color: var(--bodyTextColorWhite); opacity: 0.85; }
+			.cs-scenario {
+				background-color: var(--medium);
+			}
+			.cs-scenario-title { color: var(--bodyTextColorWhite); }
+			.cs-scenario-text { color: var(--bodyTextColorWhite); opacity: 0.85; }
+		}
+		#city-services {
+			background-color: rgba(0, 0, 0, 0.3);
+			.cs-title,
+			.cs-text {
+				color: var(--bodyTextColorWhite);
+			}
+			.cs-text { opacity: 0.85; }
+		}
+	}
+</style>

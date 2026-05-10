@@ -1,0 +1,186 @@
+---
+// YARD WASTE REMOVAL — /services/yard-waste-removal/
+import { getImage } from "astro:assets";
+import ServiceLayout from "@layouts/ServiceLayout.astro";
+import {
+	buildServiceSchema,
+	buildFaqSchema,
+	buildBreadcrumbSchema,
+} from "@js/serviceSchema.js";
+
+import bannerImage from "@assets/images/site/yard-after.webp";
+import introImage from "@assets/images/site/yard-before.webp";
+import whyImageOne from "@assets/images/site/yard-after.webp";
+import whyImageTwo from "@assets/images/site/fence-removal.webp";
+import processBefore from "@assets/images/site/yard-before.webp";
+import processAfter from "@assets/images/site/yard-after.webp";
+
+const optimizedBanner = await getImage({ src: bannerImage, format: "webp" });
+
+const service = {
+	meta: {
+		title: "Yard Waste Removal Byron, GA",
+		seoDescription:
+			"Branches, brush, leaves, sod, and stumps hauled from yards across Byron and Houston County. We rake, bag, load, and clear the property in one trip when we can.",
+	},
+	banner: {
+		title: "Yard Waste Removal",
+		description:
+			"Branches, brush, leaves, sod, and stumps hauled across Byron, Macon, and Houston County.",
+		image: optimizedBanner,
+	},
+	intro: {
+		titleHighlight: "Yard Waste Removal",
+		titleSuffix: " in Byron & Houston County",
+		intro: [
+			"Some yards just get away from you. A long winter, a big storm, a project that hit a wall — and now you've got a pile of brush, sod, and broken planters that won't fit in the curb cans. Cory's Cleanouts hauls it.",
+			"We bring rakes, tarps, and a trailer big enough to clear most yards in a single trip. We can handle a tidy staged pile or a full overgrown corner — either way, your yard's clean when we leave.",
+		],
+		emphasis: "Loaded by hand. Hauled to compost-friendly sites where we can.",
+		listIntro: "Yard waste we routinely haul:",
+		listItems: [
+			{
+				label: "Branches and tree limbs",
+				description:
+					"Storm-down or trim work. We section them onsite if needed and stack them tight on the trailer.",
+			},
+			{
+				label: "Brush and brambles",
+				description:
+					"Overgrown corners, blackberry, ivy, vines. We tarp the load to keep the seeds contained.",
+			},
+			{
+				label: "Leaves and grass clippings",
+				description:
+					"Bagged or piled. We can scoop a fall-cleanup pile straight into the trailer.",
+			},
+			{
+				label: "Sod, soil, and mulch",
+				description:
+					"From new garden beds, lawn replacement, or paver projects. Weight-balanced loads only.",
+			},
+			{
+				label: "Stumps and root balls",
+				description:
+					"Smaller stumps we can handle ourselves; larger ones we coordinate with a grinder crew.",
+			},
+		],
+		image: introImage,
+		imageAlt:
+			"Yard full of branches and storm debris before yard waste removal",
+	},
+	whyChoose: {
+		introPara:
+			"Bagging your own yard waste, hauling it to the curb on the right day, and hoping the city hauler takes it is its own kind of project. We just take it. One stop, the yard is clear, and you don't have to think about it again.",
+		reasons: [
+			{
+				heading: "We Do The Loading",
+				description:
+					"Rake, scoop, drag, and load — that's our job. You don't need to bag, haul, or stage anything unless you want to.",
+			},
+			{
+				heading: "Bigger Than Curb Pickup",
+				description:
+					"We take piles that the city won't, including sod, soil, and stumps. No volume cap, no bag-count limits.",
+			},
+			{
+				heading: "Compost-Friendly",
+				description:
+					"Clean yard waste goes to organic-waste sites where it's composted. Mixed loads go to the right transfer station.",
+			},
+			{
+				heading: "After-Storm Priority",
+				description:
+					"After major weather we run extended hours and bump storm-cleanup calls to the top of the schedule.",
+			},
+		],
+		imageOne: whyImageOne,
+		imageOneAlt: "Cleared yard after yard waste removal in Byron, GA",
+		imageTwo: whyImageTwo,
+		imageTwoAlt: "Old fencing and yard debris loaded for haul-off",
+	},
+	process: {
+		title: "Overgrown Backyard, Cleared in an Afternoon",
+		paragraph:
+			"A homeowner in Bonaire had let a back corner go for two seasons — chest-high brush, downed limbs, and the remnants of an old garden bed. We brought a two-man crew and a trailer and turned it around in a single afternoon.",
+		headingThree: "How we handled it",
+		bullets: [
+			{
+				label: "Walk and quote",
+				description:
+					"Walked the corner, flagged the buried hose and edging, and quoted the job before we cut the first branch.",
+			},
+			{
+				label: "Cut down and pile",
+				description:
+					"Cut the brush low, stacked the limbs, and bundled the soft material onto a tarp for easier dragging.",
+			},
+			{
+				label: "Load and haul",
+				description:
+					"Tight-packed the trailer, tarped down the loose stuff, and ran it straight to the organic-waste site.",
+			},
+			{
+				label: "Final rake",
+				description:
+					"Raked the corner clean, exposed the buried edging for the homeowner, and gave them a tidy staging spot for new beds.",
+			},
+		],
+		imageOne: processBefore,
+		imageOneAlt: "Overgrown back corner before yard waste removal in Bonaire, GA",
+		imageTwo: processAfter,
+		imageTwoAlt: "Cleared back corner after yard cleanup",
+	},
+	faq: {
+		title: "Yard Waste Removal FAQs",
+		questions: [
+			{
+				question: "How much does yard waste removal cost?",
+				answer:
+					"Small piles or single-item pickups (a single tree's worth of branches) typically run $100–$200. Mid-size yard cleanouts run $250–$500. Full overgrown lots can run higher — we'll quote it after a walkthrough or from a few photos.",
+			},
+			{
+				question: "Will you cut down brush or just haul what's already cut?",
+				answer:
+					"Both. We'll cut and clear an overgrown corner ourselves, or we'll just haul a pile you've already staged. Quote depends on which you need.",
+			},
+			{
+				question: "Do you take dirt, sod, and mulch?",
+				answer:
+					"Yes — within reason. We weight-balance the trailer carefully for heavy materials. Larger sod or soil jobs may need multiple trips, which we'll factor into the quote.",
+			},
+			{
+				question: "Can you handle storm-down branches?",
+				answer:
+					"Absolutely. After major storms we prioritize storm-cleanup calls. For limbs and smaller trunks we handle ourselves; larger trees get coordinated with a tree-cutting crew.",
+			},
+			{
+				question: "Where does the yard waste go?",
+				answer:
+					"Clean yard waste goes to local organic-waste and composting sites where possible. Mixed debris (yard waste plus household trash) goes to the appropriate transfer station.",
+			},
+		],
+	},
+};
+
+const serviceSchema = buildServiceSchema({
+	name: "Yard Waste Removal",
+	description: service.meta.seoDescription,
+	slug: "yard-waste-removal",
+	serviceType: "Yard waste and brush removal",
+});
+const faqSchema = buildFaqSchema(service.faq.questions);
+const breadcrumbSchema = buildBreadcrumbSchema([
+	{ name: "Home", url: "/" },
+	{ name: "Services", url: "/services/" },
+	{ name: "Yard Waste Removal", url: "/services/yard-waste-removal/" },
+]);
+---
+
+<ServiceLayout {...service}>
+	<Fragment slot="schema">
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+	</Fragment>
+</ServiceLayout>

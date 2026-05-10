@@ -92,6 +92,7 @@ const { meta, banner, intro, whyChoose, process, faq } = Astro.props;
   description={meta.seoDescription}
   heroImage={banner.image}
 >
+  <slot name="schema" slot="schema" />
   <Banner {...banner} />
 
   <ServiceIntro {...intro} />

@@ -9,12 +9,20 @@ import ReviewsSection from "@components/Reviews/Reviews.astro";
 import CTA from "@components/CTA/CTASimple.astro";
 
 // Images
-import landingImage from "@assets/images/landing.jpg";
+import landingImage from "@assets/images/site/full-trailer.webp";
 const optimizedImage = await getImage({ src: landingImage, format: "webp" });
 ---
 
-<BaseLayout title="Reviews" description="Meta description for the page" heroImage={optimizedImage}>
-	<Banner title="Reviews" image={optimizedImage} />
+<BaseLayout
+	title="Reviews"
+	description="Reviews from Cory's Cleanouts customers across Byron, Macon, Warner Robins, and Houston County."
+	heroImage={optimizedImage}
+>
+	<Banner
+		title="Reviews"
+		description="What Houston County is saying about Cory's Cleanouts."
+		image={optimizedImage}
+	/>
 	<ReviewsSection />
 	<CTA />
 </BaseLayout>

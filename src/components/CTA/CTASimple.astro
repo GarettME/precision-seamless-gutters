@@ -7,19 +7,20 @@
 import { Picture } from "astro:assets";
 
 // Images
-import ctaImage from "@assets/images/services/custom-homes.png";
+import ctaImage from "@assets/images/site/full-trailer.webp";
 ---
 
 <section id="cta-403">
   <div class="cs-container">
     <div class="cs-content">
-      <span class="cs-topper">Start Today</span>
-      <h2 class="cs-title">Want to Work with Our Team?</h2>
+      <span class="cs-topper">Same-Day Service</span>
+      <h2 class="cs-title">Ready for the junk to be gone?</h2>
       <p class="cs-text">
-        We love what we do and we do it with passion. We value the
-        experimentation of the message and smart incentives.
+        We load it, haul it, and sweep up after. Free upfront quotes — no
+        surprise fees. Serving Byron, Macon, Warner Robins, and all of
+        Houston County.
       </p>
-      <a href="/contact/" class="cs-button-solid">Get a Quote Today</a>
+      <a href="/contact/" class="cs-button-solid">Get a Free Quote</a>
     </div>
   </div>
   <!--Background Image-->
@@ -54,13 +55,13 @@ import ctaImage from "@assets/images/services/custom-homes.png";
         z-index: -1;
 
         &:before {
-          /* navy gradient overlay matching Figma */
+          /* near-black brand overlay */
           content: "";
           position: absolute;
           display: block;
           height: 100%;
           width: 100%;
-          background: #061c3b;
+          background: var(--headerColor);
           opacity: 1;
           top: 0;
           left: 0;
@@ -123,12 +124,12 @@ import ctaImage from "@assets/images/services/custom-homes.png";
       .cs-background {
         overflow: hidden;
         &:before {
-          /* Figma gradient: navy solid on left, fading to transparent */
+          /* near-black brand gradient on left, fades on right */
           background: linear-gradient(
             96.58deg,
-            #061c3b 42.66%,
-            rgba(6, 28, 59, 0.9) 50.52%,
-            rgba(6, 28, 59, 0) 76.45%
+            #0F1113 42.66%,
+            rgba(15, 17, 19, 0.9) 50.52%,
+            rgba(15, 17, 19, 0) 76.45%
           );
           opacity: 1;
         }

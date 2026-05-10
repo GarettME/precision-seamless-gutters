@@ -6,34 +6,34 @@ import { Icon } from "astro-icon/components";
 // Components
 import BaseLayout from "@layouts/BaseLayout.astro";
 import Banner from "@components/Banner/Banner.astro";
-import CTA from "@components/CTA/CTASimple.astro";
+import CTASimple from "@components/CTA/CTASimple.astro";
+import Reviews from "@components/Reviews/Reviews.astro";
 
 // Data
 import { BUSINESS } from "@data/client";
 
 // Images
-import landingImage from "@assets/images/hero/hero.jpg";
-// TODO: swap these for real About-page photos when available
-import aboutImage1 from "@assets/images/about/about-1.png";
-import aboutImage2 from "@assets/images/about/about-2.png";
-import ownerImage from "@assets/images/about/about-3.png";
+import bannerImage from "@assets/images/site/truck-trailer.jpg";
+import aboutImage1 from "@assets/images/site/full-trailer.webp";
+import aboutImage2 from "@assets/images/site/yard-after.webp";
+import ownerImage from "@assets/images/site/truck-2.webp";
 
-const optimizedImage = await getImage({ src: landingImage, format: "webp" });
+const optimizedBanner = await getImage({ src: bannerImage, format: "webp" });
 ---
 
 <BaseLayout
-  title="About"
-  description="Learn about Blue Dog Contracting — Austin's trusted general contractor. A person-to-person remodeling company blending luxury, functionality, and personal style at competitive rates."
-  heroImage={optimizedImage}
+  title="About Cory's Cleanouts"
+  description="Cory's Cleanouts is a locally owned junk removal and cleanout company serving Byron, GA and all of Houston County. Same-day service, transparent pricing, and a clean property when we leave."
+  heroImage={optimizedBanner}
 >
   <Banner
-    title="About Us"
-    description="A person-to-person remodeling company serving Austin, TX."
-    image={optimizedImage}
+    title="About Cory's"
+    description="Locally owned junk removal serving Byron, GA and all of Houston County."
+    image={optimizedBanner}
   />
 
   <!-- ============================================ -->
-  <!--                 Side By Side                 -->
+  <!--             Side By Side Intro               -->
   <!-- ============================================ -->
   <section id="ABoutRPsbs-328">
     <div class="cs-container">
@@ -41,7 +41,7 @@ const optimizedImage = await getImage({ src: landingImage, format: "webp" });
       <div class="cs-image-group">
         <Picture
           src={aboutImage1}
-          alt="Blue Dog Contracting team at work"
+          alt="Cory's Cleanouts trailer fully loaded after a Byron job"
           widths={[482, 802, 1044]}
           sizes="(min-width: 64rem) 522px, (min-width: 48rem) 400px, 90vw"
           formats={["avif", "webp"]}
@@ -50,7 +50,7 @@ const optimizedImage = await getImage({ src: landingImage, format: "webp" });
         />
         <Picture
           src={aboutImage2}
-          alt="Construction project"
+          alt="Yard cleared after Cory's Cleanouts hauled away the debris"
           widths={[366, 600, 780]}
           sizes="(min-width: 64rem) 414px, (min-width: 48rem) 300px, 60vw"
           formats={["avif", "webp"]}
@@ -58,23 +58,22 @@ const optimizedImage = await getImage({ src: landingImage, format: "webp" });
           loading="lazy"
         />
       </div>
-      <!-- Right Content Section-->
+      <!-- Right Content -->
       <div class="cs-content">
         <span class="cs-topper">About Us</span>
-        <h2 class="cs-title">The "Top Dog" in Austin</h2>
+        <h2 class="cs-title">Built in Byron. Serving Houston County.</h2>
         <p class="cs-text">
-          Blue Dog Contracting is a person-to-person remodeling company that
-          pairs creative vision with expert craftsmanship. As a forefront
-          provider of remodeling and construction services in Austin, Texas, we
-          are committed to turning your ideas into reality.
+          Cory's Cleanouts started with a single trailer and a simple promise:
+          show up when you say you will, quote what the job actually costs,
+          and leave the place cleaner than you found it. We've stuck to that.
         </p>
         <p class="cs-text">
-          With a focus on tailored service and competitive rates, we offer a
-          range of services designed to fulfill your unique needs. Our mission
-          is to blend luxury, functionality, and your personal style into every
-          project we undertake.
+          Today we serve all of Houston County and the surrounding area —
+          Byron, Macon, Warner Robins, Centerville, Perry, Fort Valley,
+          Kathleen, and Bonaire — with junk removal, full estate cleanouts,
+          appliance hauling, and storm debris cleanup.
         </p>
-        <a href="/contact/" class="cs-button-solid">Request a Quote</a>
+        <a href="/contact/" class="cs-button-solid">Get a Free Quote</a>
       </div>
     </div>
   </section>
@@ -112,15 +111,8 @@ const optimizedImage = await getImage({ src: landingImage, format: "webp" });
           />
         </span>
         <div class="cs-flex-group">
-          <span class="cs-header">Address</span>
-          <a
-            href={BUSINESS.address.mapLink}
-            target="_blank"
-            rel="noopener"
-            class="cs-link"
-          >
-            {BUSINESS.address.city}, {BUSINESS.address.state}
-          </a>
+          <span class="cs-header">Service Area</span>
+          <span class="cs-hours">Byron & Houston County, GA</span>
         </div>
       </li>
       <li class="cs-item">
@@ -134,9 +126,9 @@ const optimizedImage = await getImage({ src: landingImage, format: "webp" });
           />
         </span>
         <div class="cs-flex-group">
-          <span class="cs-header">Open Hours</span>
-          <span class="cs-hours">Monday – Friday</span>
-          <span class="cs-hours">8:00 AM – 5:00 PM</span>
+          <span class="cs-header">Hours</span>
+          <span class="cs-hours">Monday – Sunday</span>
+          <span class="cs-hours">11:00 AM – 8:00 PM</span>
         </div>
       </li>
     </ul>
@@ -147,48 +139,45 @@ const optimizedImage = await getImage({ src: landingImage, format: "webp" });
   <!-- ============================================ -->
   <section id="Aboutsbs-328">
     <div class="cs-container">
-      <!-- Left Image Section -->
       <Picture
         src={ownerImage}
-        alt="Blue Dog Contracting founder"
+        alt="Cory's Cleanouts truck ready for the next job"
         widths={[520, 1040]}
         sizes="(min-width: 64rem) 520px, 90vw"
         formats={["avif", "webp"]}
         pictureAttributes={{ class: "cs-picture" }}
         loading="lazy"
       />
-      <!-- Right Content Section-->
       <div class="cs-content">
-        <span class="cs-topper">Our Team</span>
-        <h2 class="cs-title">Meet the Team</h2>
+        <span class="cs-topper">Meet Cory</span>
+        <h2 class="cs-title">The Person on the Phone is the Person on the Job</h2>
         <p class="cs-text">
-          At Blue Dog Contracting, we take pride in delivering results that
-          transcend expectations. With over 6 years in business, our Austin team
-          has built a reputation for honest communication, quality materials,
-          and attention to the details most companies overlook.
+          When you call Cory's Cleanouts, you're not getting transferred
+          through a call center. You're getting Cory — the owner — and most
+          of the time the same crew that quoted the job is the crew that
+          shows up to load it.
         </p>
         <p class="cs-text">
-          We're a full-service general contractor serving homeowners and
-          business owners in the Greater Austin, TX area. From small kitchen
-          remodels and deck builds to commercial construction and custom home
-          builds, we treat every project like it's our own.
+          That matters because every junk-removal job is a little different.
+          A garage full of decades-old boxes isn't the same as a fence
+          tear-out, and a hot tub demo isn't the same as a post-storm yard
+          cleanup. We've handled all of it across Houston County, and we know
+          how to walk you through what to expect on the phone — before you
+          ever pay a dime.
         </p>
         <p class="cs-text">
-          If you're not happy, we aren't. We take great pride in our work —
-          especially when it comes to the tiniest details. Where other companies
-          cut corners and choose the cheap, lazy option, Blue Dog Contracting
-          does it differently.
+          Locally owned, locally insured, and built around the simple idea
+          that you should know the price before we lift a finger.
         </p>
-        <p class="cs-text">
-          Choose Blue Dog Contracting and you'll be certain it's done right the
-          first time, every time.
-        </p>
-        <a class="cs-button-solid" aria-label="request a quote" href="/contact/"
-          >Request a Quote</a
+        <a class="cs-button-solid" aria-label="request a free quote" href="/contact/"
+          >Get a Free Quote</a
         >
       </div>
     </div>
   </section>
+
+  <CTASimple />
+  <Reviews />
 </BaseLayout>
 
 <style lang="less">
@@ -196,7 +185,6 @@ const optimizedImage = await getImage({ src: landingImage, format: "webp" });
 <---       Side By Side         -->
 <--- -------------------------- -*/
 
-  /* Mobile - 360px */
   @media only screen and (min-width: 0rem) {
     #ABoutRPsbs-328 {
       padding: var(--sectionPadding);
@@ -208,18 +196,15 @@ const optimizedImage = await getImage({ src: landingImage, format: "webp" });
         display: flex;
         flex-direction: column;
         align-items: center;
-        /* 48px - 64px */
         gap: clamp(3rem, 6vw, 4rem);
       }
 
       .cs-content {
-        /* set text align to left if content needs to be left aligned */
         text-align: left;
         width: 100%;
         max-width: (542/16rem);
         display: flex;
         flex-direction: column;
-        /* centers content horizontally, set to flex-start to left align */
         align-items: flex-start;
       }
 
@@ -235,16 +220,13 @@ const optimizedImage = await getImage({ src: landingImage, format: "webp" });
       }
 
       .cs-image-group {
-        /* scaling the font size with the view width */
         font-size: ~"min(2.31vw, .7em)";
-        /* using ems so we can use font size to scale the whole section */
         width: (631/16em);
         height: (636/16em);
         position: relative;
       }
 
       .cs-picture {
-        /* clips img tag corners */
         overflow: hidden;
         position: absolute;
         display: block;
@@ -255,7 +237,6 @@ const optimizedImage = await getImage({ src: landingImage, format: "webp" });
           left: 0;
           height: 100%;
           width: 100%;
-          /* makes image act like a background image */
           object-fit: cover;
         }
       }
@@ -272,7 +253,6 @@ const optimizedImage = await getImage({ src: landingImage, format: "webp" });
         height: (400/16em);
         background-color: #fff;
         box-shadow: rgba(0, 0, 0, 0.1) 0px 0px 40px;
-        /* 6px - 12px */
         border: clamp(0.375em, 1.5vw, 0.75em) solid #fff;
         right: 0;
         bottom: 0;
@@ -280,7 +260,6 @@ const optimizedImage = await getImage({ src: landingImage, format: "webp" });
     }
   }
 
-  /* Desktop - 1024px */
   @media only screen and (min-width: 64rem) {
     #ABoutRPsbs-328 {
       .cs-container {
@@ -304,7 +283,6 @@ const optimizedImage = await getImage({ src: landingImage, format: "webp" });
 <---           Stats            -->
 <--- -------------------------- -*/
 
-  /* Mobile - 360px */
   @media only screen and (min-width: 0rem) {
     #AboutStrip-328 {
       padding: var(--sectionPadding);
@@ -312,7 +290,6 @@ const optimizedImage = await getImage({ src: landingImage, format: "webp" });
 
       .cs-stat-group {
         width: 100%;
-        /* changes to 1280px at desktop */
         max-width: (600/16rem);
         margin: auto;
         padding: 0;
@@ -348,14 +325,12 @@ const optimizedImage = await getImage({ src: landingImage, format: "webp" });
       .cs-picture {
         width: (80/16rem);
         height: (80/16rem);
-        /* 12px - 20px */
         margin-right: clamp(0.75rem, 3vw, 1.25rem);
         border-radius: 50%;
-        border: 1px solid var(--secondary);
+        border: 1px solid rgba(255, 255, 255, 0.4);
         display: flex;
         justify-content: center;
         align-items: center;
-        /* prevents flexbox from squishing it */
         flex: none;
         transition:
           background-color 0.3s,
@@ -401,15 +376,12 @@ const optimizedImage = await getImage({ src: landingImage, format: "webp" });
         transition: color 0.3s;
       }
 
-      .cs-link {
-        &:hover {
-          color: var(--primary);
-        }
+      .cs-link:hover {
+        color: var(--headerColor);
       }
     }
   }
 
-  /* Tablet - 650px */
   @media only screen and (min-width: 40.625rem) {
     #AboutStrip-328 {
       .cs-stat-group {
@@ -421,7 +393,6 @@ const optimizedImage = await getImage({ src: landingImage, format: "webp" });
     }
   }
 
-  /* Small Desktop - 1024px */
   @media only screen and (min-width: 64rem) {
     #AboutStrip-328 {
       .cs-stat-group {
@@ -436,32 +407,27 @@ const optimizedImage = await getImage({ src: landingImage, format: "webp" });
 <---     Meet The Owner SbS     -->
 <--- -------------------------- -*/
 
-  /* Mobile - 360px */
   @media only screen and (min-width: 0rem) {
     #Aboutsbs-328 {
       padding: var(--sectionPadding);
-      background-color: #f7f7f7;
+      background-color: var(--bgLight);
 
       .cs-container {
         width: 100%;
-        /* changes to 1280px at desktop */
         max-width: (550/16rem);
         margin: auto;
         display: flex;
         justify-content: center;
         align-items: center;
         flex-direction: column;
-        /* 48px - 64px */
         gap: clamp(3rem, 6vw, 4rem);
       }
 
       .cs-content {
-        /* set text align to left if content needs to be left aligned */
         text-align: center;
         width: 100%;
         display: flex;
         flex-direction: column;
-        /* centers content horizontally, set to flex-start to left align */
         align-items: center;
       }
 
@@ -473,26 +439,23 @@ const optimizedImage = await getImage({ src: landingImage, format: "webp" });
       }
 
       .cs-picture {
-        /* set font size to scale with view width, stopping at 68% the value of em */
         font-size: ~"min(2.16vw, .68em)";
         width: (520/16em);
-        height: (680/16em);
-        /* margin top and bottom to match the exact amount the grey square overflows the parent for consistent spacing */
+        height: (520/16em);
         margin: (48/16em) 0;
         position: relative;
         display: block;
         &:before {
-          /* grey box behind the image */
           content: "";
           width: 100%;
           height: 100%;
-          background: #bababa;
-          opacity: 1;
+          background: var(--primary);
+          opacity: 0.18;
           position: absolute;
           display: block;
           top: 0;
           left: 0;
-          transform: rotate(15deg);
+          transform: rotate(8deg);
         }
         img {
           position: absolute;
@@ -506,15 +469,12 @@ const optimizedImage = await getImage({ src: landingImage, format: "webp" });
     }
   }
 
-  /* Desktop - 1024px */
   @media only screen and (min-width: 64rem) {
     #Aboutsbs-328 {
       .cs-container {
         max-width: (1280/16rem);
-        /* set to horizontal arrangement */
         flex-direction: row;
         justify-content: center;
-        /* 77px - 160px */
         gap: clamp(4.8125rem, 10vw + 1rem, 10rem);
       }
 
@@ -526,7 +486,6 @@ const optimizedImage = await getImage({ src: landingImage, format: "webp" });
       .cs-picture {
         font-size: ~"min(1.1vw, 1em)";
         margin: (56/16em) 0 (56/16em) (80/16em);
-        /* prevent flexbox from squishing it */
         flex: none;
       }
     }
@@ -544,7 +503,7 @@ const optimizedImage = await getImage({ src: landingImage, format: "webp" });
         }
 
         .cs-text {
-          opacity: 0.8;
+          opacity: 0.85;
         }
 
         .cs-picture:before {

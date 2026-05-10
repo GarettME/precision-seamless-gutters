@@ -3,32 +3,28 @@
 import { Picture } from "astro:assets";
 
 // Assets
-import whyChoose from "@assets/images/why-choose/whychoose.png";
+import whyChoose from "@assets/images/site/yard-after.webp";
 ---
 
 <section id="sbsr-2289">
   <div class="cs-container">
     <!-- Left Content Section-->
     <div class="cs-content">
-      <span class="cs-topper">Why Choose Blue Dog Contracting</span>
-      <h2 class="cs-title">The Top Dog in Austin, TX for Home Remodeling</h2>
+      <span class="cs-topper">Why Cory's</span>
+      <h2 class="cs-title">Honest hauling for Houston County</h2>
       <p class="cs-text">
-        Blue Dog Contracting is a family-owned, person-to-person remodeling
-        company built on trust, craftsmanship, and an obsession with detail. We
-        don't cut corners — ever. Our mission is to blend luxury, functionality,
-        and your personal style into every project we take on, while keeping our
-        pricing competitive and our communication honest.
+        Cory's Cleanouts is locally owned, locally insured, and built around
+        a simple idea — you should know the price before we lift a finger.
+        Same-day where we can, fair-priced always, and a clean property
+        when we leave.
       </p>
       <div class="cs-features">
-        <h3 class="cs-h3">What Sets Blue Dog Apart:</h3>
+        <h3 class="cs-h3">What sets us apart:</h3>
         <ul class="cs-ul">
-          <li class="cs-li">
-            Owner on every site — no project-manager handoffs
-          </li>
-          <li class="cs-li">
-            Fine-art & design background brought to every remodel
-          </li>
-          <li class="cs-li">Written quotes within 5 business days</li>
+          <li class="cs-li">Owner on every job — no call-center handoffs</li>
+          <li class="cs-li">All-in quotes by phone or text — no surprise fees</li>
+          <li class="cs-li">Two-man crews for heavy items and tight spaces</li>
+          <li class="cs-li">Donations, recycling, and proper disposal handled for you</li>
         </ul>
       </div>
       <a
@@ -41,19 +37,19 @@ import whyChoose from "@assets/images/why-choose/whychoose.png";
     <div class="cs-image-group">
       <!--Floating Box-->
       <div class="cs-box">
-        <span class="cs-number">5 Days</span>
+        <span class="cs-number">Same Day</span>
         <div class="cs-flex">
-          <h3 class="cs-heading">Written Quotes</h3>
+          <h3 class="cs-heading">Most Calls Before Noon</h3>
           <span class="cs-desc"
-            >Line-by-line proposals within 5 business days of every site visit.
-            No mystery pricing.</span
+            >Get the same-day slot. Trailer rolls out of Byron most days of
+            the week.</span
           >
         </div>
       </div>
       <!--Image-->
       <Picture
         src={whyChoose}
-        alt="Blue Dog Contracting outdoor living project"
+        alt="Cleared yard after Cory's Cleanouts hauled the debris away"
         widths={[630, 1260]}
         sizes="(min-width: 601px) 630px, 100vw"
         formats={["avif", "webp"]}
@@ -113,8 +109,8 @@ import whyChoose from "@assets/images/why-choose/whychoose.png";
         margin: 0 0 (32/16rem);
         /* 24px - 32px */
         padding: clamp(1.5rem, 4vw, 2rem);
-        background-color: #fef5f4;
-        border-left: (4/16rem) solid var(--secondary);
+        background-color: var(--bgLight);
+        border-left: (4/16rem) solid var(--primary);
       }
 
       .cs-h3 {

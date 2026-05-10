@@ -6,31 +6,75 @@ import { getImage } from "astro:assets";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import Hero from "@components/Hero/Hero.astro";
 import Services from "@components/Services/Services.astro";
-import SideBySide from "@components/SideBySide/SideBySide.astro";
-import SideBySideReverse from "@components/SideBySideReverse/SideBySideReverse.astro";
-import Gallery from "@components/Gallery/Gallery.astro";
-import Testimonials from "@components/Testimonials/Testimonials.astro";
-import FAQ from "@components/FAQ/FAQ.astro";
-import CTASimple from "@components/CTA/CTASimple.astro";
-import Process from "@components/Process/OurProcess.astro";
-
-// Optimize our landing image and pass it as props to the BaseLayout (for preloading) and Banner (for rendering)
-import heroImage from "@assets/images/hero/hero.jpg";
 import WhyChoose from "@components/WhyChoose/WhyChoose.astro";
+import Process from "@components/Process/OurProcess.astro";
+import CTASimple from "@components/CTA/CTASimple.astro";
+import Gallery from "@components/Gallery/Gallery.astro";
 import Reviews from "@components/Reviews/Reviews.astro";
+import FAQ from "@components/FAQ/FAQ.astro";
+
+// Data
+import { SITE, BUSINESS } from "@data/client";
+import { buildFaqSchema } from "@js/serviceSchema.js";
+
+// Hero photo — Cory's truck and trailer
+import heroImage from "@assets/images/site/truck-2.webp";
 const optimizedHeroImage = await getImage({ src: heroImage, format: "webp" });
+
+const homeFaq = {
+	title: "Frequently Asked Questions",
+	questions: [
+		{
+			question: "Where does Cory's Cleanouts service?",
+			answer:
+				"We're based in Byron, GA and serve all of Houston County and the surrounding area — Macon, Warner Robins, Centerville, Perry, Fort Valley, Kathleen, Bonaire, and rural addresses in between. If you're nearby, just ask.",
+		},
+		{
+			question: "How fast can you come?",
+			answer:
+				"Most calls placed before noon get a same-day pickup. If our schedule is full, we'll book the next available window — usually 24–48 hours out. After major storms we run extended hours and prioritize storm-cleanup calls.",
+		},
+		{
+			question: "How does pricing work?",
+			answer:
+				"Pricing is based on volume — how much of the truck or trailer your load fills. Single-item pickups typically start around $75–$125; full trailer loads run $400–$650 in most cases. We give you an exact, all-in quote before we start. The number we say is the number you pay.",
+		},
+		{
+			question: "What can you take?",
+			answer:
+				"Almost anything non-hazardous: furniture, appliances, mattresses, electronics, yard waste, construction debris, household clutter, fencing, hot tubs, and more. We don't take hazardous waste like paint, solvents, motor oil, propane, asbestos, or medical waste.",
+		},
+		{
+			question: "Do you donate or recycle?",
+			answer:
+				"Yes — usable furniture and household goods go to local Houston County donation partners. Metals get recycled. Clean yard waste goes to compost-friendly facilities. Nothing usable goes to a landfill if we can help it.",
+		},
+		{
+			question: "Do I need to be home?",
+			answer:
+				"Not necessarily. As long as we have access to the items and a way to confirm scope (a photo or quick call), we can handle the job and send you payment details after.",
+		},
+	],
+};
+
+const faqSchema = buildFaqSchema(homeFaq.questions);
 ---
 
 <BaseLayout
-  title="Austin Remodeling Contractor | Blue Dog Contracting"
-  description="Austin remodeling contractor Brooks Haney builds high-end kitchens, baths, and whole-home remodels. Owner-operated, design-forward, quotes in 5 days."
-  heroImage={optimizedHeroImage}
+	title="Junk Removal Byron GA"
+	description={SITE.description}
+	heroImage={optimizedHeroImage}
 >
-  <Hero image={optimizedHeroImage} />
-  <Services />
-  <WhyChoose />
-  <Process />
-  <CTASimple />
-  <Gallery />
-  <Reviews />
+	<Fragment slot="schema">
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+	</Fragment>
+
+	<Hero image={optimizedHeroImage} />
+	<Services />
+	<WhyChoose />
+	<Process />
+	<CTASimple />
+	<Gallery />
+	<Reviews />
+	<FAQ {...homeFaq} />
 </BaseLayout>

@@ -1,16 +1,15 @@
 ---
 /**
- * * The hero component used on the homepage
- * * Takes an image as a prop
+ * * The hero component used on the homepage.
+ * * Takes a pre-optimized image as a prop.
  */
 
-// Utils
-import { Icon } from "astro-icon/components";
 import { Picture } from "astro:assets";
 import type { GetImageResult } from "astro";
+import { BUSINESS } from "@data/client";
 
 interface Props {
-  image: GetImageResult; // pre-optimized image from getImage()
+  image: GetImageResult;
 }
 
 const { image } = Astro.props as Props;
@@ -19,40 +18,38 @@ const { image } = Astro.props as Props;
 <section id="hero-1618">
   <div class="cs-container">
     <div class="cs-content">
-      <span class="cs-topper">Austin's Trusted Remodeling Contractor</span>
+      <span class="cs-topper">Locally Owned • Same-Day Service</span>
       <h1 class="cs-title">
-        Remodeler & General Contractor Serving Austin, TX
+        Junk Removal & Cleanouts in Byron, GA
       </h1>
       <p class="cs-text">
-        At Blue Dog Contracting, I pair creative vision with expert
-        craftsmanship to bring your ideas to life. From kitchen remodels to full
-        custom home builds, I deliver luxury results at competitive prices —
-        done right the first time, every time.
+        Cory's Cleanouts hauls everything from a single couch to a full estate.
+        Honest quotes, two-man crews, and a clean property when we leave —
+        across Byron, Macon, Warner Robins, and all of Houston County.
       </p>
-      <a href="/contact/" class="cs-button-solid">Schedule Your Free Estimate</a
-      >
+      <a href="/contact/" class="cs-button-solid">Get a Free Quote</a>
     </div>
     <ul class="cs-card-group">
       <li class="cs-item">
-        <h3 class="cs-h3">Fully Licensed & Insured</h3>
+        <h3 class="cs-h3">Same-Day Service</h3>
         <p class="cs-item-text">
-          Texas general contractor, fully insured with liability and workers'
-          comp. You get proof of both before we break ground.
+          Most calls before noon get a same-day pickup. Trailer ready to
+          roll out of Byron most days of the week.
         </p>
       </li>
       <li class="cs-item">
-        <h3 class="cs-h3">6+ Years in Austin</h3>
+        <h3 class="cs-h3">Honest, Up-Front Pricing</h3>
         <p class="cs-item-text">
-          Since 2018, I've remodeled kitchens, baths, and whole homes across
-          Austin, Dripping Springs, and the Hill Country. Hundreds of finishes,
-          zero rushed corners.
+          You get a real number before we lift a finger — based on volume,
+          not on how desperate you sound. The quote is the price.
         </p>
       </li>
       <li class="cs-item">
-        <h3 class="cs-h3">Satisfaction Guarantee</h3>
+        <h3 class="cs-h3">Locally Owned</h3>
         <p class="cs-item-text">
-          If you're not happy, I'm not done. Every project ends with a detailed
-          walkthrough — and we keep going until you're fully satisfied.
+          You'll deal with the owner — not a call center. Born and raised
+          in Houston County, and our reputation here is the only one that
+          matters.
         </p>
       </li>
     </ul>
@@ -74,11 +71,9 @@ const { image } = Astro.props as Props;
 <---           Hero             -->
 <--- -------------------------- -*/
 
-  /* Mobile - 360px */
   @media only screen and (min-width: 0rem) {
     #hero-1618 {
       padding: var(--sectionPadding);
-      /* 200px - 300px - leaving extra space for the navigation */
       padding-top: clamp(12.5rem, 31.95vw, 18.75rem);
       position: relative;
       z-index: 1;
@@ -91,74 +86,53 @@ const { image } = Astro.props as Props;
         justify-content: center;
         align-items: center;
         flex-direction: column;
-        /* 60px - 180px */
         gap: clamp(3.75rem, 13vw, 11.25rem);
       }
 
       .cs-content {
-        /* set text align to left if content needs to be left aligned */
         text-align: left;
         width: 100%;
         max-width: (780/16rem);
         display: flex;
         flex-direction: column;
-        /* centers content horizontally, set to flex-start to left align */
         align-items: flex-start;
       }
 
       .cs-topper {
-        /* 13px - 16px */
         font-size: clamp(0.8125rem, 1.5vw, 1rem);
         line-height: 1.2em;
         font-weight: 700;
         letter-spacing: 0.1em;
-        text-align: center;
         text-transform: uppercase;
-        margin-bottom: (4/16rem);
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: (8/16rem);
-        position: relative;
-      }
-
-      .cs-chevron {
-        --chevronColor: var(--primary);
-
-        width: (48/16rem);
-        height: auto;
+        color: var(--primary);
+        margin-bottom: (8/16rem);
       }
 
       .cs-title {
-        /* 39px - 61px */
         font-size: clamp(2.4375rem, 6.4vw, 3.8125rem);
         font-weight: 700;
         line-height: 1.2em;
-        text-align: center;
-        /* width 100% so text-align:center has the full flex column to center within */
+        text-align: left;
         width: 100%;
         max-width: 100%;
-        margin: 0 0 (40/16rem) 0;
+        margin: 0 0 (24/16rem) 0;
         color: #fff;
         position: relative;
         font-family: var(--headerFont);
+        text-transform: uppercase;
       }
 
       .cs-text {
-        /* 16px - 20px */
         font-size: clamp(1rem, 1.95vw, 1.25rem);
         line-height: 1.5em;
-        text-align: inherit;
         width: 100%;
-        /* 464px - 622px */
         max-width: clamp(29rem, 60vw, 38.785rem);
-        margin: 0 0 (40/16rem) 0;
+        margin: 0 0 (32/16rem) 0;
         color: #fff;
       }
 
       .cs-button-solid {
         font-size: (16/16rem);
-        /* 46px - 56px */
         line-height: clamp(2.875rem, 5.5vw, 3.5rem);
         text-decoration: none;
         font-weight: 700;
@@ -176,7 +150,7 @@ const { image } = Astro.props as Props;
           display: block;
           height: 100%;
           width: 0%;
-          background: #000;
+          background: var(--headerColor);
           opacity: 1;
           top: 0;
           left: 0;
@@ -197,7 +171,6 @@ const { image } = Astro.props as Props;
         width: 100%;
         display: grid;
         grid-template-columns: repeat(12, 1fr);
-        /* 16px - 20px */
         gap: clamp(1rem, 2.3vw, 1.25rem);
       }
 
@@ -206,11 +179,9 @@ const { image } = Astro.props as Props;
         text-align: left;
         list-style: none;
         margin: 0;
-        /* 24px - 32px */
         padding: clamp(1.5rem, 3vw, 2rem);
         background-color: #fff;
         box-shadow: 0 4px 14px 0 rgba(0, 0, 0, 0.05);
-        /* prevents padding from affecting height and width */
         box-sizing: border-box;
         grid-column: span 12;
         grid-row: span 1;
@@ -221,34 +192,26 @@ const { image } = Astro.props as Props;
         position: relative;
         z-index: 1;
         transition: box-shadow 0.3s;
+        border-top: 4px solid var(--primary);
 
         &:hover {
           box-shadow: 0 4px 24px 5px rgba(69, 68, 68, 0.25);
         }
       }
-      .cs-icon {
-        width: (48/16rem);
-        height: auto;
-        margin: 0 0 (24/16rem) 0;
-      }
 
       .cs-h3 {
-        /* 20px - 25px */
         font-size: clamp(1.25rem, 2.5vw, 1.5625rem);
         line-height: 1.2em;
         font-weight: bold;
-        text-align: inherit;
         margin: 0 0 (16/16rem) 0;
         color: var(--headerColor);
       }
 
       .cs-item-text {
-        /* 14px - 16px */
         font-size: clamp(0.875rem, 1.5vw, 1rem);
         line-height: 1.5em;
         max-width: (450/16rem);
         margin: 0;
-        padding: 0;
         color: var(--bodyTextColor);
       }
 
@@ -262,18 +225,16 @@ const { image } = Astro.props as Props;
         z-index: -2;
 
         &:before {
-          /* Overlay */
           content: "";
           width: 100%;
           height: 100%;
-          background: #111926;
-          opacity: 0.8;
+          background: var(--headerColor);
+          opacity: 0.7;
           position: absolute;
           display: block;
           top: 0;
           left: 0;
           z-index: 1;
-          /* prevents the cursor from interacting with it */
           pointer-events: none;
         }
 
@@ -284,14 +245,12 @@ const { image } = Astro.props as Props;
           height: 100%;
           width: 100%;
           object-fit: cover;
-          /* makes the top of the image start at the top of the parent */
-          object-position: top;
+          object-position: center;
         }
       }
     }
   }
 
-  /* Tablet - 768px */
   @media only screen and (min-width: 48rem) {
     #hero-1618 {
       padding-bottom: 0;
@@ -300,13 +259,7 @@ const { image } = Astro.props as Props;
       }
 
       .cs-content {
-        text-align: left;
-        margin-left: 0;
         align-items: flex-start;
-      }
-
-      .cs-title {
-        text-align: left;
       }
 
       .cs-item {
@@ -318,9 +271,9 @@ const { image } = Astro.props as Props;
         &:before {
           background: linear-gradient(
             90deg,
-            #111926 21.41%,
-            rgba(17, 25, 38, 0.72) 34.98%,
-            rgba(17, 25, 38, 0) 62.53%
+            rgba(15, 17, 19, 0.92) 21.41%,
+            rgba(15, 17, 19, 0.7) 34.98%,
+            rgba(15, 17, 19, 0.1) 62.53%
           );
           opacity: 1;
         }
@@ -328,7 +281,6 @@ const { image } = Astro.props as Props;
     }
   }
 
-  /* Large Desktop Parallax Effect - 100px */
   @media only screen and (min-width: 100rem) {
     #hero-1618 {
       .cs-background {
@@ -336,7 +288,6 @@ const { image } = Astro.props as Props;
         background-size: cover;
         background-position: center;
         background-repeat: no-repeat;
-        /* creates the parallax effect */
         background-attachment: fixed;
         img {
           display: none;
@@ -345,7 +296,6 @@ const { image } = Astro.props as Props;
     }
   }
 
-  /* Dark Mode */
   @media only screen and (min-width: 0rem) {
     body.dark-mode {
       #hero-1618 {

@@ -5,7 +5,7 @@
     "children": []
   },
   {
-    "key": "About Us",
+    "key": "About",
     "url": "/about/",
     "children": []
   },
@@ -13,36 +13,30 @@
     "key": "Services",
     "url": "/services/",
     "children": [
-      {
-        "key": "Kitchen Remodeling",
-        "url": "/services/kitchen-remodeling/"
-      },
-      {
-        "key": "Bathroom Remodeling",
-        "url": "/services/bathroom-remodeling/"
-      },
-      {
-        "key": "Custom Homes",
-        "url": "/services/custom-homes/"
-      },
-      {
-        "key": "Home Additions",
-        "url": "/services/home-additions/"
-      },
-      {
-        "key": "Commercial",
-        "url": "/services/commercial/"
-      },
-      {
-        "key": "Exterior & Outdoor Living",
-        "url": "/services/exterior/"
-      }
+      { "key": "Junk Removal", "url": "/services/junk-removal/" },
+      { "key": "Appliance Removal", "url": "/services/appliance-removal/" },
+      { "key": "Construction Debris Removal", "url": "/services/construction-debris-removal/" },
+      { "key": "Estate Cleanout", "url": "/services/estate-cleanout/" },
+      { "key": "Debris Hauling", "url": "/services/debris-hauling/" },
+      { "key": "Yard Waste Removal", "url": "/services/yard-waste-removal/" },
+      { "key": "Furniture Removal", "url": "/services/furniture-removal/" },
+      { "key": "Household Item Removal", "url": "/services/household-item-removal/" }
     ]
   },
   {
-    "key": "Projects",
-    "url": "/projects/",
-    "children": []
+    "key": "Service Areas",
+    "url": "/service-areas/",
+    "children": [
+      { "key": "Byron, GA", "url": "/byron/" },
+      { "key": "Macon, GA", "url": "/macon/" },
+      { "key": "Warner Robins, GA", "url": "/warner-robins/" },
+      { "key": "Centerville, GA", "url": "/centerville/" },
+      { "key": "Perry, GA", "url": "/perry/" },
+      { "key": "Fort Valley, GA", "url": "/fort-valley/" },
+      { "key": "Kathleen, GA", "url": "/kathleen/" },
+      { "key": "Bonaire, GA", "url": "/bonaire/" },
+      { "key": "Houston County, GA", "url": "/houston-county/" }
+    ]
   },
   {
     "key": "Contact",

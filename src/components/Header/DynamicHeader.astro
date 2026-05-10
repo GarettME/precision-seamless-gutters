@@ -55,51 +55,22 @@ import { BUSINESS } from "@data/client";
             aria-hidden="true"
             decoding="async"
           />
-          Opening hours: Mon - Sat: 8:00am To 9:00pm
+          {BUSINESS.hours.display}
         </span>
       </div>
-      <div class="cs-top-social">
-        <a href={BUSINESS.socials.facebook} class="cs-social-link" aria-label="Facebook" target="_blank" rel="noopener">
-          <img
-            class="cs-social-icon"
-            src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/Icons/face-grey.svg"
-            alt=""
-            width="12"
-            height="12"
-            aria-hidden="true"
-            decoding="async"
-          />
-        </a>
-        {/* TODO: Blue Dog doesn't have a Twitter in client.ts — either remove this link or set BUSINESS.socials.twitter */}
-        <a href="#" class="cs-social-link" aria-label="Twitter">
-          <img
-            class="cs-social-icon"
-            src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/Icons/twit-grey.svg"
-            alt=""
-            width="12"
-            height="12"
-            aria-hidden="true"
-            decoding="async"
-          />
-        </a>
-        <a href={BUSINESS.socials.instagram} class="cs-social-link" aria-label="Instagram" target="_blank" rel="noopener">
-          <img
-            class="cs-social-icon"
-            src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images/Icons/insta-grey.svg"
-            alt=""
-            width="12"
-            height="12"
-            aria-hidden="true"
-            decoding="async"
-          />
-        </a>
-      </div>
+      {BUSINESS.socials.googleBusiness && (
+        <div class="cs-top-social">
+          <a href={BUSINESS.socials.googleBusiness} class="cs-top-link" target="_blank" rel="noopener">
+            See us on Google
+          </a>
+        </div>
+      )}
     </div>
   </div>
   <div class="cs-container">
     <!--Nav Logo-->
-    <a href="/" class="cs-logo" aria-label="Return to Blue Dog Contracting Home page">
-      <Image src={navLogo} alt="Blue Dog Contracting" class="cs-logo-light" loading="eager" />
+    <a href="/" class="cs-logo" aria-label="Return to Cory's Cleanouts home page">
+      <Image src={navLogo} alt="Cory's Cleanouts & Junk Removal" class="cs-logo-light" loading="eager" />
       <Image src={navLogoDark} alt="" class="cs-logo-dark" loading="eager" aria-hidden="true" />
     </a>
     <!--Navigation List-->
@@ -248,8 +219,8 @@ import { BUSINESS } from "@data/client";
       width: 100%;
       /* prevents padding from affecting height and width */
       box-sizing: border-box;
-      background-color: #fff;
-      box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+      background-color: var(--headerColor);
+      box-shadow: rgba(0, 0, 0, 0.4) 0px 8px 24px;
       position: fixed;
       z-index: 10000;
       transition: transform 0.3s;
@@ -303,7 +274,7 @@ import { BUSINESS } from "@data/client";
         /* prevents padding from affecting height and width */
         box-sizing: border-box;
         padding: (16/16rem) (24/16rem);
-        background-color: #f7f7f7;
+        background-color: rgba(255, 255, 255, 0.05);
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -326,7 +297,8 @@ import { BUSINESS } from "@data/client";
         line-height: 1.5em;
         text-decoration: none;
         margin: 0;
-        color: var(--bodyTextColor);
+        color: var(--bodyTextColorWhite);
+        opacity: 0.85;
         display: flex;
         justify-content: flex-start;
         align-items: center;
@@ -343,6 +315,7 @@ import { BUSINESS } from "@data/client";
         width: (16/16rem);
         height: auto;
         display: block;
+        filter: grayscale(1) brightness(1000%);
       }
 
       .cs-top-social {
@@ -404,7 +377,7 @@ import { BUSINESS } from "@data/client";
           object-fit: contain;
         }
 
-        /* Dark-variant logo hidden by default; swapped in by body.dark-mode rule below */
+        /* The logo art already lives on a black plate — nav bg is always dark, so always show the light variant and hide the duplicate */
         .cs-logo-dark {
           display: none;
         }
@@ -516,44 +489,14 @@ import { BUSINESS } from "@data/client";
     }
   }
 
-  /* Dark Mode - Mobile */
+  /* Mobile menu wrapper is dark in both modes since the nav is always dark */
   @media only screen and (max-width: 63.9375rem) {
-    body.dark-mode {
-      #cs-navigation {
-        background-color: var(--dark);
-
-        /* swap light logo → dark logo (nested inside .cs-logo to out-specify the default hide rule) */
-        .cs-logo {
-          .cs-logo-light {
-            display: none;
-          }
-          .cs-logo-dark {
-            display: block;
-          }
-        }
-
-        .cs-top-container {
-          background-color: rgba(0, 0, 0, 0.2);
-        }
-
-        .cs-top-link,
-        .cs-desc {
-          color: var(--bodyTextColorWhite);
-          opacity: 0.8;
-        }
-
-        .cs-link-icon {
-          filter: grayscale(1) brightness(1000%);
-        }
-
-        .cs-ul-wrapper {
-          background-color: var(--medium);
-        }
-
-        .cs-li-link,
-        .cs-header {
-          color: var(--bodyTextColorWhite);
-        }
+    #cs-navigation {
+      .cs-ul-wrapper {
+        background-color: var(--medium, #1a1a1a);
+      }
+      .cs-li-link {
+        color: var(--bodyTextColorWhite);
       }
     }
   }
@@ -565,9 +508,9 @@ import { BUSINESS } from "@data/client";
         width: 100%;
         height: auto;
         padding-bottom: (48/16rem);
-        background-color: #fff;
+        background-color: var(--medium, #1a1a1a);
         overflow: hidden;
-        box-shadow: inset rgba(0, 0, 0, 0.2) 0px 8px 24px;
+        box-shadow: inset rgba(0, 0, 0, 0.4) 0px 8px 24px;
         opacity: 0;
         position: absolute;
         top: 100%;
@@ -654,7 +597,7 @@ import { BUSINESS } from "@data/client";
         text-decoration: none;
         margin: 0;
         padding: 0.25rem;
-        color: var(--headerColor);
+        color: var(--bodyTextColorWhite);
         display: inline-block;
         position: relative;
 
@@ -984,8 +927,8 @@ import { BUSINESS } from "@data/client";
       /* prevents padding from affecting height and width */
       box-sizing: border-box;
       padding: 0;
-      background-color: #fff;
-      box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+      background-color: var(--headerColor);
+      box-shadow: rgba(0, 0, 0, 0.4) 0px 8px 24px;
       position: fixed;
       z-index: 10000;
       transition: transform 0.3s;
@@ -1011,11 +954,11 @@ import { BUSINESS } from "@data/client";
         z-index: 1;
 
         &:before {
-          /* grey background */
+          /* subtle bar separator */
           content: "";
           width: 100vw;
           height: 100%;
-          background: #f7f7f7;
+          background: rgba(255, 255, 255, 0.04);
           opacity: 1;
           display: block;
           position: absolute;
@@ -1038,7 +981,8 @@ import { BUSINESS } from "@data/client";
         line-height: 1.5em;
         text-decoration: none;
         margin: 0;
-        color: var(--bodyTextColor);
+        color: var(--bodyTextColorWhite);
+        opacity: 0.85;
         display: flex;
         justify-content: flex-start;
         align-items: center;
@@ -1047,6 +991,7 @@ import { BUSINESS } from "@data/client";
 
         &:hover {
           text-decoration: underline;
+          opacity: 1;
         }
       }
 
@@ -1054,6 +999,7 @@ import { BUSINESS } from "@data/client";
         width: (16/16rem);
         height: auto;
         display: block;
+        filter: grayscale(1) brightness(1000%);
       }
 
       .cs-top-social {
@@ -1147,7 +1093,7 @@ import { BUSINESS } from "@data/client";
         line-height: 1.5em;
         text-decoration: none;
         margin: 0;
-        color: var(--headerColor);
+        color: var(--bodyTextColorWhite);
         display: block;
         position: relative;
         transition: color 0.3s;
@@ -1158,7 +1104,7 @@ import { BUSINESS } from "@data/client";
 
         &.cs-active {
           font-weight: 700;
-          color: var(--headerColor);
+          color: var(--primary);
         }
       }
 
@@ -1185,7 +1131,7 @@ import { BUSINESS } from "@data/client";
           content: "";
           width: 0%;
           height: 100%;
-          background: #1a1a1a;
+          background: var(--secondary);
           opacity: 1;
           position: absolute;
           top: 0;
@@ -1204,54 +1150,10 @@ import { BUSINESS } from "@data/client";
       .cs-nav-button {
         /* line-height inherits from the global .cs-button-solid (50px = height) so text centers */
         margin-left: (24/16rem);
-        background-color: var(--secondary);
+        background-color: var(--primary);
       }
     }
   }
 
-  /* Dark Mode - Desktop */
-  @media only screen and (min-width: 64rem) {
-    body.dark-mode {
-      #cs-navigation {
-        background-color: var(--dark);
-
-        .cs-top-container {
-          &:before {
-            background-color: rgba(0, 0, 0, 0.2);
-          }
-        }
-
-        .cs-li-link,
-        .cs-top-link {
-          color: var(--bodyTextColorWhite);
-        }
-
-        .cs-li-link,
-        .cs-top-link {
-          &:hover {
-            color: var(--secondary);
-          }
-        }
-
-        .cs-top-link {
-          opacity: 0.8;
-        }
-
-        /* swap light logo → dark logo (nested inside .cs-logo to out-specify the default hide rule) */
-        .cs-logo {
-          .cs-logo-light {
-            display: none;
-          }
-          .cs-logo-dark {
-            display: block;
-          }
-        }
-
-        .cs-link-icon {
-          /* top-bar icons only — they're monochrome SVGs and the filter correctly flips them to white */
-          filter: grayscale(1) brightness(1000%);
-        }
-      }
-    }
-  }
+  /* Dark mode is a no-op for the nav — it's always dark by design */
 </style>

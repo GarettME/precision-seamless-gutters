@@ -1,6 +1,6 @@
 {
-  "name": "Blue Dog Contracting",
-  "short_name": "Blue Dog",
+  "name": "Cory's Cleanouts & Junk Removal",
+  "short_name": "Cory's Cleanouts",
   "icons": [
     {
       "src": "/assets/favicons/web-app-manifest-192x192.png",
@@ -15,7 +15,7 @@
       "purpose": "maskable"
     }
   ],
-  "theme_color": "#ffffff",
-  "background_color": "#06628f",
+  "theme_color": "#0F1113",
+  "background_color": "#0F1113",
   "display": "standalone"
 }

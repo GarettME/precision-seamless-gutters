@@ -1,0 +1,413 @@
+[
+  {
+    "slug": "byron",
+    "name": "Byron",
+    "state": "GA",
+    "isHomeBase": true,
+    "banner": "truck-2",
+    "lead": "Cory's Cleanouts is based right here in Byron, GA. Junk removal, cleanouts, and hauling for our hometown — handled fast, priced fair, and finished right.",
+    "body": [
+      "Cory's Cleanouts started in Byron and we still service more jobs here than anywhere else. From the older neighborhoods off East Main and the homes around Highway 49, to the newer builds out toward the I-75 exit at White Road, we know how to get to you and which Houston County disposal site is closest. Same-day pickups are routine for Byron addresses, and we run multiple trips a day during busy weeks.",
+      "Byron homeowners call us for everything from a single mattress on the curb to full-house cleanouts before listing. Realtors out of Macon and Warner Robins use us regularly for pre-listing clearouts on Byron properties — patient with sentimental items, fast on the bulk junk, and broom-clean by the time the photographer shows up. We handle estate cleanouts after a loss, garage and shed clearouts after a move, post-renovation construction debris, and the kind of yard waste piles that show up after a Middle Georgia thunderstorm.",
+      "Pricing in Byron is the same as anywhere else in our service area — there's no hometown discount, but there's also no out-of-town surcharge. You get a free quote by phone or text before we lift anything, and the number we say is the number you pay. We're locally owned, locally insured, and our reputation in this town is the only one that matters to us.",
+      "Whether you're cleaning out a rental between tenants on Old Macon Road, clearing a backyard project off Highway 49, or finally dealing with the basement that's been waiting since you moved in — Cory's Cleanouts is the call. We'll be there same day if our schedule allows, and we won't roll out until your floor's swept clean."
+    ],
+    "commonHauls": [
+      "Old furniture and mattresses from Byron rentals",
+      "Storm-down branches and limbs after Middle Georgia thunderstorms",
+      "Garage and shed cleanouts on East Main and Old Macon Road",
+      "Estate clearouts in older Byron neighborhoods",
+      "Construction debris from contractors finishing remodels near downtown Byron",
+      "Appliance haul-offs — fridges, washers, dryers, water heaters",
+      "Pool deck and hot tub demos in the newer subdivisions",
+      "Pre-listing cleanouts for realtors selling Byron homes"
+    ],
+    "scenarios": [
+      {
+        "title": "Pre-listing cleanout off East Main",
+        "description": "A Byron realtor called Friday afternoon needing a 1960s ranch cleared and broom-finished by Monday morning. We staged two trailer loads over Saturday — kept the family's keepsakes safe, donated the usable furniture locally, and had it photo-ready by Sunday evening."
+      },
+      {
+        "title": "Storm cleanup on Old Macon Road",
+        "description": "After a spring thunderstorm dropped a pine across a homeowner's back fence, we sectioned the limbs, hauled off the broken fence pieces, and raked the yard clean. One trip, same day, and the kids were back on the trampoline that afternoon."
+      },
+      {
+        "title": "Garage and shed cleanout near Highway 49",
+        "description": "A Byron homeowner had decades of accumulated tools, broken patio furniture, and old paint cans (sealed) stacked in a two-bay garage and a leaning shed. We cleared both spaces in a long Saturday — donated the usable tools, recycled the metal, and left them with a clean concrete pad."
+      }
+    ],
+    "neighborhoods": [
+      "Downtown Byron",
+      "East Main",
+      "Old Macon Road",
+      "Highway 49 corridor",
+      "White Road / I-75 exit area"
+    ]
+  },
+  {
+    "slug": "macon",
+    "name": "Macon",
+    "state": "GA",
+    "isHomeBase": false,
+    "banner": "trailer-hauling",
+    "lead": "Junk removal and cleanouts across Macon, GA. We're 20 minutes north of Macon in Byron — close enough for same-day service and fair drive-time pricing.",
+    "body": [
+      "Macon is one of our busiest service areas. We run trips into town several days a week — from the historic Vineville and Ingleside neighborhoods, to the suburbs out near North Macon and Lake Tobesofkee, to the rental properties around downtown. The drive from our Byron base is straightforward, which means same-day service is realistic for most Macon addresses.",
+      "Estate cleanouts make up a large share of what we do in Macon. The city has a deep stock of older homes — bungalows, ranches, mid-century brick — and when families need to clear them after a loss or a move into care, they call us for the whole job. We coordinate with executors, realtors, and probate attorneys, and we work patiently around what families want to keep, donate, or haul.",
+      "Macon contractors and remodelers also use us for post-renovation cleanups. Drywall scraps, framing offcuts, broken tile, demo'd cabinets, fence sections — we haul it all by hand and tarp the load down to the transfer station. For most residential remodel debris, our flat-rate pricing comes in under what a permitted roll-off rental would cost, with no rental window to manage.",
+      "Whether you've got a fridge that needs to go, a Vineville porch full of yard waste, a Macon basement that hasn't been touched in a decade, or a downtown rental that needs to be turned over before next week — Cory's Cleanouts has handled it before. Free quotes by phone or text, and the price we say is the price you pay."
+    ],
+    "commonHauls": [
+      "Estate cleanouts in Vineville, Ingleside, and Shirley Hills",
+      "Historic-home basement and attic clearouts",
+      "Post-renovation construction debris for Macon remodelers",
+      "Yard waste, brush, and storm debris across Bibb County",
+      "Couch, mattress, and furniture removal for Macon rentals",
+      "Appliance haul-offs from older homes — washers, dryers, fridges",
+      "Pre-listing realtor cleanouts in North Macon and the suburbs",
+      "Garage and shed clearouts in long-tenured family homes"
+    ],
+    "scenarios": [
+      {
+        "title": "Three-bedroom estate cleanout in Vineville",
+        "description": "A Macon family needed their mother's home cleared after she moved into care. We staged three visits over a week — kept boxes the family wanted, donated the furniture and clothing, and hauled the rest. By the third visit the house was broom-clean and ready to list."
+      },
+      {
+        "title": "Post-remodel haul-off in North Macon",
+        "description": "A contractor finished a kitchen and master-bath remodel and needed the demo materials gone before the next sub showed up Monday. Drywall, tile, old cabinets, and framing scraps — one trailer load, hauled to the transfer station the same evening."
+      },
+      {
+        "title": "Downtown rental turnover off Cherry Street",
+        "description": "A landlord needed an apartment cleared between tenants — old couch, dresser, three garbage bags of bulk trash, and a broken AC window unit. Quoted on Tuesday, completed Wednesday morning, and the apartment was ready for the next showing by Thursday."
+      }
+    ],
+    "neighborhoods": [
+      "Downtown Macon",
+      "North Macon",
+      "Vineville",
+      "Ingleside",
+      "Shirley Hills",
+      "Lake Tobesofkee area"
+    ]
+  },
+  {
+    "slug": "warner-robins",
+    "name": "Warner Robins",
+    "state": "GA",
+    "isHomeBase": false,
+    "banner": "full-trailer",
+    "lead": "Junk removal, appliance haul-off, and full cleanouts for Warner Robins, GA. We're 15 minutes from town and ready when you are.",
+    "body": [
+      "Warner Robins is one of our top service areas. The city's mix of military families on PCS orders, retirees downsizing, and active-duty households cycling through Robins AFB keeps us busy — moving-out cleanouts, moving-in clear-the-garage jobs, and the occasional whole-house haul for a household that's been here for thirty years and needs to lighten the load before the next move.",
+      "PCS season specifically means a lot of last-minute work in Warner Robins. We've turned around full-garage cleanouts in 24 hours when an active-duty family found out they had to be out by the end of the week. Whether you've got days or hours, send us a few photos and we'll quote it the same day — and if the schedule allows, we'll get it loaded the next morning.",
+      "Beyond the base, Warner Robins is a regular for storm-debris hauling, fence tear-outs, hot-tub removals, and the kind of garage cleanouts that come from a decade of accumulated kids' bikes, broken patio furniture, and busted lawn equipment. We bring two-man crews, dollies, straps, and a trailer big enough to clear most yards in a single trip.",
+      "Across Watson Boulevard, Russell Parkway, the Houston Lake area, and the older neighborhoods around the AFB — Cory's Cleanouts is the call. Free quotes, fair drive-time pricing, and clean-floor finishes every time."
+    ],
+    "commonHauls": [
+      "PCS-move cleanouts for active-duty Robins AFB families",
+      "Garage and shed cleanouts across the Watson Boulevard corridor",
+      "Pre-listing realtor cleanouts in established WR neighborhoods",
+      "Storm debris and fence tear-outs after Middle Georgia weather",
+      "Hot tub and pool deck demolition and haul-off",
+      "Furniture and mattress removal for retirees downsizing",
+      "Post-renovation contractor debris cleanups",
+      "Appliance haul-off — fridges, washers, dryers, water heaters"
+    ],
+    "scenarios": [
+      {
+        "title": "PCS-week garage cleanout near Robins AFB",
+        "description": "An active-duty family got short-notice PCS orders and had a packed two-bay garage to clear in five days. We turned it around in 36 hours — staged donations to a local nonprofit, hauled the rest, and swept the concrete pad before they handed in the keys."
+      },
+      {
+        "title": "Old hot tub haul-off off Watson Boulevard",
+        "description": "A WR homeowner had a non-functioning hot tub the previous owner left behind. We drained it, broke the shell down to manageable sections, and hauled everything out in a single afternoon. Deck was photo-ready by sunset."
+      },
+      {
+        "title": "Pre-listing cleanout in a Russell Parkway neighborhood",
+        "description": "A realtor needed a 4-bedroom home cleared after the family moved out. Old furniture, paint cans (sealed) in the garage, an attic full of boxes, and a backyard with overgrown landscaping. Two trailer loads, broom-finished, listed the next week."
+      }
+    ],
+    "neighborhoods": [
+      "Robins AFB area",
+      "North Warner Robins",
+      "Russell Parkway corridor",
+      "Watson Boulevard",
+      "Houston Lake area",
+      "Northside / Tucker Road"
+    ]
+  },
+  {
+    "slug": "centerville",
+    "name": "Centerville",
+    "state": "GA",
+    "isHomeBase": false,
+    "banner": "junk-trailer",
+    "lead": "Cory's Cleanouts serves Centerville, GA with junk removal, cleanouts, and debris hauling — same-day where we can, fair-priced always.",
+    "body": [
+      "Centerville sits right between our Byron home base and Warner Robins, which means we're driving through town nearly every day. That makes Centerville one of the easiest service areas for us to handle — same-day pickups are routine, and our trailer is usually within a few miles of any address in the city limits.",
+      "We handle the full mix of jobs in Centerville — single-item couch and mattress pickups, full garage and basement cleanouts, post-renovation construction debris, yard-waste hauls after storms, and pre-listing clearouts for realtors selling Centerville properties. The neighborhoods around Houston Lake Road and Highway 247 are particularly familiar to us; we've cleared homes in most of them.",
+      "Realtors selling in Centerville lean on us for the same reason families do: we quote upfront, we show up when we say we will, and we leave the property broom-clean. No subcontractors, no rotating crews, no surprise upcharges. Send a few photos to our number and we'll text back an exact quote, usually within the hour during business days.",
+      "Whether you're clearing a single piece of furniture, a full basement of accumulated boxes, or a backyard's worth of yard waste — Centerville is one of our shortest drives. Call or text and we'll get you on the schedule."
+    ],
+    "commonHauls": [
+      "Single-item furniture and mattress pickups across Centerville",
+      "Garage cleanouts in Houston Lake Road neighborhoods",
+      "Pre-listing realtor cleanouts for Centerville home sellers",
+      "Yard waste, brush, and storm debris hauls",
+      "Post-renovation construction debris from Centerville remodels",
+      "Appliance removal — fridges, washers, dryers, water heaters",
+      "Estate and downsizing cleanouts in established neighborhoods",
+      "Couch, sectional, and bulky-furniture haul-offs"
+    ],
+    "scenarios": [
+      {
+        "title": "Garage cleanout off Houston Lake Road",
+        "description": "A Centerville homeowner had a two-bay garage filled with broken patio furniture, old kids' bikes, and stacks of paint cans (sealed). We cleared it in a long afternoon — donated the usable items locally, recycled the metal, and left them a clean concrete pad."
+      },
+      {
+        "title": "Pre-listing clearout for a Centerville realtor",
+        "description": "A realtor needed a home cleared after a tenant move-out — couches, mattresses, an old chest freezer, and a garage full of leftover tenant belongings. Quoted Tuesday, completed Wednesday, on the market by Friday."
+      },
+      {
+        "title": "Storm debris after spring weather",
+        "description": "After a thunderstorm dropped two large limbs and a section of fencing, a Centerville homeowner needed the yard cleared before a weekend cookout. We sectioned the limbs, hauled the fence pieces, and raked the yard. One trip, same day."
+      }
+    ],
+    "neighborhoods": [
+      "Downtown Centerville",
+      "Houston Lake Road",
+      "Highway 247 corridor",
+      "Corder Road",
+      "Elberta Road area"
+    ]
+  },
+  {
+    "slug": "perry",
+    "name": "Perry",
+    "state": "GA",
+    "isHomeBase": false,
+    "banner": "yard-after",
+    "lead": "Junk removal and yard cleanups for Perry, GA. We service the south end of Houston County several days a week, with same-day availability for most calls.",
+    "body": [
+      "Perry sits at the south end of Houston County, and we make the drive south from Byron several times a week. The drive's straightforward and we keep our pricing fair — no extra-mileage gouging just because you're at the far end of the county. Same-day service is realistic for most Perry calls, especially before noon.",
+      "Perry homeowners call us for a wide range of jobs — storm cleanups, yard waste hauling, garage cleanouts, old-property estate clearings, pre-listing cleanouts for realtors, and the occasional hot-tub demo. The mix of older homes near downtown Perry and newer builds out toward the Houston Lake area means we see everything from antique sheds full of decades-old tools to brand-new garages stuffed with PCS leftovers.",
+      "Agricultural-adjacent property cleanouts are common in this end of the county too — old farm equipment, fencing tear-outs, brush piles, and outbuilding clearings. We've handled all of it, and we know which transfer stations and scrap yards on this side of the county are best for what kinds of loads.",
+      "Whether you've got a single fridge that needs to go, a backyard project that's been waiting on the cleanup, or a whole property to clear before listing — Perry calls get our attention. Free quotes by phone or text, and the trailer's usually rolling within 48 hours."
+    ],
+    "commonHauls": [
+      "Storm and yard debris cleanups in Perry and the rural outskirts",
+      "Garage and shed cleanouts for Perry homeowners",
+      "Pre-listing realtor cleanouts on older Perry properties",
+      "Estate cleanouts after loss, downsizing, or family relocation",
+      "Old fencing, outbuilding teardowns, and farm-equipment haul-offs",
+      "Appliance removal across Perry — fridges, washers, dryers",
+      "Furniture and mattress pickups in established Perry neighborhoods",
+      "Construction debris from Perry remodels and additions"
+    ],
+    "scenarios": [
+      {
+        "title": "Backyard cleanup off Sam Nunn Boulevard",
+        "description": "A Perry homeowner had let a back corner of the yard go for two seasons — chest-high brush, fallen limbs, and the remnants of an old garden bed. We cleared the corner, raked it clean, and exposed the buried edging in a single afternoon."
+      },
+      {
+        "title": "Old shed teardown and haul off Highway 41",
+        "description": "An aging shed had finally collapsed after a storm. We disassembled what remained, hauled the metal roofing for recycling, the framing for the transfer station, and left a clean concrete pad behind. Magnet-rolled the area for stray nails before we left."
+      },
+      {
+        "title": "Estate clearing in a downtown Perry home",
+        "description": "After a family loss, an executor needed her father's home in downtown Perry cleared before listing. We staged two visits over a week — patient with the sentimental items, efficient with the bulk junk. House was broom-clean and on the market within ten days."
+      }
+    ],
+    "neighborhoods": [
+      "Downtown Perry",
+      "Highway 41 corridor",
+      "Sam Nunn Boulevard",
+      "Houston Lake area",
+      "Crawford Road / Elberta",
+      "South Perry rural outskirts"
+    ]
+  },
+  {
+    "slug": "fort-valley",
+    "name": "Fort Valley",
+    "state": "GA",
+    "isHomeBase": false,
+    "banner": "empty-carport-after",
+    "lead": "Cory's Cleanouts serves Fort Valley, GA with junk removal, debris hauling, and full property cleanouts.",
+    "body": [
+      "Fort Valley sits west of our Byron base, and we run regular trips that direction. It's peach country — orchard properties, older homes with deep porches, longstanding family homesteads, and the kind of full-yard cleanouts that come with land-rich properties. We handle them all, from urban-style downtown jobs to rural-route haul-offs.",
+      "Estate cleanouts and pre-listing clearings are particularly common in Fort Valley. The city's older housing stock and multi-generational family homes mean we see a lot of full-property cleanouts after a loss or downsize. Our team works with realtors and probate attorneys who serve Peach County, and we coordinate visits patiently around what families want to keep.",
+      "Fort Valley's agricultural surroundings also mean a steady mix of fence tear-outs, outbuilding teardowns, brush hauls, and yard waste cleanups. We're set up for it — the trailer handles wood, metal, and mixed loads, and we know the Peach County transfer stations and scrap recyclers well enough to get most jobs done in a single trip.",
+      "Whether you've got a single appliance to remove, a backyard's worth of storm debris, an old shed that finally fell, or a full property to clear after a family transition — Fort Valley calls go on the schedule. Free quotes, fair pricing, and a real person on the phone every time."
+    ],
+    "commonHauls": [
+      "Estate and pre-listing cleanouts in older Fort Valley homes",
+      "Outbuilding teardowns, fence tear-outs, and barn cleanouts",
+      "Yard waste, brush, and storm-down limbs across Peach County",
+      "Old farm equipment and metal haul-offs for recycling",
+      "Appliance removal — fridges, washers, dryers, freezers",
+      "Furniture and mattress pickups across Fort Valley",
+      "Post-renovation construction debris hauling",
+      "Multi-generational family home clearouts"
+    ],
+    "scenarios": [
+      {
+        "title": "Multi-generation estate clearing off Persons Street",
+        "description": "A family needed their late grandparents' home cleared — three generations of accumulated belongings, a packed garage, and a barn out back. We staged the work across a week, donated heavily to a local Peach County nonprofit, and broom-finished the property before the executor's listing date."
+      },
+      {
+        "title": "Old barn teardown and haul on a rural route",
+        "description": "An aging barn beyond repair needed to come down. We coordinated the teardown crew, hauled the wood and metal in two trailer trips, and left a clean dirt pad. Magnet-rolled for nails, raked smooth, and ready for whatever the property owner wanted to put there next."
+      },
+      {
+        "title": "Pre-listing clearing of a Highway 96 home",
+        "description": "A realtor needed a Fort Valley home cleared and broom-finished in five days for a fast listing. We did it in three visits — kept the family's keepsakes, donated the usable furniture, and the home photographed two days later."
+      }
+    ],
+    "neighborhoods": [
+      "Downtown Fort Valley",
+      "Highway 96 corridor",
+      "Sumter Street",
+      "Persons Street",
+      "Peach County rural routes"
+    ]
+  },
+  {
+    "slug": "kathleen",
+    "name": "Kathleen",
+    "state": "GA",
+    "isHomeBase": false,
+    "banner": "truck-trailer",
+    "lead": "Junk hauling and cleanouts for Kathleen, GA. Our Byron base is just up the road, so service is fast and pricing stays reasonable.",
+    "body": [
+      "Kathleen homeowners get full Cory's Cleanouts service. Our Byron base is a short drive away, so same-day pickups are realistic for most addresses, and we run trips through town several days a week. The mix of newer subdivisions, established family homes, and the growth around Highway 96 keeps us busy with everything from single-item pickups to whole-house cleanouts.",
+      "Most Kathleen jobs we handle are residential — garage clearouts, basement junk, old furniture from rooms being repurposed, kids' gear that's been outgrown, and the kind of accumulated household items that come from a decade of family life. We bring a two-man crew, a trailer big enough to handle most jobs in a single visit, and dollies and straps for the heavy lifts.",
+      "Hot-tub removals, post-renovation construction debris, and pre-listing cleanouts are common Kathleen calls too. The newer subdivisions in particular have a fair number of hot tubs that get retired when families move on, and we handle the full demo — drained, disconnected, broken down to manageable sections, hauled out in a single visit.",
+      "Whether you're clearing one room, one garage, or one whole property — Kathleen is one of our easier service areas to handle. Send a photo, get a quote, and we'll get you on the schedule. Most callers before noon get a same-day slot."
+    ],
+    "commonHauls": [
+      "Single-item furniture and appliance pickups in Kathleen",
+      "Garage and basement cleanouts across Kings Chapel and the subdivisions",
+      "Hot tub demolition and haul-off in newer Kathleen neighborhoods",
+      "Pre-listing realtor cleanouts for Kathleen home sellers",
+      "Post-renovation construction debris from Kathleen remodels",
+      "Furniture and mattress haul-offs from family homes",
+      "Yard waste and storm debris cleanups",
+      "Estate and downsizing cleanouts in older Kathleen properties"
+    ],
+    "scenarios": [
+      {
+        "title": "Sectional sofa removal in a Kings Chapel home",
+        "description": "A Kathleen homeowner had a giant L-shaped sectional that was assembled in the living room and never came back apart. The doorway was 32 inches; the sofa wasn't. We broke it down on-site without scuffing the trim, walked it out one section at a time, and vacuumed the foam and fabric bits before leaving."
+      },
+      {
+        "title": "Hot tub demo off Russell Parkway",
+        "description": "A non-functioning hot tub in a Kathleen backyard needed to disappear. Drained the water, disconnected the wiring, broke the shell down to manageable sections, and hauled everything in one trip. Deck swept, no foam insulation left behind."
+      },
+      {
+        "title": "Garage cleanout in a Highway 96 home",
+        "description": "A growing family needed their two-bay garage cleared for a new home gym. We hauled out old patio furniture, three broken bikes, a busted lawnmower, and a stack of bulk trash. Done in an afternoon, pad swept clean, ready for the next phase."
+      }
+    ],
+    "neighborhoods": [
+      "Highway 96 corridor",
+      "Russell Parkway",
+      "Kings Chapel",
+      "Houston Lake Country Club area",
+      "Kathleen Elementary area"
+    ]
+  },
+  {
+    "slug": "bonaire",
+    "name": "Bonaire",
+    "state": "GA",
+    "isHomeBase": false,
+    "banner": "living-room-cleaned",
+    "lead": "Cory's Cleanouts serves Bonaire, GA with junk removal, yard waste hauling, and full property cleanouts.",
+    "body": [
+      "Bonaire is a regular service area for us. The mix of newer family-oriented neighborhoods, growing subdivisions, and the steady stream of home projects keeps us in town multiple times a week. We handle a steady mix of yard cleanups, garage clearouts, and the kinds of household-item haul-offs that come with growing families and changing needs.",
+      "Most Bonaire homeowners call us for one of three things — yard waste after a storm, a garage cleanout that's been on the to-do list for years, or a single-item furniture pickup that won't fit on the curb. Whichever it is, we handle it the same way: free quote up front, a real schedule confirmation, and a clean property when we leave.",
+      "Pre-listing cleanouts for Bonaire realtors are common too. The town's growing real-estate market means homes turn over regularly, and we're set up to handle the cleanouts that go with selling — old furniture removal, basement and shed clearouts, yard waste hauls, and the broom-clean finish that gets a property listing-ready.",
+      "Send a quick photo of what you need cleared and we'll text back an exact quote — usually within the hour during business days. No surprise upcharges, no hidden fees, and a clean driveway when we leave. Bonaire is one of our shorter drives, and we keep the pricing fair to match."
+    ],
+    "commonHauls": [
+      "Yard waste and storm-down limbs across Bonaire neighborhoods",
+      "Garage cleanouts in Five Forks and the newer subdivisions",
+      "Single-item furniture and mattress pickups",
+      "Pre-listing realtor cleanouts for Bonaire homes",
+      "Appliance haul-off — fridges, washers, dryers, freezers",
+      "Hot tub and pool deck demolition and removal",
+      "Post-renovation construction debris hauling",
+      "Estate and downsizing cleanouts"
+    ],
+    "scenarios": [
+      {
+        "title": "Overgrown back corner clearing in Bonaire",
+        "description": "A homeowner had let a back corner go for two seasons — chest-high brush, downed limbs, and the remnants of an old garden bed. We cut, raked, and hauled the corner clean in a single afternoon. Exposed the buried edging and gave the homeowner a tidy staging spot for new beds."
+      },
+      {
+        "title": "Old appliance haul-off off Bonaire Way",
+        "description": "An old chest freezer and a non-working dryer needed to go before a kitchen reno started. We disconnected, dollied them out without touching the door frames, and hauled both for proper recycling. Refrigerant captured, metal scrapped, no landfill."
+      },
+      {
+        "title": "Pre-listing yard cleanup near Five Forks",
+        "description": "A Bonaire realtor needed a yard cleared and tidy for listing photos — overgrown shrubs, fallen branches, and a broken patio set. We cleared it, raked the lawn, and the property photographed three days later."
+      }
+    ],
+    "neighborhoods": [
+      "Highway 96 corridor",
+      "Bonaire Way",
+      "Five Forks",
+      "Bonaire Elementary area",
+      "Veterans Boulevard"
+    ]
+  },
+  {
+    "slug": "houston-county",
+    "name": "Houston County",
+    "state": "GA",
+    "isHomeBase": false,
+    "isCounty": true,
+    "banner": "truck-2",
+    "lead": "Cory's Cleanouts serves all of Houston County, GA — Byron, Macon-side, Warner Robins, Centerville, Perry, Kathleen, Bonaire, and the rural areas in between.",
+    "body": [
+      "Houston County is our backyard. We've worked every corner of it — old homesteads on rural routes, brand-new builds in Warner Robins subdivisions, downtown Byron storefronts, Macon-side neighborhoods that touch the Bibb County line, and farms past the southern edge near Perry. Junk removal, estate cleanouts, debris hauling, and yard cleanups, anywhere in the county.",
+      "Pricing stays consistent across the entire county. Whether you're in downtown Byron or out past Perry on the south end, you get the same quote you'd get anywhere — no long-distance gouging just because the address is on the far side of the map. Free quotes by phone or text, and the price we say is the price you pay.",
+      "We service Houston County's full mix of property types — older family homes that need a multi-generational cleanout, newer subdivisions that need a hot-tub demoed before a sale, contractor projects that need post-renovation debris hauled, military-family rentals that need turnover cleanouts, and rural properties with outbuildings, fencing, or acreage to clear. The trailer handles them all.",
+      "Same-day service is realistic across most of the county for calls before noon. After major storms — Middle Georgia thunderstorms, hurricane bands moving inland, ice damage in winter — we run extended hours and prioritize storm-cleanup calls. A real person picks up the phone every time, and that person is usually the owner."
+    ],
+    "commonHauls": [
+      "Estate cleanouts across Byron, Macon, Warner Robins, and Perry",
+      "Storm and tree debris hauling county-wide after Middle Georgia weather",
+      "Garage, basement, and shed cleanouts for Houston County families",
+      "Pre-listing cleanouts for realtors selling across the county",
+      "Hot tub demolition and removal in newer subdivisions",
+      "Construction and renovation debris for Houston County contractors",
+      "Appliance haul-off and recycling — fridges, washers, dryers, freezers",
+      "Rural fencing tear-outs, outbuilding teardowns, and farm-equipment hauls"
+    ],
+    "scenarios": [
+      {
+        "title": "County-wide storm response after spring weather",
+        "description": "After a Middle Georgia thunderstorm dropped trees and fencing across multiple Houston County properties, we ran extended hours for three days — Byron, Centerville, Warner Robins, and rural addresses out toward Perry. Sixteen jobs in 72 hours, and every yard cleared by the weekend."
+      },
+      {
+        "title": "Pre-listing cleanout in rural Houston County",
+        "description": "A realtor needed a multi-acre property with a packed barn, an old shed, and a houseful of furniture cleared in two weeks. We staged four visits, donated heavily to local nonprofits, and the listing photographer was on site the day we finished."
+      },
+      {
+        "title": "PCS-week garage cleanout in Warner Robins, plus a Bonaire furniture pickup",
+        "description": "Two separate jobs the same Saturday — a military family clearing their Watson Boulevard garage before a Monday move-out, and a Bonaire homeowner needing a sectional and a mattress hauled. Both done before sunset, both with the same flat-rate quote we gave on the phone."
+      }
+    ],
+    "neighborhoods": [
+      "Byron",
+      "Centerville",
+      "Warner Robins",
+      "Perry",
+      "Kathleen",
+      "Bonaire",
+      "Fort Valley (adjacent in Peach County)"
+    ]
+  }
+]

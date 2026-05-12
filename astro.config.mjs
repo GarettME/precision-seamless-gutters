@@ -3,7 +3,7 @@ import sitemap from "@astrojs/sitemap";
 import icon from "astro-icon";
 
 export default defineConfig({
-	site: "https://www.yourwebsite.com", // update me!
+	site: "https://coryscleanouts.com",
 	integrations: [
 		icon(),
 		sitemap({

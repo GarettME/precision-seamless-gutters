@@ -24,7 +24,8 @@ import ctaImage from "@assets/images/site/truck-2.webp";
         </div>
         <div class="cs-right">
             <!--Form-->
-            <form class="cs-form" id="cs-form-1970" name="Contact Form" method="post">
+            <form class="cs-form" id="cs-form-1970" name="CTA Contact" method="post" {...{ netlify: "" }}>
+                <input type="hidden" name="form-name" value="CTA Contact" />
                 <label class="cs-label">
                     First Name
                     <input class="cs-input" required type="text" id="first-name-1970" name="first name">

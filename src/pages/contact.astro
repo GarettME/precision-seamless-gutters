@@ -45,8 +45,9 @@ const optimizedImage = await getImage({ src: bannerImage, format: "webp" });
           id="cs-form-323-2320"
           name="Contact Form"
           method="post"
-          data-netlify="true"
+          {...{ netlify: "" }}
         >
+          <input type="hidden" name="form-name" value="Contact Form" />
           <label class="cs-label">
             Name
             <input

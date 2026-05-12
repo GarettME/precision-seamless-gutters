@@ -12,7 +12,6 @@ import Meta from "@components/Meta/Meta.astro";
 
 // Data
 import { SITE } from "@data/client";
-import CTAContact from "@components/CTA/CTAContact.astro";
 
 // Create a union type for heroImage
 type HeroImage = GetImageResult | ImageMetadata;
@@ -54,7 +53,6 @@ const isContactPage = Astro.url.pathname.replace(/\/$/, "") === "/contact";
     <main id="main">
       <slot />
     </main>
-    <CTAContact />
     <Footer />
     {
       !isContactPage && (

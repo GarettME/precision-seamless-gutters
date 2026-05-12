@@ -24,6 +24,8 @@ interface Props {
 }
 
 const { description, title, heroImage } = Astro.props as Props;
+
+const isContactPage = Astro.url.pathname.replace(/\/$/, "") === "/contact";
 ---
 
 <html lang={SITE.locale}>
@@ -54,6 +56,17 @@ const { description, title, heroImage } = Astro.props as Props;
     </main>
     <CTAContact />
     <Footer />
+    {
+      !isContactPage && (
+        <script
+          is:inline
+          src="https://widgets.leadconnectorhq.com/loader.js"
+          data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js"
+          data-widget-id="6a0392f9fabddd23581ebaaa"
+          data-source="WEB_USER"
+        />
+      )
+    }
   </body>
 </html>
 

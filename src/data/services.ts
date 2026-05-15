@@ -1,15 +1,19 @@
-// Single source of truth for the 8 Cory's Cleanouts services.
+// Single source of truth for the 8 Precision Seamless Gutters services.
 // Used by: home page Services overview, every dynamic [city].astro
 // location page, footer/nav.
+//
+// NOTE: image references below still point at legacy junk-removal photos.
+// Step 8 of the repurpose (Freepik image swap) will replace the underlying
+// files; the import names can stay the same.
 
-import junkRemovalImg from "@assets/images/site/truck-2.webp";
-import applianceImg from "@assets/images/site/appliance-removal.jpg";
-import constructionImg from "@assets/images/site/fence-removal.webp";
-import estateImg from "@assets/images/site/living-room-cleaned.webp";
-import debrisHaulingImg from "@assets/images/site/trailer-hauling.webp";
-import yardWasteImg from "@assets/images/site/yard-after.webp";
-import furnitureImg from "@assets/images/site/trailer-furniture-full.webp";
-import householdImg from "@assets/images/site/garage-junk.webp";
+import seamlessInstallImg from "@assets/images/site/truck-2.webp";
+import gutterCleaningImg from "@assets/images/site/trailer-hauling.webp";
+import gutterRepairImg from "@assets/images/site/fence-removal.webp";
+import fasciaRepairImg from "@assets/images/site/empty-carport-after.webp";
+import gutterGuardsImg from "@assets/images/site/garage-junk.webp";
+import downspoutsImg from "@assets/images/site/trailer-furniture-full.webp";
+import handymanImg from "@assets/images/site/appliance-removal.jpg";
+import electricalImg from "@assets/images/site/living-room-cleaned.webp";
 
 export type ServiceSummary = {
 	slug: string;
@@ -22,75 +26,75 @@ export type ServiceSummary = {
 
 export const SERVICES: ServiceSummary[] = [
 	{
-		slug: "junk-removal",
-		title: "Junk Removal",
-		href: "/services/junk-removal/",
-		image: junkRemovalImg,
-		tagline: "Whole-house, single-item, anything between.",
+		slug: "seamless-gutter-installation",
+		title: "Seamless Gutter Installation",
+		href: "/services/seamless-gutter-installation/",
+		image: seamlessInstallImg,
+		tagline: "Custom-cut on site. K-style or half-round. Aluminum or copper.",
 		description:
-			"Same-day junk removal across Byron and Houston County. We load it, haul it, and clean up after — no hidden fees.",
+			"On-site fabricated seamless gutters cut to your home's exact runs. No splices, no leaks, decades of life. Free quotes across Rio Rancho and the Albuquerque metro.",
 	},
 	{
-		slug: "appliance-removal",
-		title: "Appliance Removal",
-		href: "/services/appliance-removal/",
-		image: applianceImg,
-		tagline: "Fridges, washers, dryers, water heaters, AC units.",
+		slug: "gutter-cleaning",
+		title: "Gutter Cleaning",
+		href: "/services/gutter-cleaning/",
+		image: gutterCleaningImg,
+		tagline: "Twigs, pine needles, monsoon debris — all out.",
 		description:
-			"Heavy appliance removal handled safely by two-man crews. We disconnect, dolly out, and recycle responsibly.",
+			"Hand-cleaned gutters and downspouts, top to bottom. We bag the debris, flush every run, and check for sag, rust, and seam separation while we're up there.",
 	},
 	{
-		slug: "construction-debris-removal",
-		title: "Construction Debris Removal",
-		href: "/services/construction-debris-removal/",
-		image: constructionImg,
-		tagline: "Drywall, lumber, tile, concrete, fencing.",
+		slug: "gutter-repair",
+		title: "Gutter Repair",
+		href: "/services/gutter-repair/",
+		image: gutterRepairImg,
+		tagline: "Sagging runs, leaking seams, pulled fasteners.",
 		description:
-			"Post-renovation cleanups for contractors and homeowners. We haul drywall, framing scraps, tile, fencing, and more.",
+			"Most gutter problems are fixable without a full re-run. We re-pitch sagging sections, reseal seams, replace damaged hangers, and stop the leak before it rots the fascia.",
 	},
 	{
-		slug: "estate-cleanout",
-		title: "Estate Cleanout",
-		href: "/services/estate-cleanout/",
-		image: estateImg,
-		tagline: "Full-property cleanouts handled with care.",
+		slug: "fascia-repair",
+		title: "Fascia Repair",
+		href: "/services/fascia-repair/",
+		image: fasciaRepairImg,
+		tagline: "Rotted boards replaced before the gutter goes back up.",
 		description:
-			"Compassionate, complete cleanouts after a move, downsize, or loss. We clear the property top-to-bottom on your timeline.",
+			"When the fascia is soft from years of overflow, the new gutter has nothing to hang from. We cut out rotted sections, splice in fresh wood, prime, paint, and re-mount.",
 	},
 	{
-		slug: "debris-hauling",
-		title: "Debris Hauling",
-		href: "/services/debris-hauling/",
-		image: debrisHaulingImg,
-		tagline: "Storm cleanup, demo debris, fence tear-off.",
+		slug: "gutter-guards",
+		title: "Gutter Guards",
+		href: "/services/gutter-guards/",
+		image: gutterGuardsImg,
+		tagline: "Stop climbing the ladder every fall.",
 		description:
-			"Trailer and truck hauling for storm debris, demo material, and old fencing. Loaded by hand, hauled in one trip.",
+			"Micro-mesh and screen guards installed on new or existing gutters. Keeps leaves, pine needles, and monsoon debris out so your runs stay flowing year-round.",
 	},
 	{
-		slug: "yard-waste-removal",
-		title: "Yard Waste Removal",
-		href: "/services/yard-waste-removal/",
-		image: yardWasteImg,
-		tagline: "Branches, brush, leaves, sod, stumps.",
+		slug: "downspouts",
+		title: "Downspout Installation & Repair",
+		href: "/services/downspouts/",
+		image: downspoutsImg,
+		tagline: "Properly sized, properly routed, properly attached.",
 		description:
-			"Yard cleanouts after storms, big projects, or a long winter. We rake, bag, load, and haul everything out.",
+			"New downspouts, replacements, extensions, and splash blocks. We route water away from your foundation and stucco — no more pooling against the slab.",
 	},
 	{
-		slug: "furniture-removal",
-		title: "Furniture Removal",
-		href: "/services/furniture-removal/",
-		image: furnitureImg,
-		tagline: "Couches, mattresses, dressers, hot tubs.",
+		slug: "handyman",
+		title: "Handyman Services",
+		href: "/services/handyman/",
+		image: handymanImg,
+		tagline: "Small jobs other contractors won't touch.",
 		description:
-			"Heavy furniture removal — including teardown when it won't fit through the door. We handle the lifting and the hauling.",
+			"While we're on site, we can knock out the punch list — door hardware, drywall patches, weatherstripping, exterior caulking, light carpentry. One trip, one bill.",
 	},
 	{
-		slug: "household-item-removal",
-		title: "Household Item Removal",
-		href: "/services/household-item-removal/",
-		image: householdImg,
-		tagline: "Garages, basements, attics, sheds.",
+		slug: "electrical",
+		title: "Electrical Work",
+		href: "/services/electrical/",
+		image: electricalImg,
+		tagline: "Outlets, fixtures, exterior lighting, basic troubleshooting.",
 		description:
-			"Single-room or whole-house declutters. Boxes, electronics, kids' gear, decades of basement junk — all gone in one trip.",
+			"Residential electrical for outlets, switches, ceiling and exterior fixtures, GFCI replacements, and basic troubleshooting. Larger jobs handled with our licensed partner.",
 	},
 ];

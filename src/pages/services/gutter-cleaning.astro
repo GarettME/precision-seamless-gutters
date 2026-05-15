@@ -1,0 +1,177 @@
+---
+// GUTTER CLEANING — /services/gutter-cleaning/
+import { getImage } from "astro:assets";
+import ServiceLayout from "@layouts/ServiceLayout.astro";
+import {
+	buildServiceSchema,
+	buildFaqSchema,
+	buildBreadcrumbSchema,
+} from "@js/serviceSchema.js";
+
+import bannerImage from "@assets/images/site/trailer-hauling.webp";
+import introImage from "@assets/images/site/yard-after.webp";
+import whyImageOne from "@assets/images/site/garage-junk.webp";
+import whyImageTwo from "@assets/images/site/empty-carport-after.webp";
+import processBefore from "@assets/images/site/yard-before.webp";
+import processAfter from "@assets/images/site/yard-after.webp";
+
+const optimizedBanner = await getImage({ src: bannerImage, format: "webp" });
+
+const service = {
+	meta: {
+		title: "Gutter Cleaning Rio Rancho & Albuquerque",
+		seoDescription:
+			"Hand-cleaned gutters and downspouts across Rio Rancho, Albuquerque, and the surrounding NM communities. Pre-monsoon and post-cottonwood schedules. Flat-rate pricing.",
+	},
+	banner: {
+		title: "Gutter Cleaning",
+		description:
+			"Twigs, pine needles, and monsoon debris hand-cleaned out. Every downspout flushed and tested.",
+		image: optimizedBanner,
+	},
+	intro: {
+		titleHighlight: "Gutter Cleaning",
+		titleSuffix: " in Rio Rancho & ABQ",
+		intro: [
+			"Clogged gutters cause more damage than people realize. Water that should be moving away from your foundation ends up overflowing the gutter, eroding the dirt at the drip line, wicking down the back of the gutter into the fascia, and staining your stucco. Twice-yearly cleaning catches all of that before it turns into a repair.",
+			"We hand-clean — no leaf blowers from the ground, no high-pressure hoses pushing debris into the downspout. Every gutter run gets cleared by hand, every downspout gets flushed and tested, and we check for sag, rust, and seam separation while we're up there.",
+		],
+		emphasis:
+			"Hand-cleaned, top to bottom. Every downspout flushed. Free inspection report on what we found.",
+		listIntro: "Here's what a typical cleaning includes:",
+		listItems: [
+			{
+				label: "Hand-clear every run",
+				description:
+					"Debris bagged off the roof, not blown into the yard or pushed into the downspout.",
+			},
+			{
+				label: "Flush every downspout",
+				description:
+					"Water tested through every downspout, top to bottom, until it runs clean.",
+			},
+			{
+				label: "Inspect while we're up there",
+				description:
+					"Check for sag, rust, separated seams, loose fasteners, and fascia damage. You get a written list of what we found.",
+			},
+			{
+				label: "Clean up at ground level",
+				description:
+					"Any debris that landed on the ground gets raked and bagged. Driveways and sidewalks left clean.",
+			},
+		],
+		image: introImage,
+		imageAlt: "Gutters cleaned and flushing clean water down the downspout",
+	},
+	whyChoose: {
+		introPara:
+			"Most gutter cleaning calls in NM are reactive — water's already overflowing, the stucco is already staining, the fascia is already getting wet. We'd rather you be on a schedule. Twice-yearly cleaning, before monsoon and after the cottonwoods drop, is enough for most properties.",
+		reasons: [
+			{
+				heading: "Hand-Cleaned",
+				description:
+					"No leaf blowers from the ground spreading debris everywhere. We pull it out by hand and bag it.",
+			},
+			{
+				heading: "Every Downspout Tested",
+				description:
+					"We flush every downspout with water and watch where it goes. If it's clogged or routed wrong, you'll know before we leave.",
+			},
+			{
+				heading: "Inspection Included",
+				description:
+					"While we're up there, we check the runs, hangers, seams, and fascia. You get a written list of anything that needs attention.",
+			},
+			{
+				heading: "Flat-Rate Pricing",
+				description:
+					"Quoted by linear footage and number of downspouts. No surprise add-ons, no \"the job was bigger than expected.\"",
+			},
+		],
+		imageOne: whyImageOne,
+		imageOneAlt: "Gutters packed with debris before cleaning",
+		imageTwo: whyImageTwo,
+		imageTwoAlt: "Same gutters cleared and flushing clean",
+	},
+	process: {
+		title: "Pre-Monsoon Cleaning + Quick Repair",
+		paragraph:
+			"A Northern Boulevard homeowner called for a pre-monsoon cleaning. We cleared the runs, found a section that had pulled an inch off the fascia, and re-anchored it before we left.",
+		headingThree: "How we handled it",
+		bullets: [
+			{
+				label: "Hand-clean",
+				description: "Cleared all four runs of pine needles and twigs, bagged off the roof.",
+			},
+			{
+				label: "Flush",
+				description: "Tested both downspouts — one was partially clogged, flushed it clear.",
+			},
+			{
+				label: "Spot the issue",
+				description: "Found a back-side run that had pulled an inch off the fascia from snow load.",
+			},
+			{
+				label: "Same-visit fix",
+				description: "Added two new hangers, re-anchored the section, no second visit needed.",
+			},
+		],
+		imageOne: processBefore,
+		imageOneAlt: "Gutters before cleaning, packed with debris",
+		imageTwo: processAfter,
+		imageTwoAlt: "Same gutters after cleaning and re-anchoring",
+	},
+	faq: {
+		title: "Gutter Cleaning FAQs",
+		questions: [
+			{
+				question: "How often should NM gutters be cleaned?",
+				answer:
+					"Twice a year for most properties — once before monsoon (May–June) and once after cottonwood drop (October–November). Properties under heavy trees may need a third cleaning mid-summer.",
+			},
+			{
+				question: "What does gutter cleaning cost?",
+				answer:
+					"Most single-story homes run $125–$200, two-story homes $200–$325. Pricing depends on linear footage, downspout count, and how packed the gutters are. We quote flat-rate before we start.",
+			},
+			{
+				question: "Do you offer a maintenance schedule?",
+				answer:
+					"Yes — for properties with heavy tree drop we set up a twice-yearly schedule and remind you when it's time. No long-term contract, just a calendar reminder.",
+			},
+			{
+				question: "Will cleaning fix overflow problems?",
+				answer:
+					"Usually, but not always. If the runs are sagging, leaking at the seams, or pitched the wrong direction, cleaning alone won't solve it. We'll tell you what we see.",
+			},
+			{
+				question: "Do you clean gutter guards too?",
+				answer:
+					"Yes — most guards still need a once-a-year top wipe-down to brush off accumulated dust and small debris. We can do it on the same visit as the gutter cleaning.",
+			},
+		],
+	},
+};
+
+const serviceSchema = buildServiceSchema({
+	name: "Gutter Cleaning",
+	description: service.meta.seoDescription,
+	slug: "gutter-cleaning",
+	serviceType: "Gutter cleaning",
+});
+const faqSchema = buildFaqSchema(service.faq.questions);
+const breadcrumbSchema = buildBreadcrumbSchema([
+	{ name: "Home", url: "/" },
+	{ name: "Services", url: "/services/" },
+	{ name: "Gutter Cleaning", url: "/services/gutter-cleaning/" },
+]);
+---
+
+<ServiceLayout {...service}>
+	<Fragment slot="schema">
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+	</Fragment>
+</ServiceLayout>

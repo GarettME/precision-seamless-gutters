@@ -1,0 +1,186 @@
+---
+// FASCIA REPAIR — /services/fascia-repair/
+import { getImage } from "astro:assets";
+import ServiceLayout from "@layouts/ServiceLayout.astro";
+import {
+	buildServiceSchema,
+	buildFaqSchema,
+	buildBreadcrumbSchema,
+} from "@js/serviceSchema.js";
+
+import bannerImage from "@assets/images/site/empty-carport-after.webp";
+import introImage from "@assets/images/site/truck-trailer.jpg";
+import whyImageOne from "@assets/images/site/truck-2.webp";
+import whyImageTwo from "@assets/images/site/full-trailer.webp";
+import processBefore from "@assets/images/site/yard-before.webp";
+import processAfter from "@assets/images/site/yard-after.webp";
+
+const optimizedBanner = await getImage({ src: bannerImage, format: "webp" });
+
+const service = {
+	meta: {
+		title: "Fascia Repair Rio Rancho & Albuquerque, NM",
+		seoDescription:
+			"Rotted fascia board replacement before re-hanging gutters. Cut out damaged sections, splice in fresh wood, prime, paint, re-mount. Serving Rio Rancho, Albuquerque, and the metro.",
+	},
+	banner: {
+		title: "Fascia Repair",
+		description:
+			"When the fascia's gone soft, the new gutter has nothing to hold. We cut out the rot, splice in fresh wood, and re-mount it right.",
+		image: optimizedBanner,
+	},
+	intro: {
+		titleHighlight: "Fascia Repair",
+		titleSuffix: " Before the New Gutter Goes Up",
+		intro: [
+			"When water has been overflowing the back of a gutter for years, the wood fascia behind it goes soft. You can't hang a new gutter from rotted fascia — the screws won't bite, the run won't stay up, and within a season you're back where you started. Fascia repair has to come first.",
+			"We cut out the soft sections, splice in new wood (matched in dimension and species to the existing fascia), prime, paint, and re-mount the gutter into solid material. Most homes need 2–8 feet of fascia replacement; severe cases can run more. We quote it as part of the gutter job so you know the all-in cost up front.",
+		],
+		emphasis:
+			"Cut out the rot. Splice in fresh wood. Prime, paint, and hang the new gutter into solid material.",
+		listIntro: "How fascia repair runs as part of a gutter project:",
+		listItems: [
+			{
+				label: "Identify during measure",
+				description:
+					"During the gutter estimate we tap the fascia, look for water staining, and identify any sections that need replacement.",
+			},
+			{
+				label: "Quote upfront",
+				description:
+					"Fascia repair is itemized in the gutter quote — linear feet of replacement, materials, paint. No surprise charges on install day.",
+			},
+			{
+				label: "Cut + splice on install day",
+				description:
+					"Soft sections cut back to solid wood, new fascia spliced in with proper joints, fastened to the rafter tails.",
+			},
+			{
+				label: "Prime + paint",
+				description:
+					"New wood primed and painted to match the existing fascia color before the gutter goes up.",
+			},
+			{
+				label: "Hang the gutter",
+				description:
+					"Gutter mounted into solid material with hidden hangers every 24 inches. Holds for the life of the system.",
+			},
+		],
+		image: introImage,
+		imageAlt: "Fresh fascia spliced in and primed before gutter installation",
+	},
+	whyChoose: {
+		introPara:
+			"Most gutter contractors won't touch fascia repair — they'll install the new gutter into whatever's there and pretend it'll hold. We won't. If your fascia is soft, you need it repaired before the new gutter goes up, and we handle it as part of the same visit.",
+		reasons: [
+			{
+				heading: "Cut Back to Solid Wood",
+				description:
+					"Soft sections cut all the way back to solid material — no half-measures, no patching over rot.",
+			},
+			{
+				heading: "Matched to Existing",
+				description:
+					"New fascia matched in dimension and species (typically 1x6 or 1x8 pine) to blend with what's already there.",
+			},
+			{
+				heading: "Primed + Painted",
+				description:
+					"New wood gets sealed and color-matched before the gutter goes up. No bare wood, no weather exposure.",
+			},
+			{
+				heading: "One-Trip Job",
+				description:
+					"Fascia repair and gutter install on the same visit — no separate trip, no project management on your end.",
+			},
+		],
+		imageOne: whyImageOne,
+		imageOneAlt: "Precision Seamless Gutters truck on a fascia repair job",
+		imageTwo: whyImageTwo,
+		imageTwoAlt: "New fascia installed and ready for gutter mount",
+	},
+	process: {
+		title: "12 Feet of Fascia Replaced in Corrales",
+		paragraph:
+			"A Corrales homeowner had a back-side gutter that had been overflowing for years. Behind it, 12 linear feet of fascia had gone soft. We cut it back, spliced in new wood, painted, and re-hung the gutter — all on the same visit.",
+		headingThree: "How we handled it",
+		bullets: [
+			{
+				label: "Cut back",
+				description:
+					"Removed the failing gutter, cut the soft fascia back to solid wood on both sides — 12 linear feet total.",
+			},
+			{
+				label: "Splice + fasten",
+				description:
+					"New 1x8 cedar spliced in with proper bevel joints, fastened to the rafter tails with stainless screws.",
+			},
+			{
+				label: "Prime + paint",
+				description:
+					"Sealed the new wood with primer, painted to match the existing fascia color.",
+			},
+			{
+				label: "Re-hang",
+				description:
+					"New seamless gutter hung into the fresh fascia with hidden hangers every 24 inches.",
+			},
+		],
+		imageOne: processBefore,
+		imageOneAlt: "Rotted fascia board behind a failing gutter",
+		imageTwo: processAfter,
+		imageTwoAlt: "Fresh fascia installed, primed, painted, and ready for the new gutter",
+	},
+	faq: {
+		title: "Fascia Repair FAQs",
+		questions: [
+			{
+				question: "How do I know if my fascia needs repair?",
+				answer:
+					"Common signs: visible water staining behind the gutter, paint peeling on the fascia, soft spots when you press the wood, gutter that's pulled away from the fascia, or visible rot at the corners. We'll tap-test it during the estimate.",
+			},
+			{
+				question: "How much does fascia repair cost?",
+				answer:
+					"Pricing is per linear foot of replacement, plus paint and labor. Typical repairs run $15–$30 per linear foot, depending on access, material, and how much demolition is involved. Quoted as part of the gutter project.",
+			},
+			{
+				question: "Can you do fascia repair without replacing the gutter?",
+				answer:
+					"Yes — but it's more efficient to do them together. We have to remove the gutter to access the fascia anyway, and re-hanging an old leaking gutter on fresh fascia is rarely worth it.",
+			},
+			{
+				question: "What kind of wood do you use for replacement fascia?",
+				answer:
+					"Standard pine or cedar matched to your existing fascia. Cedar holds up better in NM sun. Both are primed and painted before the gutter goes back up.",
+			},
+			{
+				question: "Will fascia repair be visible?",
+				answer:
+					"Once primed and painted to match, the splice is barely noticeable. New paint may be slightly fresher-looking than the old fascia for the first season, but it weathers in.",
+			},
+		],
+	},
+};
+
+const serviceSchema = buildServiceSchema({
+	name: "Fascia Repair",
+	description: service.meta.seoDescription,
+	slug: "fascia-repair",
+	serviceType: "Fascia repair",
+});
+const faqSchema = buildFaqSchema(service.faq.questions);
+const breadcrumbSchema = buildBreadcrumbSchema([
+	{ name: "Home", url: "/" },
+	{ name: "Services", url: "/services/" },
+	{ name: "Fascia Repair", url: "/services/fascia-repair/" },
+]);
+---
+
+<ServiceLayout {...service}>
+	<Fragment slot="schema">
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+	</Fragment>
+</ServiceLayout>

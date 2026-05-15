@@ -1,0 +1,187 @@
+---
+// SEAMLESS GUTTER INSTALLATION — /services/seamless-gutter-installation/
+import { getImage } from "astro:assets";
+import ServiceLayout from "@layouts/ServiceLayout.astro";
+import {
+	buildServiceSchema,
+	buildFaqSchema,
+	buildBreadcrumbSchema,
+} from "@js/serviceSchema.js";
+
+import bannerImage from "@assets/images/site/truck-2.webp";
+import introImage from "@assets/images/site/full-trailer.webp";
+import whyImageOne from "@assets/images/site/truck-trailer.jpg";
+import whyImageTwo from "@assets/images/site/junk-trailer.webp";
+import processBefore from "@assets/images/site/hottub-before.jpg";
+import processAfter from "@assets/images/site/hottub-after.png";
+
+const optimizedBanner = await getImage({ src: bannerImage, format: "webp" });
+
+const service = {
+	meta: {
+		title: "Seamless Gutter Installation Rio Rancho, NM",
+		seoDescription:
+			"Custom-cut seamless gutter installation in Rio Rancho, Albuquerque, and across NM. K-style or half-round, aluminum or copper, color-matched to your trim. Free written quotes.",
+	},
+	banner: {
+		title: "Seamless Gutter Installation",
+		description:
+			"Custom-cut on your driveway. Color-matched. No splices, no leaks. Free quotes across the Rio Rancho / ABQ metro.",
+		image: optimizedBanner,
+	},
+	intro: {
+		titleHighlight: "Seamless Gutters",
+		titleSuffix: " in Rio Rancho & ABQ",
+		intro: [
+			"Seamless gutters are cut on-site to the exact length of each eave from a single piece of aluminum — no joints in the middle of a run, which means no leaks at the joints. We bring the fabrication machine to your driveway, measure each side of the home, and cut every section to length right there.",
+			"Standard 5\" K-style aluminum handles most NM homes. For larger roofs, properties with heavy monsoon runoff, or under big cottonwoods, we step up to 6\" oversized. Half-round and copper are available for traditional and custom-build homes that want them.",
+		],
+		emphasis:
+			"Custom-cut on site. Color-matched to your trim. Hidden hangers every two feet. Done in a day on most homes.",
+		listIntro: "Here's how a typical seamless install runs:",
+		listItems: [
+			{
+				label: "On-site measure",
+				description:
+					"The owner walks the home with you, measures each run, counts downspouts, and notes any fascia repair needed first.",
+			},
+			{
+				label: "Written quote + color samples",
+				description:
+					"You get an itemized written quote — linear footage, downspouts, color, any extras — usually the same day. Color samples on hand to compare against your trim.",
+			},
+			{
+				label: "Fabricated in your driveway",
+				description:
+					"On install day we set up the machine at your home. Each run is cut to length from a continuous coil — no joints, no field-cut seams.",
+			},
+			{
+				label: "Hung, tested, cleaned up",
+				description:
+					"Hidden hangers every two feet, downspouts routed away from the foundation. We flush every run, walk the install with you, and sweep up the cut-offs before we leave.",
+			},
+		],
+		image: introImage,
+		imageAlt:
+			"Custom-cut seamless aluminum gutters being fabricated on-site in Rio Rancho",
+	},
+	whyChoose: {
+		introPara:
+			"Most gutter contractors install pre-cut sectional pieces and hope the seams hold. We don't. Every Precision install is a true seamless run — measured, cut, and hung in a single visit, by the owner himself. Family-owned, fully insured, and the work outlasts the warranty.",
+		reasons: [
+			{
+				heading: "True Seamless",
+				description:
+					"Every run is one continuous piece of aluminum, cut to your exact eave length. No field-cut joints, no leaking seams down the road.",
+			},
+			{
+				heading: "Color-Matched",
+				description:
+					"We stock a wide range of factory-finished colors and bring samples to the estimate. Paint-grade aluminum available for custom trim matches.",
+			},
+			{
+				heading: "Hidden Hangers",
+				description:
+					"We use hidden hangers on every install — no exposed spike-and-ferrule. Stronger hold, cleaner look, less wind damage over time.",
+			},
+			{
+				heading: "Tested Before We Leave",
+				description:
+					"Every downspout flushed, every run checked for pitch and flow. We don't pack up until water moves the way it should.",
+			},
+		],
+		imageOne: whyImageOne,
+		imageOneAlt: "Precision Seamless Gutters truck on a Rio Rancho install day",
+		imageTwo: whyImageTwo,
+		imageTwoAlt: "Custom-cut seamless gutter sections ready to hang",
+	},
+	process: {
+		title: "Full-Home Install in Loma Colorado",
+		paragraph:
+			"A Loma Colorado homeowner had been dealing with stucco staining and dirt erosion at the foundation for three monsoon seasons. We measured, fabricated 188 feet of color-matched seamless aluminum, and had the whole house done by mid-afternoon.",
+		headingThree: "How we handled it",
+		bullets: [
+			{
+				label: "Measure",
+				description:
+					"Walked the home, measured every eave, noted two short fascia sections that needed repair before re-hanging.",
+			},
+			{
+				label: "Fabricate",
+				description:
+					"Set up the machine on the driveway, cut every run to length from a continuous coil, color-matched to the existing fascia.",
+			},
+			{
+				label: "Install",
+				description:
+					"Hidden hangers every 24 inches, downspouts routed to splash blocks well away from the slab.",
+			},
+			{
+				label: "Test + clean",
+				description:
+					"Flushed every downspout, confirmed pitch, swept the cut-offs and bagged them, walked the install with the homeowner.",
+			},
+		],
+		imageOne: processBefore,
+		imageOneAlt: "Home before seamless gutter installation in Rio Rancho",
+		imageTwo: processAfter,
+		imageTwoAlt: "Home after Precision installed color-matched seamless gutters",
+	},
+	faq: {
+		title: "Seamless Gutter Installation FAQs",
+		questions: [
+			{
+				question: "How much does seamless gutter installation cost?",
+				answer:
+					"Most NM homes run $8–$14 per linear foot for standard 5\" K-style aluminum, including hangers and standard downspouts. 6\" oversized and copper are higher. We give you an exact written quote before any work starts.",
+			},
+			{
+				question: "How long does an install take?",
+				answer:
+					"Most single-story homes are done in a single day. Two-story homes or properties with complex rooflines may take two days, especially if fascia repair is needed first.",
+			},
+			{
+				question: "Do I need to be home during the install?",
+				answer:
+					"It helps for the initial measure and the final walkthrough, but not for the install itself. As long as we have access to the property, we can fabricate and hang without you on site.",
+			},
+			{
+				question: "What gutter sizes and styles do you install?",
+				answer:
+					"Standard 5\" and oversized 6\" K-style aluminum cover most homes. We also do half-round profiles and copper for traditional and custom-build properties — those are quoted case-by-case.",
+			},
+			{
+				question: "How long do seamless aluminum gutters last?",
+				answer:
+					"Properly installed seamless aluminum gutters typically last 20–30 years in NM. Copper lasts 50+ years. Lifespan depends on cleaning frequency, sun exposure, and whether the fascia stays sound underneath.",
+			},
+			{
+				question: "What areas do you serve?",
+				answer:
+					"Rio Rancho, Albuquerque, Corrales, Bernalillo, Placitas, and Los Ranchos de Albuquerque. If you're nearby, just ask.",
+			},
+		],
+	},
+};
+
+const serviceSchema = buildServiceSchema({
+	name: "Seamless Gutter Installation",
+	description: service.meta.seoDescription,
+	slug: "seamless-gutter-installation",
+	serviceType: "Seamless gutter installation",
+});
+const faqSchema = buildFaqSchema(service.faq.questions);
+const breadcrumbSchema = buildBreadcrumbSchema([
+	{ name: "Home", url: "/" },
+	{ name: "Services", url: "/services/" },
+	{ name: "Seamless Gutter Installation", url: "/services/seamless-gutter-installation/" },
+]);
+---
+
+<ServiceLayout {...service}>
+	<Fragment slot="schema">
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+	</Fragment>
+</ServiceLayout>

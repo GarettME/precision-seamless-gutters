@@ -44,7 +44,7 @@ type City = {
 	banner: string;
 	lead: string;
 	body: string[];
-	commonHauls?: string[];
+	commonJobs?: string[];
 	scenarios?: Scenario[];
 	neighborhoods: string[];
 };
@@ -60,49 +60,47 @@ const { city } = Astro.props as { city: City };
 const bannerImage = bannerImages[city.banner] ?? truck2;
 const optimizedBanner = await getImage({ src: bannerImage, format: "webp" });
 
-const pageTitle = city.isCounty
-	? `Junk Removal in ${city.name}, ${city.state}`
-	: `Junk Removal in ${city.name}, ${city.state}`;
+const pageTitle = `Seamless Gutters in ${city.name}, ${city.state}`;
 
-const seoDescription = `${BUSINESS.name} provides junk removal, cleanouts, appliance haul-off, and debris hauling in ${city.name}, ${city.state}. Same-day service. Free quotes. Locally owned.`;
+const seoDescription = `${BUSINESS.name} provides seamless gutter installation, cleaning, repair, and downspout work in ${city.name}, ${city.state}. Family-owned. Free quotes. Color-matched custom installs.`;
 
 const cityFaq = {
-	title: `${city.name} Junk Removal FAQs`,
+	title: `${city.name} Gutter FAQs`,
 	questions: [
 		{
 			question: `Do you serve all of ${city.name}, ${city.state}?`,
-			answer: `Yes — Cory's Cleanouts services every neighborhood in ${city.name}. ${city.isCounty ? "From Byron to Perry to Warner Robins, we run trips county-wide several days a week." : `We're based 15–20 minutes away in Byron and run regular trips through ${city.name}.`}`,
+			answer: `Yes — Precision Seamless Gutters services every neighborhood in ${city.name}. ${city.isHomeBase ? "We're based here, so most calls get same-week service." : `We're a short drive away in Rio Rancho and run trips through ${city.name} regularly.`}`,
 		},
 		{
-			question: `How fast can you get to ${city.name}?`,
-			answer: `Most ${city.name} calls before noon get a same-day slot. If our schedule's full, we'll book the next available window — usually within 24–48 hours. After major storms we run extended hours and prioritize storm-cleanup calls in ${city.name} and across Houston County.`,
+			question: `How fast can you get out for an estimate?`,
+			answer: `Most ${city.name} estimates happen within 48 hours of your call. The owner does the measure himself, walks the home with you, and writes the quote on the spot or by end of day.`,
 		},
 		{
-			question: `What does junk removal cost in ${city.name}?`,
-			answer: `Pricing is based on volume — how much of the truck or trailer your load fills. Single-item pickups start around $75–$125; full trailer loads run $400–$650 in most cases. We give you an exact, all-in quote before we start. No travel-fee gouging for ${city.name} addresses.`,
+			question: `What does a seamless gutter installation cost in ${city.name}?`,
+			answer: `Pricing depends on linear footage, the number of downspouts, color choice, and whether any fascia repair is needed first. A typical home runs $8–$14 per linear foot for standard 5" K-style aluminum, more for 6" oversized or for copper. We give you an exact, all-in written quote before any work starts.`,
 		},
 		{
-			question: `Do you handle estate cleanouts in ${city.name}?`,
-			answer: `Yes. Estate and full-property cleanouts are one of our most-requested services in ${city.name}. We work with families, executors, and realtors — patiently, discreetly, and on your timeline. Donations go to local Houston County nonprofits where possible, which keeps usable items out of landfills and reduces what you pay.`,
+			question: `Do you install seamless gutters or sectional?`,
+			answer: `Seamless. We bring the fabrication machine to your driveway and cut each run to the exact length of your eave. No splices means no leaks — sectional gutters fail at the seams, which is why we don't install them.`,
 		},
 		{
-			question: `What kinds of junk and debris do you haul in ${city.name}?`,
-			answer: `Almost anything non-hazardous. Furniture, mattresses, appliances (including fridges and freezers), construction debris, fencing, hot tubs, electronics, yard waste, storm debris, and full-property cleanouts. We don't haul hazardous waste — paint, solvents, motor oil, propane tanks, asbestos, or medical waste. If you're not sure, send a photo and we'll be straight with you on the spot.`,
+			question: `Can you match the color to my fascia and trim?`,
+			answer: `Yes. We carry a wide range of factory-finished aluminum colors and can also do paint-grade if you need a custom match. We bring color samples to the estimate so you can compare them against your trim before we order.`,
 		},
 		{
-			question: `Can you do same-day appliance removal in ${city.name}?`,
-			answer: `Yes — most appliance pickups in ${city.name} get a same-day slot if you call before noon. We bring two-man crews, dollies, and floor protectors so we can pull a fridge, washer, dryer, or water heater out without scuffing your floors or door frames.`,
+			question: `Do you handle gutter cleaning and repair too, or just installs?`,
+			answer: `Both. About half our work is new installation; the other half is cleaning, repair, fascia work, downspout reroutes, and gutter guard installation. We can also handle handyman and basic electrical add-ons while we're on site.`,
 		},
 		{
-			question: `What if I'm not home when you come?`,
-			answer: `That's fine — as long as we have access to the items and a way to confirm scope (a photo, a brief call), we can handle the job and send payment details after. Many ${city.name} clients book us this way, especially landlords, realtors, and out-of-state executors.`,
+			question: `Are you licensed and insured?`,
+			answer: `Yes. We carry general liability and workers' comp on every crew member, and we'll send proof of insurance ahead of any job that requires it. You're protected from the moment we set the ladder.`,
 		},
 	],
 };
 
 const breadcrumbSchema = buildBreadcrumbSchema([
 	{ name: "Home", url: "/" },
-	{ name: "Service Areas", url: "/byron/" },
+	{ name: "Service Areas", url: "/rio-rancho/" },
 	{ name: `${city.name}, ${city.state}`, url: `/${city.slug}/` },
 ]);
 const faqSchema = buildFaqSchema(cityFaq.questions);
@@ -123,7 +121,7 @@ const localBusinessForCity = {
 		"postalCode": BUSINESS.address.zip,
 	},
 	"areaServed": {
-		"@type": city.isCounty ? "AdministrativeArea" : "City",
+		"@type": "City",
 		"name": `${city.name}, ${city.state}`,
 	},
 };
@@ -151,7 +149,7 @@ const localBusinessForCity = {
 		<div class="cs-container">
 			<span class="cs-topper">Service Area</span>
 			<h2 class="cs-title">
-				Junk Removal in <span class="cs-title-highlight">{city.name}, {city.state}</span>
+				Seamless Gutters in <span class="cs-title-highlight">{city.name}, {city.state}</span>
 			</h2>
 			{city.body.map((p) => <p class="cs-text">{p}</p>)}
 			{city.neighborhoods?.length > 0 && (
@@ -166,21 +164,19 @@ const localBusinessForCity = {
 		</div>
 	</section>
 
-	<!-- What we haul -->
-	{city.commonHauls && city.commonHauls.length > 0 && (
+	<!-- What we do -->
+	{city.commonJobs && city.commonJobs.length > 0 && (
 		<section id="city-haul-list">
 			<div class="cs-container">
 				<div class="cs-content">
-					<span class="cs-topper">What We Haul</span>
-					<h2 class="cs-title">Common loads in {city.name}</h2>
+					<span class="cs-topper">What We Do</span>
+					<h2 class="cs-title">Common gutter jobs in {city.name}</h2>
 					<p class="cs-text">
-						{city.isCounty
-							? `Across the county we run a steady mix of jobs — here are the loads we handle most often:`
-							: `These are the kinds of jobs we run in ${city.name} most weeks. If you've got something that isn't on the list, ask — chances are we've hauled it before.`}
+						These are the jobs we run in {city.name} most weeks. If you've got something that isn't on the list, ask — chances are we've handled it before.
 					</p>
 				</div>
 				<ul class="cs-haul-list">
-					{city.commonHauls.map((item) => (
+					{city.commonJobs.map((item) => (
 						<li class="cs-haul-item">{item}</li>
 					))}
 				</ul>
@@ -196,8 +192,7 @@ const localBusinessForCity = {
 					<span class="cs-topper">Recent Work</span>
 					<h2 class="cs-title">{city.name} jobs we've handled</h2>
 					<p class="cs-text">
-						A few real {city.isCounty ? "county-wide" : city.name} jobs from
-						the last few months — same approach we'd take with yours.
+						A few real {city.name} jobs from the last few months — same approach we'd take with yours.
 					</p>
 				</div>
 				<div class="cs-scenario-grid">
@@ -217,10 +212,9 @@ const localBusinessForCity = {
 		<div class="cs-container">
 			<div class="cs-content">
 				<span class="cs-topper">Services in {city.name}</span>
-				<h2 class="cs-title">Everything we haul</h2>
+				<h2 class="cs-title">Everything we handle</h2>
 				<p class="cs-text">
-					Eight services, one phone call. From single-item pickups to full estate
-					cleanouts, we handle the whole job from {city.name}.
+					Eight services, one phone call. From new seamless installs to cleaning, repair, and the handyman work other contractors won't touch.
 				</p>
 			</div>
 			<ul class="cs-card-group">

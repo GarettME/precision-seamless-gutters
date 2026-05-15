@@ -1,0 +1,181 @@
+---
+// GUTTER GUARDS — /services/gutter-guards/
+import { getImage } from "astro:assets";
+import ServiceLayout from "@layouts/ServiceLayout.astro";
+import {
+	buildServiceSchema,
+	buildFaqSchema,
+	buildBreadcrumbSchema,
+} from "@js/serviceSchema.js";
+
+import bannerImage from "@assets/images/site/garage-junk.webp";
+import introImage from "@assets/images/site/trailer-furniture-full.webp";
+import whyImageOne from "@assets/images/site/truck-2.webp";
+import whyImageTwo from "@assets/images/site/junk-trailer.webp";
+import processBefore from "@assets/images/site/yard-before.webp";
+import processAfter from "@assets/images/site/yard-after.webp";
+
+const optimizedBanner = await getImage({ src: bannerImage, format: "webp" });
+
+const service = {
+	meta: {
+		title: "Gutter Guards Rio Rancho & Albuquerque, NM",
+		seoDescription:
+			"Micro-mesh and screen gutter guard installation across Rio Rancho, Albuquerque, and the surrounding NM communities. Stop climbing the ladder every fall.",
+	},
+	banner: {
+		title: "Gutter Guards",
+		description:
+			"Stop the cottonwoods, the pine needles, and the monsoon debris before they clog the run. Micro-mesh and screen guards installed.",
+		image: optimizedBanner,
+	},
+	intro: {
+		titleHighlight: "Gutter Guards",
+		titleSuffix: " in Rio Rancho & ABQ",
+		intro: [
+			"Gutter guards are most worth it on properties under heavy trees — cottonwoods in the North Valley, pines in Placitas, junipers in the foothills. They keep the bulk of the debris out of your runs, which means you're not climbing the ladder twice a year, and your gutters keep flowing through monsoon season without overflow.",
+			"We install micro-mesh and screen guards on both new and existing systems. Micro-mesh handles the finest debris (pine needles, cottonwood seeds) but costs more. Screen guards are cheaper and handle leaves and twigs but let smaller stuff through. We'll walk you through which one makes sense for your trees and your roofline.",
+		],
+		emphasis:
+			"Right guard for your trees. Properly fitted to your gutter and roof. Most homes done in half a day.",
+		listIntro: "Two main guard types we install:",
+		listItems: [
+			{
+				label: "Micro-mesh guards",
+				description:
+					"Stainless mesh fine enough to keep out pine needles and cottonwood seeds. Best for properties with heavy fine-debris drop.",
+			},
+			{
+				label: "Screen guards",
+				description:
+					"Aluminum or PVC screens that block leaves and twigs. Cheaper, easier to clean if needed, but let finer debris through.",
+			},
+			{
+				label: "Reverse-curve guards",
+				description:
+					"Available for specific use cases (long uninterrupted runs, very heavy leaf load). We'll recommend if it's the right call.",
+			},
+			{
+				label: "Custom-fit per home",
+				description:
+					"Cut and fit to your specific gutter profile and roof slope — not just snapped on top.",
+			},
+		],
+		image: introImage,
+		imageAlt: "Micro-mesh gutter guards installed on a Corrales home",
+	},
+	whyChoose: {
+		introPara:
+			"Gutter guards aren't a magic solution — they're a tool, and the right one depends on your trees, your roofline, and how much you want to spend. We'll be honest about whether you need them, which type makes sense, and what you'll still need to do for maintenance once they're installed.",
+		reasons: [
+			{
+				heading: "Right Guard, Right Property",
+				description:
+					"We don't push the most expensive option. If screens will work for your trees, we say so.",
+			},
+				{
+				heading: "Properly Fitted",
+				description:
+					"Cut and fitted to your gutter profile and roof slope, not just slapped on. Sealed at the ends so debris can't enter from the sides.",
+			},
+			{
+				heading: "Honest About Maintenance",
+				description:
+					"Even the best guards need a yearly top wipe-down in NM. We'll tell you what to expect, not promise \"never clean again.\"",
+			},
+			{
+				heading: "Bundled With Other Work",
+				description:
+					"Most cost-effective when paired with a cleaning or new install. Same trip, less labor markup.",
+			},
+		],
+		imageOne: whyImageOne,
+		imageOneAlt: "Truck on a guard install in Los Ranchos",
+		imageTwo: whyImageTwo,
+		imageTwoAlt: "Custom-fit gutter guards on a long run",
+	},
+	process: {
+		title: "Cottonwood-Heavy Property in Los Ranchos",
+		paragraph:
+			"A Los Ranchos homeowner had four large cottonwoods dropping into her gutters and was cleaning twice a season herself. We did one full cleaning and installed micro-mesh guards on every run.",
+		headingThree: "How we handled it",
+		bullets: [
+			{
+				label: "Full cleaning first",
+				description:
+					"Cleared all the runs and downspouts before guards went on — guards over a clogged gutter solve nothing.",
+			},
+			{
+				label: "Custom cut",
+				description:
+					"Each section of micro-mesh cut to length, fitted to the gutter profile, sealed at the ends.",
+			},
+			{
+				label: "Roof-line tuck",
+				description:
+					"Top edge tucked under the first row of shingles for a clean look and to prevent debris from entering above the guard.",
+			},
+			{
+				label: "Annual top-wipe schedule",
+				description:
+					"Switched her to a once-a-year top wipe-down instead of two full cleanings. Same cost over time, half the work.",
+			},
+		],
+		imageOne: processBefore,
+		imageOneAlt: "Gutters packed with cottonwood debris before guard install",
+		imageTwo: processAfter,
+		imageTwoAlt: "Same gutters with micro-mesh guards installed",
+	},
+	faq: {
+		title: "Gutter Guards FAQs",
+		questions: [
+			{
+				question: "Do gutter guards really work?",
+				answer:
+					"Yes — they significantly reduce how often you need to clean and how much overflow you get during monsoon. They don't make gutters maintenance-free; you'll still need an annual top wipe-down in NM. But they cut twice-yearly cleaning down to once-yearly or less.",
+			},
+			{
+				question: "Which guard type is best for my home?",
+				answer:
+					"Depends on your trees. Heavy fine debris (pine needles, cottonwood seeds) calls for micro-mesh. Lighter leaf-and-twig drop is fine with screens. We recommend based on what's actually around your house, not what we want to upsell.",
+			},
+			{
+				question: "How much do gutter guards cost?",
+				answer:
+					"Screens run $4–$8 per linear foot installed. Micro-mesh runs $8–$15 per linear foot. Quoted as part of a new install or as a standalone job — bundling with cleaning saves on labor.",
+			},
+			{
+				question: "Can guards be installed on existing gutters?",
+				answer:
+					"Yes — most existing gutters in good condition can take guards. We do a cleaning and inspection first to make sure the runs are sound and properly pitched.",
+			},
+			{
+				question: "Do guards void my gutter warranty?",
+				answer:
+					"Not on our installs. We use guards designed to work with standard K-style gutters and they don't damage or interfere with the warranty.",
+			},
+		],
+	},
+};
+
+const serviceSchema = buildServiceSchema({
+	name: "Gutter Guards",
+	description: service.meta.seoDescription,
+	slug: "gutter-guards",
+	serviceType: "Gutter guard installation",
+});
+const faqSchema = buildFaqSchema(service.faq.questions);
+const breadcrumbSchema = buildBreadcrumbSchema([
+	{ name: "Home", url: "/" },
+	{ name: "Services", url: "/services/" },
+	{ name: "Gutter Guards", url: "/services/gutter-guards/" },
+]);
+---
+
+<ServiceLayout {...service}>
+	<Fragment slot="schema">
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+	</Fragment>
+</ServiceLayout>

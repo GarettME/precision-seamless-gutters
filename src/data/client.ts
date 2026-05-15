@@ -1,50 +1,48 @@
 // ===== SITE CONSTANTS =====
 export const SITE = {
-	title: "Cory's Cleanouts & Junk Removal",
-	tagline: "Byron's Trusted Junk Removal & Cleanout Experts",
+	title: "Precision Seamless Gutters",
+	tagline: "Rio Rancho's Trusted Seamless Gutter Specialists",
 	description:
-		"Cory's Cleanouts & Junk Removal is Byron, GA's locally owned junk hauling and cleanout company. Same-day service, transparent pricing, 5-star reviews. Serving Byron, Macon, Warner Robins, Perry, and all of Houston County.",
-	url: "https://coryscleanoutsjunkremoval.com",
-	author: "Cory's Cleanouts & Junk Removal",
+		"Precision Seamless Gutters installs, cleans, and repairs seamless gutters across Rio Rancho, Albuquerque, and the surrounding NM communities. Family-owned, locally insured, fast quotes — plus fascia repair, handyman, and electrical work.",
+	url: "https://precisionseamlessgutters.us",
+	author: "Precision Seamless Gutters",
 	locale: "en",
 };
 
 // ===== BUSINESS INFO =====
 export const BUSINESS = {
-	name: "Cory's Cleanouts & Junk Removal",
-	email: "coryscleanoutsjunkremoval@gmail.com",
-	phoneForTel: "850-483-4522",
-	phoneFormatted: "(850) 483-4522",
+	name: "Precision Seamless Gutters",
+	email: "rjuan73@yahoo.com",
+	phoneForTel: "505-920-3299",
+	phoneFormatted: "(505) 920-3299",
 	logo: "/assets/favicons/favicon.svg",
 	address: {
-		lineOne: "102 East St",
+		lineOne: "3302 Sue Cir SE",
 		lineTwo: "",
-		city: "Byron",
-		state: "GA",
-		zip: "31008",
-		mapLink: "https://maps.google.com/?q=102+East+St+Byron+GA+31008",
+		city: "Rio Rancho",
+		state: "NM",
+		zip: "87124",
+		mapLink: "https://maps.google.com/?q=3302+Sue+Cir+SE+Rio+Rancho+NM+87124",
 	},
 	hours: {
-		display: "Monday – Sunday: 11:00 AM – 8:00 PM",
-		opens: "11:00",
-		closes: "20:00",
-		days: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+		// TODO: confirm hours with client
+		display: "Monday – Saturday: 7:00 AM – 6:00 PM",
+		opens: "07:00",
+		closes: "18:00",
+		days: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
 	},
 	serviceArea: [
-		"Byron, GA",
-		"Macon, GA",
-		"Warner Robins, GA",
-		"Centerville, GA",
-		"Perry, GA",
-		"Fort Valley, GA",
-		"Kathleen, GA",
-		"Bonaire, GA",
-		"Houston County, GA",
+		"Rio Rancho, NM",
+		"Albuquerque, NM",
+		"Corrales, NM",
+		"Bernalillo, NM",
+		"Placitas, NM",
+		"Los Ranchos de Albuquerque, NM",
 	],
 	socials: {
 		facebook: "",
 		instagram: "",
-		googleBusiness: "https://share.google/oD8BrQRaCJx2Kjwnp",
+		googleBusiness: "",
 	},
 };
 

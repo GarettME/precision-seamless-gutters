@@ -1,0 +1,186 @@
+---
+// GUTTER REPAIR — /services/gutter-repair/
+import { getImage } from "astro:assets";
+import ServiceLayout from "@layouts/ServiceLayout.astro";
+import {
+	buildServiceSchema,
+	buildFaqSchema,
+	buildBreadcrumbSchema,
+} from "@js/serviceSchema.js";
+
+import bannerImage from "@assets/images/site/fence-removal.webp";
+import introImage from "@assets/images/site/junk-trailer.webp";
+import whyImageOne from "@assets/images/site/truck-2.webp";
+import whyImageTwo from "@assets/images/site/full-trailer.webp";
+import processBefore from "@assets/images/site/messy-carport-before.jpg";
+import processAfter from "@assets/images/site/empty-carport-after.webp";
+
+const optimizedBanner = await getImage({ src: bannerImage, format: "webp" });
+
+const service = {
+	meta: {
+		title: "Gutter Repair Rio Rancho & Albuquerque, NM",
+		seoDescription:
+			"Repair sagging gutters, leaking seams, pulled fasteners, and overflow problems across Rio Rancho, Albuquerque, and the surrounding metro. Most repairs done in a single visit.",
+	},
+	banner: {
+		title: "Gutter Repair",
+		description:
+			"Sagging runs, leaking seams, pulled hangers — most fixable in a single visit, no full replacement needed.",
+		image: optimizedBanner,
+	},
+	intro: {
+		titleHighlight: "Gutter Repair",
+		titleSuffix: " in Rio Rancho & ABQ",
+		intro: [
+			"Most gutter problems are fixable without ripping the whole system out. Sagging runs can be re-pitched and re-anchored. Leaking seams can be resealed. Pulled hangers can be replaced. The trick is catching it before the overflow has rotted the fascia underneath — at that point, repair turns into replacement.",
+			"We come out, walk the home, and tell you what's actually wrong. If it's a 30-minute fix, we say so. If it's a sign of a bigger problem (rotted fascia, a system that's too small for your roof, downspouts dumping in the wrong place), we say that too.",
+		],
+		emphasis:
+			"Honest assessment first. Most repairs done in one visit. Replacement only when it's actually needed.",
+		listIntro: "Common gutter repairs we handle:",
+		listItems: [
+			{
+				label: "Re-pitch sagging runs",
+				description:
+					"Loosen the hangers, set the run back to a 1/4\" fall per 10 feet, re-anchor.",
+			},
+			{
+				label: "Reseal leaking seams",
+				description:
+					"Strip the failed sealant, prep the seam, apply gutter-grade silicone, water-test before we leave.",
+			},
+			{
+				label: "Replace damaged hangers",
+				description:
+					"Old spike-and-ferrule replaced with hidden hangers; loose hangers re-anchored into solid fascia.",
+			},
+			{
+				label: "Patch pinhole leaks",
+				description:
+					"Small holes from rust or impact patched with gutter-grade aluminum and sealant.",
+			},
+			{
+				label: "Replace damaged sections",
+				description:
+					"Wind-damaged or impact-damaged sections cut out and replaced with seamless aluminum, color-matched to the existing run.",
+			},
+		],
+		image: introImage,
+		imageAlt: "Gutter repair in progress on a Rio Rancho home",
+	},
+	whyChoose: {
+		introPara:
+			"We'd rather repair your gutters than replace them — when repair is the right call. Our default is to walk the home, identify what's actually wrong, and quote the smallest job that solves the problem. If we tell you it needs replacement, it's because we've ruled out the alternatives.",
+		reasons: [
+			{
+				heading: "Repair First, Replace Second",
+				description:
+					"We don't upsell to a full replacement when a $200 repair will fix it. Honest assessment, written estimate.",
+			},
+			{
+				heading: "Same-Visit When Possible",
+				description:
+					"Common repairs (sagging runs, leaking seams, pulled hangers) we handle on the spot if the parts are on the truck.",
+			},
+			{
+				heading: "Water-Tested",
+				description:
+					"Every repair is tested with water before we leave. You'll see it draining clean.",
+			},
+			{
+				heading: "Stand Behind the Work",
+				description:
+					"Our repairs come with a workmanship warranty. If it fails, we come back and fix it.",
+			},
+		],
+		imageOne: whyImageOne,
+		imageOneAlt: "Precision Seamless Gutters truck on a repair call",
+		imageTwo: whyImageTwo,
+		imageTwoAlt: "Repaired gutter section, cleanly anchored to fascia",
+	},
+	process: {
+		title: "Sagging Run + Leaking Seam in Albuquerque",
+		paragraph:
+			"A Northeast Heights homeowner called about water dripping behind the gutter onto her front porch. The back side of the gutter had pulled away from the fascia, and a seam had failed.",
+		headingThree: "How we handled it",
+		bullets: [
+			{
+				label: "Diagnosis",
+				description:
+					"Walked the run, identified the failed seam and the pulled-away section. Quoted on the spot.",
+			},
+			{
+				label: "Re-anchor",
+				description:
+					"Loosened the existing hangers, re-pitched the run to a proper fall, anchored with three new hidden hangers.",
+			},
+			{
+				label: "Reseal",
+				description:
+					"Stripped the failed seam, prepped both sides, applied gutter-grade silicone.",
+			},
+			{
+				label: "Test",
+				description:
+					"Flushed the whole run with the hose, watched the water move cleanly into the downspout.",
+			},
+		],
+		imageOne: processBefore,
+		imageOneAlt: "Sagging gutter pulling away from fascia",
+		imageTwo: processAfter,
+		imageTwoAlt: "Gutter re-anchored, cleanly draining",
+	},
+	faq: {
+		title: "Gutter Repair FAQs",
+		questions: [
+			{
+				question: "When should I repair vs replace gutters?",
+				answer:
+					"Repair if the system is fundamentally sound — runs are intact, fascia is sound, downspouts are sized right, but you've got a few specific problems (sagging, leaking seams, loose hangers). Replace if you've got widespread leaks at every seam (sectional gutters), rotted fascia, or undersized runs that overflow even when clean.",
+			},
+			{
+				question: "How much does gutter repair cost?",
+				answer:
+					"Small repairs (one or two seams, one sagging section) typically run $150–$300. Larger repairs (multiple sections, hanger replacements, fascia patches) run $300–$700. We quote flat-rate before any work starts.",
+			},
+			{
+				question: "Can you fix gutters that someone else installed?",
+				answer:
+					"Yes. Most of our repair work is on systems installed by other contractors. We'll tell you honestly what's wrong with the original install and what it'll take to fix.",
+			},
+			{
+				question: "How long does a typical repair take?",
+				answer:
+					"Most single-issue repairs are done in 1–2 hours. Larger jobs with multiple repairs may take half a day. We schedule repairs to start when we can finish the same day.",
+			},
+			{
+				question: "Do you warranty your repairs?",
+				answer:
+					"Yes — workmanship warranty on every repair. If a seam we sealed fails, or a section we re-anchored pulls loose, we come back and fix it at no charge.",
+			},
+		],
+	},
+};
+
+const serviceSchema = buildServiceSchema({
+	name: "Gutter Repair",
+	description: service.meta.seoDescription,
+	slug: "gutter-repair",
+	serviceType: "Gutter repair",
+});
+const faqSchema = buildFaqSchema(service.faq.questions);
+const breadcrumbSchema = buildBreadcrumbSchema([
+	{ name: "Home", url: "/" },
+	{ name: "Services", url: "/services/" },
+	{ name: "Gutter Repair", url: "/services/gutter-repair/" },
+]);
+---
+
+<ServiceLayout {...service}>
+	<Fragment slot="schema">
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+	</Fragment>
+</ServiceLayout>

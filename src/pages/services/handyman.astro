@@ -1,0 +1,186 @@
+---
+// HANDYMAN — /services/handyman/
+import { getImage } from "astro:assets";
+import ServiceLayout from "@layouts/ServiceLayout.astro";
+import {
+	buildServiceSchema,
+	buildFaqSchema,
+	buildBreadcrumbSchema,
+} from "@js/serviceSchema.js";
+
+import bannerImage from "@assets/images/site/appliance-removal.jpg";
+import introImage from "@assets/images/site/truck-trailer.jpg";
+import whyImageOne from "@assets/images/site/truck-2.webp";
+import whyImageTwo from "@assets/images/site/full-trailer.webp";
+import processBefore from "@assets/images/site/messy-carport-before.jpg";
+import processAfter from "@assets/images/site/empty-carport-after.webp";
+
+const optimizedBanner = await getImage({ src: bannerImage, format: "webp" });
+
+const service = {
+	meta: {
+		title: "Handyman Services Rio Rancho & Albuquerque, NM",
+		seoDescription:
+			"Handyman services across Rio Rancho, Albuquerque, and the surrounding NM communities. Door hardware, drywall patches, exterior caulking, light carpentry — bundled with our gutter work or standalone.",
+	},
+	banner: {
+		title: "Handyman Services",
+		description:
+			"While we're on site, we knock out the punch list. Small jobs other contractors won't touch.",
+		image: optimizedBanner,
+	},
+	intro: {
+		titleHighlight: "Handyman Services",
+		titleSuffix: " — Punch-List Work, Done",
+		intro: [
+			"While we're on site for a gutter install or cleaning, it's often more efficient to knock out the punch-list jobs you've been putting off — the door hardware that needs replacing, the drywall patch over where the towel rack pulled out, the exterior caulk that's gone brittle, the trim board that needs nailing back. One trip, one bill, one less thing on your list.",
+			"We also take handyman calls standalone. Most jobs are quoted and done within a single visit. Bigger projects we'll quote and schedule for a separate day.",
+		],
+		emphasis:
+			"Small jobs done well. Bundled with gutter work or standalone. One person on the call, one person doing the work.",
+		listIntro: "Common handyman work we handle:",
+		listItems: [
+			{
+				label: "Door hardware + adjustments",
+				description:
+					"Replace knobs, deadbolts, hinges. Adjust binding doors. Re-strike plates. Fix sticking latches.",
+			},
+			{
+				label: "Drywall patches",
+				description:
+					"Small to medium drywall patches — anchor pulls, nail pops, doorknob holes. Mudded, sanded, ready for paint.",
+			},
+			{
+				label: "Exterior caulking + weatherstripping",
+				description:
+					"Re-caulk windows, doors, and trim. Replace failed weatherstripping. Seal exterior penetrations.",
+			},
+			{
+				label: "Light carpentry",
+				description:
+					"Trim repair, cabinet doors, shelf installation, fence pickets, gate adjustments.",
+			},
+			{
+				label: "Bathroom + kitchen fixes",
+				description:
+					"Towel bars, toilet seats, shower curtain rods, faucet handles, drain clearing.",
+			},
+		],
+		image: introImage,
+		imageAlt: "Handyman work bundled with a Rio Rancho gutter install",
+	},
+	whyChoose: {
+		introPara:
+			"Most handyman calls in NM go to companies that send a different person every time, charge a trip fee, and try to upsell. We don't do that. The owner takes the call, the owner does the work, and you pay a flat rate for the job — no hourly creep.",
+		reasons: [
+			{
+				heading: "Bundled With Gutter Work",
+				description:
+					"If we're already on site for a gutter install or cleaning, we'll knock out punch-list items at a reduced rate.",
+			},
+			{
+				heading: "Flat-Rate Pricing",
+				description:
+					"Quoted by job, not by hour. You know the number before we start. No \"it took longer than expected\" calls.",
+			},
+			{
+				heading: "Same Person, Every Time",
+				description:
+					"Owner takes the call, owner does the work. No rotating crews, no different person each visit.",
+			},
+			{
+				heading: "Honest About Scope",
+				description:
+					"If a job is outside our wheelhouse — or needs a licensed specialist — we'll tell you up front and refer you to someone who handles it.",
+			},
+		],
+		imageOne: whyImageOne,
+		imageOneAlt: "Handyman tools loaded for a Rio Rancho house call",
+		imageTwo: whyImageTwo,
+		imageTwoAlt: "Drywall patch finished and ready for paint",
+	},
+	process: {
+		title: "Punch-List Day in Albuquerque",
+		paragraph:
+			"An Albuquerque homeowner had us out for a gutter cleaning and added six punch-list items to the visit — door hardware, two drywall patches, exterior caulking, and a sticking gate.",
+		headingThree: "How we handled it",
+		bullets: [
+			{
+				label: "Walk the list",
+				description:
+					"Met the homeowner before starting, walked through each item, quoted on the spot for the bundle.",
+			},
+			{
+				label: "Gutters first",
+				description:
+					"Cleaned and tested the gutters while ladder access was already set up.",
+			},
+			{
+				label: "Punch list",
+				description:
+					"Knocked through the six items in order. Drywall patches mudded for the homeowner to paint.",
+			},
+			{
+				label: "One bill",
+				description:
+					"All seven items billed together at a bundle price — about 25% less than each booked separately.",
+			},
+		],
+		imageOne: processBefore,
+		imageOneAlt: "Punch list at the start of the visit",
+		imageTwo: processAfter,
+		imageTwoAlt: "Punch list complete by end of the day",
+	},
+	faq: {
+		title: "Handyman Services FAQs",
+		questions: [
+			{
+				question: "What kinds of handyman jobs do you handle?",
+				answer:
+					"Door hardware, drywall patches, exterior caulking, weatherstripping, trim repair, light carpentry, fixture replacement, fence and gate adjustments. If it's small enough that calling a specialty contractor feels like overkill, we probably handle it.",
+			},
+			{
+				question: "What jobs do you NOT handle?",
+				answer:
+					"Major plumbing, HVAC, structural work, roof replacement, anything requiring a permitted licensed specialty contractor beyond electrical basics. We'll tell you up front if it's out of scope.",
+			},
+			{
+				question: "Do you offer a discount when bundled with gutter work?",
+				answer:
+					"Yes — punch-list items added to a gutter visit are roughly 25% less than booking them as a separate trip, since we're already on site with tools out.",
+			},
+			{
+				question: "How much does a handyman call cost?",
+				answer:
+					"Standalone visits start around $125 for a single small job, and most multi-item visits run $200–$500 depending on scope. We quote flat-rate before we start.",
+			},
+			{
+				question: "Are you licensed and insured for handyman work?",
+				answer:
+					"Yes — same general liability and workers' comp coverage as our gutter work. Larger jobs requiring specialty licensing (major electrical, plumbing, HVAC) we hand off to licensed partners.",
+			},
+		],
+	},
+};
+
+const serviceSchema = buildServiceSchema({
+	name: "Handyman Services",
+	description: service.meta.seoDescription,
+	slug: "handyman",
+	serviceType: "Handyman services",
+});
+const faqSchema = buildFaqSchema(service.faq.questions);
+const breadcrumbSchema = buildBreadcrumbSchema([
+	{ name: "Home", url: "/" },
+	{ name: "Services", url: "/services/" },
+	{ name: "Handyman Services", url: "/services/handyman/" },
+]);
+---
+
+<ServiceLayout {...service}>
+	<Fragment slot="schema">
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+	</Fragment>
+</ServiceLayout>

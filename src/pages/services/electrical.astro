@@ -1,0 +1,186 @@
+---
+// ELECTRICAL — /services/electrical/
+import { getImage } from "astro:assets";
+import ServiceLayout from "@layouts/ServiceLayout.astro";
+import {
+	buildServiceSchema,
+	buildFaqSchema,
+	buildBreadcrumbSchema,
+} from "@js/serviceSchema.js";
+
+import bannerImage from "@assets/images/site/living-room-cleaned.webp";
+import introImage from "@assets/images/site/truck-2.webp";
+import whyImageOne from "@assets/images/site/truck-trailer.jpg";
+import whyImageTwo from "@assets/images/site/full-trailer.webp";
+import processBefore from "@assets/images/site/messy-carport-before.jpg";
+import processAfter from "@assets/images/site/empty-carport-after.webp";
+
+const optimizedBanner = await getImage({ src: bannerImage, format: "webp" });
+
+const service = {
+	meta: {
+		title: "Electrical Work Rio Rancho & Albuquerque, NM",
+		seoDescription:
+			"Residential electrical work across Rio Rancho, Albuquerque, and the surrounding NM communities. Outlets, switches, exterior fixtures, GFCIs, basic troubleshooting. Larger jobs handled with our licensed partner.",
+	},
+	banner: {
+		title: "Electrical Work",
+		description:
+			"Outlets, switches, fixtures, GFCIs, exterior lighting. Basic residential electrical, done safely.",
+		image: optimizedBanner,
+	},
+	intro: {
+		titleHighlight: "Electrical Work",
+		titleSuffix: " — Residential Basics, Done Right",
+		intro: [
+			"Most homes have a slow accumulation of electrical to-dos — the outlet that doesn't hold a plug anymore, the porch fixture that's been hanging by the wires for two years, the GFCI in the bathroom that needs replacing, the under-cabinet light that quit working. We handle that whole list.",
+			"For larger work — panel upgrades, full rewires, new circuits requiring permit and inspection — we work with a licensed electrical partner. We'll tell you up front when a job needs that level, and we coordinate the handoff so you don't have to manage two contractors.",
+		],
+		emphasis:
+			"Residential basics handled directly. Bigger jobs handed off to our licensed partner — coordinated by us.",
+		listIntro: "Electrical work we handle directly:",
+		listItems: [
+			{
+				label: "Outlets + switches",
+				description:
+					"Replace damaged outlets, swap to USB-C outlets, install GFCIs in kitchens and bathrooms, replace failed switches.",
+			},
+			{
+				label: "Light fixtures",
+				description:
+					"Replace ceiling fixtures, install pendant lights, swap exterior porch and garage lights.",
+			},
+			{
+				label: "Exterior lighting",
+				description:
+					"Motion-sensor floodlights, porch lights, soffit lighting, walkway low-voltage installs.",
+			},
+			{
+				label: "GFCI replacements",
+				description:
+					"Failed GFCIs in kitchens, bathrooms, garages, and exteriors replaced with code-compliant units.",
+			},
+			{
+				label: "Basic troubleshooting",
+				description:
+					"Trace dead outlets, identify tripped breakers, find loose connections behind switch and outlet covers.",
+			},
+		],
+		image: introImage,
+		imageAlt: "Residential electrical work in progress in Rio Rancho",
+	},
+	whyChoose: {
+		introPara:
+			"For residential electrical basics, we save you the cost of calling a full electrician for a job that takes 30 minutes. For anything that crosses into licensed-contractor territory, we tell you straight and bring in our partner. No grey area, no doing work we shouldn't.",
+		reasons: [
+			{
+				heading: "Honest About Scope",
+				description:
+					"If it's a basic residential job, we handle it. If it needs a licensed master electrician, permit, and inspection, we tell you and bring in our partner.",
+			},
+			{
+				heading: "Code-Compliant",
+				description:
+					"GFCIs, AFCIs, and outdoor outlets installed to current NEC requirements.",
+			},
+			{
+				heading: "Bundled With Other Work",
+				description:
+					"Most cost-effective when added to a gutter or handyman visit. Same trip, same crew.",
+			},
+			{
+				heading: "Tested Before We Leave",
+				description:
+					"Every outlet, switch, and fixture tested with a load before we close up. No \"oh it's intermittent\" calls a week later.",
+			},
+		],
+		imageOne: whyImageOne,
+		imageOneAlt: "Truck on a residential electrical call in Albuquerque",
+		imageTwo: whyImageTwo,
+		imageTwoAlt: "New exterior fixture installed and tested",
+	},
+	process: {
+		title: "Multi-Item Electrical Day in Rio Rancho",
+		paragraph:
+			"A Rio Rancho homeowner had us out for a gutter repair and added five electrical items: two GFCI replacements, a porch fixture swap, two outlets that wouldn't hold plugs.",
+		headingThree: "How we handled it",
+		bullets: [
+			{
+				label: "Walk the list",
+				description:
+					"Confirmed scope on each item, quoted on the spot for the bundle.",
+			},
+			{
+				label: "GFCIs first",
+				description:
+					"Replaced both GFCIs (kitchen + master bath), tested with the built-in test button.",
+			},
+			{
+				label: "Outlets",
+				description:
+					"Swapped both worn outlets, tested each with a load.",
+			},
+			{
+				label: "Porch fixture",
+				description:
+					"Removed the old fixture, installed the new one, tested at the switch and at the bulb.",
+			},
+		],
+		imageOne: processBefore,
+		imageOneAlt: "Failed outlet before replacement",
+		imageTwo: processAfter,
+		imageTwoAlt: "New GFCI outlet, tested and working",
+	},
+	faq: {
+		title: "Electrical Work FAQs",
+		questions: [
+			{
+				question: "What electrical work do you handle directly?",
+				answer:
+					"Outlet and switch replacement, GFCI installation, ceiling and exterior fixture installation, basic troubleshooting, motion-sensor floodlights, porch and soffit lighting. Anything that doesn't require a permit and licensed master electrician.",
+			},
+			{
+				question: "What electrical work do you NOT handle?",
+				answer:
+					"Panel upgrades, service entrance work, new circuits requiring permit and inspection, full rewires, anything beyond standard residential basics. We have a licensed electrical partner for those — we'll coordinate the referral.",
+			},
+			{
+				question: "How much does basic electrical work cost?",
+				answer:
+					"Outlet/switch replacement: $50–$100 per unit. GFCI replacement: $75–$150. Fixture installation: $100–$250 depending on type. Quoted flat-rate per job.",
+			},
+			{
+				question: "Are you licensed for electrical?",
+				answer:
+					"For residential basics covered above, we operate within standard handyman scope. For anything requiring permit and inspection — panel work, new circuits, service entrance — we use our licensed master electrician partner.",
+			},
+			{
+				question: "Can electrical work be bundled with gutter visits?",
+				answer:
+					"Yes — and it's the most cost-effective way to do it. While we're on site for gutter work, adding electrical items typically costs about 25% less than booking them as a separate visit.",
+			},
+		],
+	},
+};
+
+const serviceSchema = buildServiceSchema({
+	name: "Electrical Work",
+	description: service.meta.seoDescription,
+	slug: "electrical",
+	serviceType: "Residential electrical",
+});
+const faqSchema = buildFaqSchema(service.faq.questions);
+const breadcrumbSchema = buildBreadcrumbSchema([
+	{ name: "Home", url: "/" },
+	{ name: "Services", url: "/services/" },
+	{ name: "Electrical Work", url: "/services/electrical/" },
+]);
+---
+
+<ServiceLayout {...service}>
+	<Fragment slot="schema">
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+	</Fragment>
+</ServiceLayout>

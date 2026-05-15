@@ -1,0 +1,186 @@
+---
+// DOWNSPOUTS — /services/downspouts/
+import { getImage } from "astro:assets";
+import ServiceLayout from "@layouts/ServiceLayout.astro";
+import {
+	buildServiceSchema,
+	buildFaqSchema,
+	buildBreadcrumbSchema,
+} from "@js/serviceSchema.js";
+
+import bannerImage from "@assets/images/site/trailer-furniture-full.webp";
+import introImage from "@assets/images/site/full-trailer.webp";
+import whyImageOne from "@assets/images/site/truck-trailer.jpg";
+import whyImageTwo from "@assets/images/site/junk-trailer.webp";
+import processBefore from "@assets/images/site/yard-before.webp";
+import processAfter from "@assets/images/site/yard-after.webp";
+
+const optimizedBanner = await getImage({ src: bannerImage, format: "webp" });
+
+const service = {
+	meta: {
+		title: "Downspout Installation & Repair Rio Rancho, NM",
+		seoDescription:
+			"Properly sized, properly routed downspouts and extensions across Rio Rancho, Albuquerque, and the surrounding NM communities. Get water away from your foundation.",
+	},
+	banner: {
+		title: "Downspout Installation & Repair",
+		description:
+			"Get the water off the slab. New downspouts, extensions, splash blocks, and underground reroutes.",
+		image: optimizedBanner,
+	},
+	intro: {
+		titleHighlight: "Downspouts",
+		titleSuffix: " — Routed Where the Water Should Go",
+		intro: [
+			"Half the gutter problems we see are actually downspout problems. Downspouts that dump straight onto the slab. Downspouts that splash water against the stucco. Downspouts that aren't sized big enough for the roof they're draining. Most foundation, stucco, and landscaping damage in NM is downspouts doing the wrong thing.",
+			"We install new downspouts, replace damaged ones, add extensions, route water underground when it makes sense, and add splash blocks where it doesn't. The goal is the same on every job: get the water at least 4 feet away from the foundation, ideally further on properties where erosion is already a problem.",
+		],
+		emphasis:
+			"Water moves where you tell it to. We tell it to go away from your house.",
+		listIntro: "Downspout work we handle:",
+		listItems: [
+			{
+				label: "New downspout installation",
+				description:
+					"Sized to the roof area they drain — 3x4 for most NM homes, oversized for larger roofs or heavy monsoon properties.",
+			},
+			{
+				label: "Replacement of damaged downspouts",
+				description:
+					"Wind damage, hail dents, separated joints — replaced with matching color and profile.",
+			},
+			{
+				label: "Extensions to splash blocks",
+				description:
+					"Aluminum extensions get water away from the slab, splash blocks dissipate the flow so it doesn't dig a hole in the dirt.",
+			},
+			{
+				label: "Underground reroutes",
+				description:
+					"PVC underground from the downspout to the curb, irrigation ditch, or desert landscape — for properties where above-ground extensions don't work.",
+			},
+			{
+				label: "Color-matched to your trim",
+				description:
+					"Same color options as the gutters. Downspouts blend, not stand out.",
+			},
+		],
+		image: introImage,
+		imageAlt: "New downspout extension routed to a splash block",
+	},
+	whyChoose: {
+		introPara:
+			"Downspout work is unsexy and underestimated. It's also the single biggest factor in whether your foundation, stucco, and landscaping survive monsoon season. We take it seriously, and we route the water where it should go — not just \"down.\"",
+		reasons: [
+			{
+				heading: "Properly Sized",
+				description:
+					"Downspouts sized to the roof area they drain. Undersized downspouts overflow even when clean.",
+			},
+			{
+				heading: "Routed Away",
+				description:
+					"Minimum 4 feet from the foundation. Further on properties with erosion or stucco staining.",
+			},
+			{
+				heading: "Above-Ground or Underground",
+				description:
+					"Whichever fits the property. We can run underground PVC out to the irrigation ditch on properties where above-ground extensions don't work.",
+			},
+			{
+				heading: "Color-Matched",
+				description:
+					"Same factory-finish colors as our gutters. Blends into the trim rather than drawing the eye.",
+			},
+		],
+		imageOne: whyImageOne,
+		imageOneAlt: "New downspouts installed on a Rio Rancho home",
+		imageTwo: whyImageTwo,
+		imageTwoAlt: "Underground PVC downspout reroute on a Corrales property",
+	},
+	process: {
+		title: "Underground Reroute on a Corrales Horse Property",
+		paragraph:
+			"Two downspouts at the back of a Corrales home were dumping into the corral area, creating constant mud. We ran underground PVC from both downspouts out to the existing irrigation ditch.",
+		headingThree: "How we handled it",
+		bullets: [
+			{
+				label: "Plan the route",
+				description:
+					"Walked the yard, located the irrigation ditch, planned the trench path around the existing landscape.",
+			},
+			{
+				label: "Dig + run PVC",
+				description:
+					"Trenched 4\" PVC from each downspout out to the ditch, with cleanouts at each turn.",
+			},
+			{
+				label: "Cap with grates",
+				description:
+					"Surface drains with grates at each downspout connection so debris can be cleared without digging.",
+			},
+			{
+				label: "Backfill + restore",
+				description:
+					"Trenches backfilled, ground restored to its original look. No visible runs across the yard.",
+			},
+		],
+		imageOne: processBefore,
+		imageOneAlt: "Mud at the back corral from poorly routed downspouts",
+		imageTwo: processAfter,
+		imageTwoAlt: "Same area dry, with underground downspout runs to the irrigation ditch",
+	},
+	faq: {
+		title: "Downspout FAQs",
+		questions: [
+			{
+				question: "How far from my house should downspouts drain?",
+				answer:
+					"Minimum 4 feet from the foundation. We recommend 6+ feet on properties with stucco staining or erosion already happening. Underground reroutes can run as far as needed.",
+			},
+			{
+				question: "What size downspouts do I need?",
+				answer:
+					"Standard 3x4 handles most NM homes. Properties with larger roof areas or heavy monsoon runoff benefit from oversized 4x5 downspouts. We size them based on the area they drain.",
+			},
+			{
+				question: "How much do downspout reroutes cost?",
+				answer:
+					"Above-ground extensions and splash blocks: $50–$150 per downspout. Underground PVC reroutes: $300–$800 per downspout depending on length and trench difficulty.",
+			},
+			{
+				question: "Can you fix a downspout without replacing the gutter?",
+				answer:
+					"Yes — most downspout work is independent of the gutter run. We can replace, reroute, or extend a downspout while leaving the existing gutter in place.",
+			},
+			{
+				question: "Will underground PVC clog?",
+				answer:
+					"It can if you don't have cleanouts. We install cleanouts at every turn so debris can be cleared without digging. Most underground runs go years without needing service.",
+			},
+		],
+	},
+};
+
+const serviceSchema = buildServiceSchema({
+	name: "Downspout Installation & Repair",
+	description: service.meta.seoDescription,
+	slug: "downspouts",
+	serviceType: "Downspout installation and repair",
+});
+const faqSchema = buildFaqSchema(service.faq.questions);
+const breadcrumbSchema = buildBreadcrumbSchema([
+	{ name: "Home", url: "/" },
+	{ name: "Services", url: "/services/" },
+	{ name: "Downspout Installation & Repair", url: "/services/downspouts/" },
+]);
+---
+
+<ServiceLayout {...service}>
+	<Fragment slot="schema">
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+	</Fragment>
+</ServiceLayout>

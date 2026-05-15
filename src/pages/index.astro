@@ -17,7 +17,7 @@ import FAQ from "@components/FAQ/FAQ.astro";
 import { SITE, BUSINESS } from "@data/client";
 import { buildFaqSchema } from "@js/serviceSchema.js";
 
-// Hero photo — Cory's truck and trailer
+// Hero photo
 import heroImage from "@assets/images/site/truck-2.webp";
 const optimizedHeroImage = await getImage({ src: heroImage, format: "webp" });
 
@@ -25,34 +25,39 @@ const homeFaq = {
 	title: "Frequently Asked Questions",
 	questions: [
 		{
-			question: "Where does Cory's Cleanouts service?",
+			question: "Where does Precision Seamless Gutters service?",
 			answer:
-				"We're based in Byron, GA and serve all of Houston County and the surrounding area — Macon, Warner Robins, Centerville, Perry, Fort Valley, Kathleen, Bonaire, and rural addresses in between. If you're nearby, just ask.",
+				"We're based in Rio Rancho, NM and serve the entire Albuquerque metro — Rio Rancho, Albuquerque, Corrales, Bernalillo, Placitas, and Los Ranchos de Albuquerque. If you're nearby, just ask.",
 		},
 		{
-			question: "How fast can you come?",
+			question: "How fast can you come out for an estimate?",
 			answer:
-				"Most calls placed before noon get a same-day pickup. If our schedule is full, we'll book the next available window — usually 24–48 hours out. After major storms we run extended hours and prioritize storm-cleanup calls.",
+				"Most estimates happen within 48 hours of your call. The owner does the measure himself, walks the home with you, and writes the quote on the spot or by end of day.",
 		},
 		{
 			question: "How does pricing work?",
 			answer:
-				"Pricing is based on volume — how much of the truck or trailer your load fills. Single-item pickups typically start around $75–$125; full trailer loads run $400–$650 in most cases. We give you an exact, all-in quote before we start. The number we say is the number you pay.",
+				"Pricing depends on linear footage, the number of downspouts, color choice, and whether any fascia repair is needed first. A typical home runs $8–$14 per linear foot for standard 5\" K-style aluminum, more for 6\" oversized or for copper. We give you an exact, all-in written quote before any work starts.",
 		},
 		{
-			question: "What can you take?",
+			question: "What's the difference between seamless and sectional gutters?",
 			answer:
-				"Almost anything non-hazardous: furniture, appliances, mattresses, electronics, yard waste, construction debris, household clutter, fencing, hot tubs, and more. We don't take hazardous waste like paint, solvents, motor oil, propane, asbestos, or medical waste.",
+				"Seamless gutters are cut on-site to the exact length of your eave from a single piece of aluminum — no joints in the middle of a run. Sectional gutters are pre-cut 10-foot pieces joined together, and they leak at every seam over time. We only install seamless.",
 		},
 		{
-			question: "Do you donate or recycle?",
+			question: "Can you match the color to my fascia and trim?",
 			answer:
-				"Yes — usable furniture and household goods go to local Houston County donation partners. Metals get recycled. Clean yard waste goes to compost-friendly facilities. Nothing usable goes to a landfill if we can help it.",
+				"Yes. We carry a wide range of factory-finished aluminum colors and can also do paint-grade if you need a custom match. We bring color samples to the estimate so you can compare against your trim before we order.",
 		},
 		{
-			question: "Do I need to be home?",
+			question: "Do you handle just installs, or also cleaning and repair?",
 			answer:
-				"Not necessarily. As long as we have access to the items and a way to confirm scope (a photo or quick call), we can handle the job and send you payment details after.",
+				"Both. About half our work is new installation; the other half is cleaning, repair, fascia work, downspout reroutes, and gutter guard installation. We can also handle handyman and basic electrical add-ons while we're on site.",
+		},
+		{
+			question: "Are you licensed and insured?",
+			answer:
+				"Yes. We carry general liability and workers' comp on every crew member, and we'll send proof of insurance ahead of any job that requires it. You're protected from the moment we set the ladder.",
 		},
 	],
 };
@@ -61,7 +66,7 @@ const faqSchema = buildFaqSchema(homeFaq.questions);
 ---
 
 <BaseLayout
-	title="Junk Removal Byron GA"
+	title="Seamless Gutters Rio Rancho NM | Precision Seamless Gutters"
 	description={SITE.description}
 	heroImage={optimizedHeroImage}
 >

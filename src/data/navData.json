@@ -13,29 +13,26 @@
     "key": "Services",
     "url": "/services/",
     "children": [
-      { "key": "Junk Removal", "url": "/services/junk-removal/" },
-      { "key": "Appliance Removal", "url": "/services/appliance-removal/" },
-      { "key": "Construction Debris Removal", "url": "/services/construction-debris-removal/" },
-      { "key": "Estate Cleanout", "url": "/services/estate-cleanout/" },
-      { "key": "Debris Hauling", "url": "/services/debris-hauling/" },
-      { "key": "Yard Waste Removal", "url": "/services/yard-waste-removal/" },
-      { "key": "Furniture Removal", "url": "/services/furniture-removal/" },
-      { "key": "Household Item Removal", "url": "/services/household-item-removal/" }
+      { "key": "Seamless Gutter Installation", "url": "/services/seamless-gutter-installation/" },
+      { "key": "Gutter Cleaning", "url": "/services/gutter-cleaning/" },
+      { "key": "Gutter Repair", "url": "/services/gutter-repair/" },
+      { "key": "Fascia Repair", "url": "/services/fascia-repair/" },
+      { "key": "Gutter Guards", "url": "/services/gutter-guards/" },
+      { "key": "Downspout Installation & Repair", "url": "/services/downspouts/" },
+      { "key": "Handyman Services", "url": "/services/handyman/" },
+      { "key": "Electrical Work", "url": "/services/electrical/" }
     ]
   },
   {
     "key": "Service Areas",
     "url": "/service-areas/",
     "children": [
-      { "key": "Byron, GA", "url": "/byron/" },
-      { "key": "Macon, GA", "url": "/macon/" },
-      { "key": "Warner Robins, GA", "url": "/warner-robins/" },
-      { "key": "Centerville, GA", "url": "/centerville/" },
-      { "key": "Perry, GA", "url": "/perry/" },
-      { "key": "Fort Valley, GA", "url": "/fort-valley/" },
-      { "key": "Kathleen, GA", "url": "/kathleen/" },
-      { "key": "Bonaire, GA", "url": "/bonaire/" },
-      { "key": "Houston County, GA", "url": "/houston-county/" }
+      { "key": "Rio Rancho, NM", "url": "/rio-rancho/" },
+      { "key": "Albuquerque, NM", "url": "/albuquerque/" },
+      { "key": "Corrales, NM", "url": "/corrales/" },
+      { "key": "Bernalillo, NM", "url": "/bernalillo/" },
+      { "key": "Placitas, NM", "url": "/placitas/" },
+      { "key": "Los Ranchos, NM", "url": "/los-ranchos/" }
     ]
   },
   {

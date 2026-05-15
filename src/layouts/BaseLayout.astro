@@ -54,7 +54,7 @@ const isContactPage = Astro.url.pathname.replace(/\/$/, "") === "/contact";
       <slot />
     </main>
     <Footer />
-    {
+    {/* GHL chatbot temporarily disabled
       !isContactPage && (
         <script
           is:inline
@@ -64,7 +64,7 @@ const isContactPage = Astro.url.pathname.replace(/\/$/, "") === "/contact";
           data-source="WEB_USER"
         />
       )
-    }
+    */}
   </body>
 </html>
 
